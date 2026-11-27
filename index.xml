@@ -10,7 +10,19 @@
 <atom:link href="https://ichunglo.github.io/index.xml" rel="self" type="application/rss+xml"/>
 <description>Scientific commentary by iLo</description>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Fri, 13 Nov 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Fri, 27 Nov 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>From molecular glues to RNA medicines: what a TOE1 clamp teaches us about induced proximity</title>
+  <dc:creator>iLo </dc:creator>
+  <link>https://ichunglo.github.io/posts/2026-11-27-molecular-glue-noncoding-rna/</link>
+  <description><![CDATA[ A molecular clamp changes RNA processing, raising broader questions about how to discover induced-proximity drugs and make splicing modulation selective enough for therapy. ]]></description>
+  <category>Paper Analysis</category>
+  <category>Chemical Biology</category>
+  <category>RNA Biology</category>
+  <guid>https://ichunglo.github.io/posts/2026-11-27-molecular-glue-noncoding-rna/</guid>
+  <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+  <media:content url="https://ichunglo.github.io/posts/2026-11-27-molecular-glue-noncoding-rna/cover.png" medium="image" type="image/png" height="103" width="144"/>
+</item>
 <item>
   <title>Are We in an AI Hype Cycle for Drug Discovery?</title>
   <dc:creator>iLo </dc:creator>
