@@ -1,0 +1,131 @@
+---
+title: "From molecular glues to RNA medicines: what a TOE1 clamp teaches us about induced proximity"
+description: "A molecular clamp changes RNA processing, raising broader questions about how to discover induced-proximity drugs and make splicing modulation selective enough for therapy."
+author: "iLo"
+date: "2026-11-27"
+categories:
+  - Paper Analysis
+  - Chemical Biology
+  - RNA Biology
+image: cover.png
+image-alt: "Cryo-electron microscopy structure of TOE1 bound to U1 snRNP, with HL-1B at the interface."
+toc: true
+---
+
+::: {.article-type}
+PAPER ANALYSIS
+:::
+
+::: {.article-deck}
+A small molecule can change an RNA without binding it directly. A preprint describes a molecular glue that holds an RNA-trimming enzyme against a spliceosomal complex, changing RNA processing and splicing.
+:::
+
+![Figure 2C from Li et al. shows the TOE1–HL-1B–U1 snRNP complex. Reproduced from the authors’ bioRxiv preprint under the CC BY-NC-ND 4.0 license.](cover.png){.article-cover}
+
+The spliceosome is a complex molecular machine that removes introns from precursor messenger RNA and joins the remaining exons. Its components include small nuclear RNAs (snRNAs), non-coding RNAs that work with proteins to recognize and process RNA transcripts.
+
+The enzyme TOE1 helps mature snRNAs by trimming their 3′ ends. In a [bioRxiv preprint](https://doi.org/10.64898/2026.11.14.766697), Li, Gebert and colleagues describe HL-1B, a molecule that stabilizes TOE1 on a spliceosomal RNA–protein complex. The compound promotes excess snRNA trimming, with associated changes in splicing and, in some cell lines, growth.
+
+The study presents a way to alter RNA indirectly: stabilize an interaction between an RNA-processing enzyme and a protein complex. The preprint has not yet been peer reviewed.
+
+## The question and approach
+
+Can a small molecule change RNA processing by redirecting an enzyme's interactions? Earlier work had identified a chemically accessible cysteine, C80, away from TOE1's active site. The authors asked whether a compound targeting this site could alter TOE1's association with spliceosomal complexes and change snRNA maturation in human cells.
+
+Starting from a covalent TOE1 ligand, the researchers used activity-based protein profiling and medicinal chemistry to develop HL-1B. In MCC142 cells, its reported TOE1 engagement IC50 was 0.55 µM. Among more than 15,000 quantified cysteines, TOE1 C80 was the principal stereoselective target under the conditions tested.
+
+The team used immunoprecipitation and mass spectrometry, size-exclusion chromatography, and microscopy to examine TOE1's interactions. They compared HL-1B with its inactive mirror-image compound, HL-1A, and a TOE1 C80S mutant. Cryo-electron microscopy and experiments with purified components then helped explain how the compound stabilized the complex. RNA-end sequencing, RNA sequencing, and a genome-wide CRISPR interference screen assessed the consequences for RNA processing, splicing, and cell growth.
+
+One distinction matters when interpreting genetic data. HL-1B changes TOE1's interactions and can promote excess RNA trimming; it does not simply reproduce TOE1 loss of function. Genetic dependency scores alone may therefore miss cells sensitive to the compound. CRISPR screens remain useful: in this study, CRISPR interference identified genes that modified the response to HL-1B.
+
+## A molecular clamp changes RNA processing
+
+In purified experiments, HL-1B did not measurably react with TOE1 alone. The addition of U1 snRNP enabled robust reaction under the tested conditions. The cryo-EM structure places HL-1B at a composite interface: it forms a covalent bond with TOE1 C80 and contacts SNRPE and SNRPF, proteins in the snRNP's Sm ring.
+
+The authors call HL-1B a molecular glue, or more specifically a **molecular clamp**, because it stabilizes an interaction that can occur naturally. TOE1 remains catalytically competent while associated with the snRNP. HL-1B is not shown to recruit an E3 ligase or degrade a protein.
+
+In cells, HL-1B promoted over-trimming of U1 snRNA in a manner dependent on TOE1 and its targeted cysteine. A catalytically inactive TOE1 mutant could still associate with snRNP in response to the compound but did not support the same over-trimming. This comparison helps distinguish complex stabilization from the subsequent RNA-cutting activity.
+
+For U1, over-trimming removed a structural element called stem-loop 4. Across the snRNAs examined, the new endpoints converged roughly 5–7 nucleotides downstream of the Sm-binding motif. The authors propose that the protein complex creates a physical boundary that limits further trimming. The structure and RNA endpoints are consistent with this model, but the proposed increase in TOE1 residence time was not measured directly.
+
+HL-1B had a different effect on other TOE1 substrates. Certain small nucleolar RNAs, Cajal body-specific RNAs, and the telomerase RNA component TERC became **under-trimmed**. The authors suggest that stabilizing TOE1 on snRNPs may leave less enzyme available for these substrates. That redistribution remains a hypothesis, and its functional consequences are unknown.
+
+## Effects on splicing and cell growth
+
+RNA sequencing showed that HL-1B changed a subset of splicing events. In TOE1-expressing MCC142 cells, it produced fewer detected alternative-splicing changes than the spliceosome inhibitor pladienolide B. Affected events were enriched among exons with intermediate baseline inclusion and tended to have weaker splice sites. These results describe a pattern under the tested conditions; they do not show that HL-1B can target a particular exon or establish a safety advantage over pladienolide B.
+
+By comparing normal TOE1 with a catalytically inactive mutant, the authors estimated that roughly 30% of sensitive splicing events were compatible with an effect of physically holding TOE1 on the complex, while roughly 70% required TOE1 catalytic activity. The split is provisional. Detection in one condition but not another can reflect differences in effect size, variability, or statistical power. Directly testing the difference between genotypes would strengthen the comparison.
+
+Cell response also varied. Across 12 cancer cell lines from 10 lineages, most showed less than 20% growth reduction over roughly six days. The NCIH520 lung cancer line showed approximately 50% reduced proliferation and had the highest relative TOE1 expression in the panel.
+
+The CRISPR interference screen identified SNRPB2, a U2 snRNP-associated protein, as another modifier. Reducing SNRPB2 increased U2 over-trimming and sensitized cells to HL-1B. The combination nearly blocked proliferation in the tested model, whereas SNRPB2 knockdown alone had a modest effect. This interaction suggests a possible vulnerability, but it is not a validated biomarker or cancer treatment strategy, and the experiments do not establish that U2 over-trimming causes the growth effect.
+
+## A disease connection and its limits
+
+Inherited loss-of-function variants in TOE1 cause pontocerebellar hypoplasia type 7 (PCH7), a severe neurological disorder. Some disease-associated variants retain partial activity and are associated with under-trimmed snRNAs.
+
+In engineered cells with endogenous TOE1 reduced, HL-1B lowered the fraction of under-trimmed U1 RNA for each tested variant, sometimes to around or slightly below the level in untreated cells expressing normal TOE1. Over-trimmed RNA increased as well. That increase was generally modest for the tested variants but substantial for R73S.
+
+The finding concerns an RNA-processing endpoint, not rescue of neurological disease. It remains unclear how directly the measured defect contributes to PCH7, whether correcting it improves disease-relevant function, and whether a compound with this activity can be delivered safely to the nervous system.
+
+## Induced proximity: one mechanism, different outcomes
+
+HL-1B belongs to a broader group of induced-proximity molecules that promote or stabilize associations between biological components. The partner can contribute an enzymatic activity or a physical surface that changes the target's function.
+
+The outcome depends on the complex. A molecular glue degrader brings a target to an E3 ubiquitin ligase, leading to ubiquitination and degradation. HL-1B stabilizes an RNA-processing enzyme on an snRNP and changes RNA trimming. Other compounds recruit a protein that inhibits a target. **Induced proximity describes the mechanism; inhibition, degradation, and altered enzyme activity are possible outcomes.**
+
+### Revolution Medicines and the RAS(ON) tri-complex
+
+Revolution Medicines' RAS(ON) program illustrates how a recruited protein can contribute to inhibition. Daraxonrasib (RMC-6236) binds cyclophilin A (CYPA). The compound–CYPA complex engages active, GTP-bound RAS and forms a tri-complex that interferes with RAS effector interactions. Research also supports increased GTP hydrolysis as an additional effect of some RAS tri-complex inhibitors. [Structural study](https://www.nature.com/articles/s41467-026-68319-1); [GTP hydrolysis study](https://www.nature.com/articles/s41586-024-08283-2.pdf).
+
+In August 2026, the FDA approved daraxonrasib for adults with metastatic pancreatic adenocarcinoma who have received at least one prior systemic therapy or are not candidates for multiagent systemic therapy. That clinical result belongs to the RAS program and does not establish HL-1B's therapeutic potential. [FDA approval](https://www.fda.gov/drugs/cancer-approvals/fda-approves-daraxonrasib-metastatic-pancreatic-adenocarcinoma).
+
+The RAS and TOE1 programs had different starting points. The discovery of the RAS G12C-selective tri-complex inhibitor elironrasib used structure-guided redesign of a cyclophilin-binding scaffold. For HL-1B, productive covalent labeling of purified TOE1 required snRNP in the tested system. [Elironrasib discovery](https://pmc.ncbi.nlm.nih.gov/articles/PMC13726389/).
+
+## How can we discover induced-proximity molecules systematically?
+
+Many molecular glues were discovered through unexpected observations. Conventional screens often measure binding to an isolated target or activity against a simplified substrate. HL-1B illustrates a limitation of that design: if a relevant partner is absent, the productive binding interface and functional effect may also be absent.
+
+There is no universal proximity screen. The choice depends on what is known at the start.
+
+### Start with the desired biological outcome
+
+A cell-based screen can look for exon inclusion, correction of an RNA-processing defect, inhibition of a signaling pathway, or rescue of a disease phenotype. Target identification, proteomics, and genetics can then help explain confirmed hits.
+
+This approach does not require investigators to predict the relevant complex. However, a phenotype can have many causes. A hit might affect transcription, RNA turnover, a kinase, or cell health rather than induce proximity. Reporter interference, toxicity, and broad pathway suppression need early counter-screens.
+
+### Start with a target and look for a partner
+
+When the target is known, investigators can modify a target ligand and test whether analogs change its interactome. They can also screen the target against panels of potential partners using proximity or binding assays.
+
+For example, a STAT6 program could screen for compounds that recruit an E3 ligase and degrade STAT6, or recruit a protein that interferes with its DNA binding or transcriptional activity. A cell assay could measure cytokine-induced STAT6 activity, while recruiter-deficient and rescued cells test whether a candidate effect depends on the proposed partner. These are **proposed discovery strategies**, not established STAT6 molecular glues.
+
+A compound linking a STAT6 ligand to an E3 ligand is a bifunctional degrader, often called a PROTAC. A molecular glue may instead stabilize a composite interface without two separate ligands joined by a linker. Both can induce proximity, but their molecular designs differ.
+
+### Start with a recruiter and search for targets
+
+A third route begins with a protein for which a ligand is available. Analogs of that recruiter-binding scaffold can be screened for engagement with a target or panel of partners. The cyclophilin–RAS program illustrates how recruiter chemistry and structural information can support this approach.
+
+Exploratory screens can also use pools of compounds and cellular proteins to identify stabilized interactions by mass spectrometry. Such screens can reveal unanticipated partners, but hits found in lysate require confirmation in intact cells and functional assays. A [multiplexed proximity screen](https://www.nature.com/articles/s41586-026-10873-1) illustrates this approach in an E3-focused setting.
+
+### From complex formation to mechanism
+
+An interaction alone does not establish a useful effect. The partners must meet in the right compartment and in a geometry that allows a recruited enzyme to act or a recruited surface to block a functional interaction. Follow-up should ask:
+
+1. **What does the compound engage?** Measure cellular target engagement and selectivity.
+2. **Which interaction changes?** Identify compound-dependent partners and confirm them with an independent assay.
+3. **Are both partners required?** Use genetic depletion, rescue, and, where possible, an endogenous compound-resistant mutation.
+4. **Does the complex cause the molecular effect?** Test binding, kinetics, enzyme activity, or steric inhibition in a reconstituted system.
+5. **Does that effect cause the disease-relevant phenotype?** Use downstream perturbation and rescue to separate association from causation.
+
+For HL-1B, rescuing a defined snRNA structural change while retaining compound engagement could help determine which downstream effects depend on that RNA change.
+
+## Why the paper matters
+
+The study provides a chemical probe for snRNA maturation and splicing. It also shows how stabilizing an existing protein–RNA complex can change the activity of an associated enzyme, with preliminary links to cancer-cell vulnerabilities and a genetic disease.
+
+The finding that some TOE1 substrates become over-trimmed while others become under-trimmed is as important as the intended effect. Understanding how the compound redistributes TOE1 activity will help determine whether this type of molecular clamp can be made selective enough for a therapeutic purpose.
+
+## Reference
+
+Li H, Gebert LFR, Ma T, et al. *A Molecular Glue that Regulates Processing of Non-Coding RNAs in Human Cells.* bioRxiv preprint, 2026. [https://doi.org/10.64898/2026.11.14.766697](https://doi.org/10.64898/2026.11.14.766697). [Analysis code](https://github.com/jasonli1314/TOE1_clamp).
