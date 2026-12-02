@@ -1,0 +1,90 @@
+---
+title: "The Virtual Biotech: Impressive AI coordination, but where are the new drug targets?"
+description: "A critical look at a multi-agent AI system for drug discovery, and the distinction between assessing known targets and discovering new ones."
+author: "iLo"
+date: "2026-12-02"
+categories:
+  - Paper Analysis
+  - Artificial Intelligence
+  - Drug Discovery
+image: cover.png
+image-alt: "Diagram of the Virtual Biotech system, with a chief scientific officer agent coordinating specialist agents for target identification, safety, modality selection, and clinical development"
+toc: true
+toc-title: "In this analysis"
+---
+
+::: {.article-type}
+PAPER ANALYSIS
+:::
+
+Artificial intelligence is increasingly presented as a way to transform drug discovery by finding overlooked targets, explaining disease biology, predicting clinical outcomes, and designing better therapies. For those of us working in biotech and pharma, the question is whether these analyses lead to better decisions and, ultimately, therapies that help patients.
+
+A study by Zhang and colleagues, “The Virtual Biotech: A multi-agent AI framework for therapeutic discovery and development,” offers an interesting test case. The authors built a system of AI agents organized around functions familiar to a drug development team, including target discovery, safety assessment, modality selection, and clinical development.
+
+The system gathers clinical trial information, analyzes biological datasets, and uses the findings to generate therapeutic hypotheses. These are useful capabilities. But the examples also show how easily target assessment can be mistaken for target discovery, and how an association can become a mechanistic story that has yet to be tested.
+
+My main criticism is that, despite the platform’s ambition to support target discovery, the study does not demonstrate the discovery and experimental validation of a new therapeutic target. Both biological case studies begin with targets that were already known and under clinical investigation.
+
+## What did the authors build?
+Drug discovery teams must assess human genetics, disease mechanisms, protein expression, safety risks, druggability, clinical trial history, and potential biomarkers. The relevant information is scattered across databases, publications, and experimental datasets.
+
+The Virtual Biotech organizes some of this work using a “virtual chief scientific officer” that divides a question into tasks and delegates them to specialized AI agents. The agents can access external data, write and execute code, review evidence, and return their analyses for integration.
+
+The authors tested the system in three settings:
+
+1. A retrospective analysis of clinical trials, examining relationships between target-expression patterns and clinical outcomes.
+2. An assessment of B7-H3, also known as CD276, as a lung cancer target. The system proposed an antibody-drug conjugate (ADC) strategy.
+3. An analysis of the terminated MOONGLOW trial of the OSMRβ antibody vixarelimab in ulcerative colitis, generating hypotheses about why the trial may not have succeeded.
+The study demonstrates AI-assisted evidence integration and hypothesis generation. Whether the system can deliver new targets or improve development decisions remains to be shown.
+
+## Clinical trial analysis: association is not prediction
+One headline result was that drugs acting on targets classified as more cell-type specific were 48% more likely to have reached Phase IV. The authors also reported an average 32% lower adverse-event rate for trials involving these targets. These are retrospective relative comparisons. They do not mean that choosing a cell-type-specific target will improve a particular drug program.
+
+The study measured target RNA expression, largely in a healthy-tissue reference atlas. RNA expression can tell us where to look, but it does not necessarily tell us how much functional protein is present, whether the target drives disease, or what happens when a drug modulates it.
+
+Cell-type specificity is also not the same as safety. A target may be restricted to one cell population and still be essential for normal function. Conversely, a broadly expressed target can offer a therapeutic window if diseased cells are more dependent on it, if the disease carries an activating alteration, or if the drug achieves sufficient selectivity. ADC payload effects, off-target pharmacology, dose, and tissue exposure can all matter as much as the distribution of target RNA.
+
+The authors adjusted for several factors, including clinical phase, enrollment year, disease area, modality, and genetic evidence. That strengthens the analysis, but it cannot eliminate every source of confounding in historical development decisions. The targets companies chose to pursue, the trials that reported outcomes, and the programs that advanced could all influence the observed relationships.
+
+A statistical association across past trials is also different from a validated prediction tool. To demonstrate the latter, I would want to see predictions for new programs made before their outcomes were known, with clear benchmarks and calibration.
+
+Cell-type expression may add useful context to target assessment. The results do not establish a general rule that a more restricted target will be safer or more effective.
+
+## B7-H3: a known target, not an AI discovery
+The B7-H3 case is the clearest example of the gap between the platform’s promise and what the study demonstrates.
+
+The system was asked to evaluate B7-H3 as a therapeutic target in lung cancer. B7-H3 was already an established oncology target, and antibody and ADC programs had been pursued before this analysis.
+
+The agents integrated genetics, single-cell data, spatial transcriptomics, survival data, and target information. They reported B7-H3 upregulation in fibroblast populations, fewer nearby immune cells in B7-H3-high spatial regions, and an association between higher B7-H3 expression and poorer survival in a lung adenocarcinoma cohort.
+
+These observations do not establish that B7-H3 causes immune exclusion or that blocking B7-H3 reverses it. A tumor region with high B7-H3 expression may have a different cellular composition or inflammatory state for reasons unrelated to B7-H3 itself. Similarly, an association with poorer survival may identify a prognostic marker without showing that a patient will benefit from a B7-H3-directed drug.
+
+The proposed ADC strategy also needs to be judged according to how an ADC works. B7-H3 can serve as a delivery antigen, allowing an antibody to carry a cytotoxic payload to cells expressing the protein.
+
+The transcriptomic findings do not establish whether enough B7-H3 protein is present on the cell surface. Nor does the presence of B7-H3-positive fibroblasts automatically make the ADC more effective. Stromal binding could help alter the tumor environment or support bystander killing. It could also impede drug distribution or create a safety liability. These possibilities require experimental testing.
+
+The authors note that a later regulatory designation for a B7-H3 ADC provided external support for the broader therapeutic concept. That supports the clinical interest in the antigen and modality, but it does not validate the proposed fibroblast mechanism or show that the AI discovered B7-H3.
+
+## OSMR: a possible explanation is not proof of the cause
+The ulcerative colitis case starts with another known target and an existing clinical program. The agents were asked to investigate the terminated MOONGLOW trial of vixarelimab, an antibody targeting OSMRβ.
+
+The system reviewed the trial and analyzed expression datasets from patients with ulcerative colitis. It proposed that OSMR may mark an inflammatory stromal state, while other receptors feeding into related signaling pathways could contribute to persistent disease activity. The authors also developed a multi-gene score that outperformed OSMR expression alone in predicting non-response across four infliximab-treated cohorts.
+
+This is a useful hypothesis-generating exercise, and the comparison with independent cohorts goes beyond a narrative summary. But infliximab is an anti-TNF therapy, not an OSMR antibody. A signature associated with non-response to infliximab does not show that it predicts response to vixarelimab or explains why MOONGLOW failed.
+
+The analysis also estimates relationships between receptor expression and inferred signaling activity. It does not directly establish how much OSMR signaling drives disease in an individual patient. Redundant pathways are a plausible explanation for limited efficacy, but other possibilities include patient selection, target engagement, drug exposure, disease heterogeneity, and trial design.
+
+The system has proposed a possible explanation for clinical failure, but the evidence remains limited.
+
+## The value and limits of the Virtual Biotech
+Drug development teams spend enormous effort finding, cleaning, and connecting evidence. A system that accelerates that work, makes its sources traceable, and helps scientists identify gaps could be useful.
+
+But an organized AI workflow can also produce an organized version of an uncertain story. More agents, datasets, and biological explanations do not by themselves establish causality or therapeutic value. Judging whether a target has therapeutic potential still requires knowledge of biology and disease.
+
+In the examples presented, the platform assessed B7-H3 after being given the target and revisited OSMR after a clinical trial had failed. It generated hypotheses about both. It did not demonstrate that it discovered and experimentally validated a new therapeutic target.
+
+Drug discovery is not short of plausible targets or mechanistic narratives. What the field needs is reliable evidence that intervening on a target, in the right patients and with the right modality, changes disease. AI may help generate that evidence. This study shows useful ways to organize the search, but it has not shown that the search delivered a new target.
+
+## Source
+
+Zhang HG, Eckmann P, Miao J, Mahon AB, Zou J. The Virtual Biotech: A multi-agent AI framework for therapeutic discovery and development. *Science*. 2026;394:eaeg6779. [https://doi.org/10.1126/science.aeg6779](https://doi.org/10.1126/science.aeg6779).
