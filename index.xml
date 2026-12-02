@@ -10,7 +10,19 @@
 <atom:link href="https://ichunglo.github.io/index.xml" rel="self" type="application/rss+xml"/>
 <description>Scientific commentary by iLo</description>
 <generator>quarto-1.11.9</generator>
-<lastBuildDate>Fri, 27 Nov 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Wed, 02 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>The Virtual Biotech: Impressive AI coordination, but where are the new drug targets?</title>
+  <dc:creator>iLo </dc:creator>
+  <link>https://ichunglo.github.io/posts/2026-12-02-virtual-biotech-target-discovery/</link>
+  <description><![CDATA[ A critical look at a multi-agent AI system for drug discovery, and the distinction between assessing known targets and discovering new ones. ]]></description>
+  <category>Paper Analysis</category>
+  <category>Artificial Intelligence</category>
+  <category>Drug Discovery</category>
+  <guid>https://ichunglo.github.io/posts/2026-12-02-virtual-biotech-target-discovery/</guid>
+  <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+  <media:content url="https://ichunglo.github.io/posts/2026-12-02-virtual-biotech-target-discovery/cover.png" medium="image" type="image/png" height="108" width="144"/>
+</item>
 <item>
   <title>From molecular glues to RNA medicines: what a TOE1 clamp teaches us about induced proximity</title>
   <dc:creator>iLo </dc:creator>
