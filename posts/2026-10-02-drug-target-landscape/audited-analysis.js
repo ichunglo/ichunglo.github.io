@@ -33,7 +33,7 @@
     for(let i=0;i<=4;i++){const x=left+plot*i/4;svg.append(svgNode('line',{x1:x,y1:top,x2:x,y2:h-bottom,stroke:'#d9e3e8','stroke-width':'1'}));
       const tx=svgNode('text',{x,y:h-38,'text-anchor':'middle',class:'audited-axis'});tx.textContent=num(Math.round(max*i/4));svg.append(tx);}
     const axis=svgNode('text',{x:left+plot/2,y:h-23,'text-anchor':'middle',class:'audited-axis'});axis.textContent='Distinct records';svg.append(axis);
-    const foot=svgNode('text',{x:12,y:h-6,class:'audited-footnote'});foot.textContent=`TTD 2024 snapshots, paper baseline and linked sources · ${state.scope==='broad'?'broad source view':'phase or approved view'} · ${state.category} · ${state.modality}`;svg.append(foot);
+    const foot=svgNode('text',{x:12,y:h-6,class:'audited-footnote'});foot.textContent=`TTD 2024 snapshots, paper baseline and other sources · ${state.scope==='broad'?'all source records':'reported phase or approval'} · ${state.category} · ${state.modality}`;svg.append(foot);
     rows.forEach((row,index)=>{const y=top+index*rowHeight,g=svgNode('g',{tabindex:'0',role:'button','aria-label':`${row.label}: ${fields.map(f=>`${f.name} ${f.value(row)}`).join(', ')}. Select for details.`});
       g.classList.add('audited-chart-row');const name=svgNode('text',{x:left-9,y:y+rowHeight/2+4,'text-anchor':'end',class:'audited-label'});name.textContent=row.label.length>24?row.label.slice(0,22)+'…':row.label;g.append(name);
       const tooltip=svgNode('title');tooltip.textContent=row.label;g.append(tooltip);
@@ -46,9 +46,10 @@
     .map(r=>({...r,label:targetLabel(r.target)}));}
   function targetDetail(tid,match=()=>true,context=''){const t=targets.get(tid),links=filtered().filter(l=>l.t===tid&&match(l)).sort((a,b)=>drugs.get(a.d).name.localeCompare(drugs.get(b.d).name));
     const card=$('audit-target-detail');card.hidden=false;const rows=links.map(l=>{const d=drugs.get(l.d);const evidence=[...l.urls.map(u=>href(u,'Source')), ...l.recent.map(x=>href(x.url,`Study ${x.date}`))].filter(Boolean);
-      return `<tr><td>${esc(d.name)}</td><td>${esc(d.category)}</td><td>${d.approved?'Source-reported approval':'No approval recorded'}</td><td>${esc(l.status||'Not reported')}</td><td>${esc(l.forms.join('; ')||'—')}</td><td>${evidence.join(' · ')||'See source register'}</td></tr>`;}).join('');
+      const fda=(d.fda_2026||[]).map(item=>`<div>FDA approval: ${esc(item.approval_date)} · ${esc(item.product_name)} ${href(item.source_url,'FDA source')}<br><small>${esc(item.indication||'Indication not recorded')}</small></div>`).join('');
+      return `<tr><td>${esc(d.name)}</td><td>${esc(d.category)}</td><td>${d.approved?'Source-reported approval':'No approval recorded'}${fda}</td><td>${esc(l.status||'Not reported')}</td><td>${esc(l.forms.join('; ')||'—')}</td><td>${evidence.join(' · ')||'See source register'}</td></tr>`;}).join('');
     card.innerHTML=`<div class="audited-detail-title"><h3>${esc(targetLabel(t))} <small>${esc(t.name)}</small></h3><button type="button" data-close-target>Close</button></div>
-      <p>${num(links.length)} linked drug records ${esc(context||'in this view')} · ${esc(t.category)} · ${t.uniprot?href('https://www.uniprot.org/uniprotkb/'+encodeURIComponent(t.uniprot)+'/entry','UniProt '+t.uniprot):'No UniProt accession'}.</p>
+      <p>${num(links.length)} drugs for this target ${esc(context||'in this view')} · ${esc(t.category)} · ${t.uniprot?href('https://www.uniprot.org/uniprotkb/'+encodeURIComponent(t.uniprot)+'/entry','UniProt '+t.uniprot):'No UniProt accession'}.</p>
       <p class="audited-note">Approval is reported for the drug. A link does not prove this target mediates an approved use. RNA and variants are grouped for counting but their source forms are listed.${t.accession_warning?' '+esc(t.accession_warning):''}</p>
       <div class="audited-table-wrap"><table><thead><tr><th>Drug</th><th>Category</th><th>Drug approval</th><th>Link status</th><th>RNA / variant form</th><th>Evidence</th></tr></thead><tbody>${rows}</tbody></table></div>`;
     card.scrollIntoView({behavior:'smooth',block:'start'});}
@@ -73,7 +74,7 @@
       columns.forEach((col,j)=>{const n=getCount(row,col),x=left+j*cell,g=svgNode('g',{role:'button',tabindex:'0','aria-label':`${row.label}, ${col}: ${n} distinct drug records`});g.classList.add('audited-chart-row');
         g.append(svgNode('rect',{x:x+1,y:y+1,width:cell-2,height:rowHeight-2,fill:n?color(n,max):'#f1f5f6',rx:2}));const txt=svgNode('text',{x:x+cell/2,y:y+18,'text-anchor':'middle',fill:n/max>.55?'#fff':'#244656',class:'audited-heat-value'});txt.textContent=n||'–';g.append(txt);
         const action=()=>onSelect(row,col);g.addEventListener('click',action);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();action();}});svg.append(g);});});
-    const foot=svgNode('text',{x:12,y:h-7,class:'audited-footnote'});foot.textContent=`TTD 2024 snapshots, paper baseline and linked sources · ${state.scope==='broad'?'broad source view':'phase or approved view'}`;svg.append(foot);container.append(svg);addDownload(container,svg,id);}
+    const foot=svgNode('text',{x:12,y:h-7,class:'audited-footnote'});foot.textContent=`TTD 2024 snapshots, paper baseline and other sources · ${state.scope==='broad'?'all source records':'reported phase or approval'}`;svg.append(foot);container.append(svg);addDownload(container,svg,id);}
   function renderMatrices(links,agg){const all=targetRows(agg,'all'),types=['Small molecule','Biologic','Other','Unknown'];const byTarget=new Map();for(const l of links){if(!byTarget.has(l.t))byTarget.set(l.t,new Map());const m=byTarget.get(l.t),type=drugs.get(l.d).category;if(!m.has(type))m.set(type,new Set());m.get(type).add(l.d);}
     heatmap('audit-modality-heatmap',all,types,(r,c)=>byTarget.get(r.target.id)?.get(c)?.size||0,(r,c)=>targetDetail(r.target.id,l=>drugs.get(l.d).category===c,`classified as ${c}`));
     const years=Array.from({length:10},(_,i)=>String(2015+i)),yearMap=new Map();
@@ -87,7 +88,7 @@
     const categories=[...new Set(diseaseLayout.points.map(p=>p.group))].sort(),palette=['#246ca0','#cb6428','#2b8675','#865ab2','#c94d6a','#b68416','#6376a8','#5c8d37','#a24f35','#74838a','#b45c9b','#2f8d9d','#87643f','#607657','#605997','#b47c6b','#348d76'];
     const groupColor=g=>palette[categories.indexOf(g)%palette.length],w=820,h=540,pad=45,xs=diseaseLayout.points.map(p=>p.x),ys=diseaseLayout.points.map(p=>p.y),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys),maxN=Math.max(...points.map(p=>p.ids.size));
     const xp=x=>pad+(x-minX)/(maxX-minX||1)*(w-2*pad),yp=y=>h-pad-(y-minY)/(maxY-minY||1)*(h-2*pad);
-    const svg=svgNode('svg',{viewBox:`0 0 ${w} ${h}`,role:'group','aria-label':'Network of disease terms sharing linked drug records'});svg.classList.add('audited-disease-svg');
+    const svg=svgNode('svg',{viewBox:`0 0 ${w} ${h}`,role:'group','aria-label':'Network of disease terms sharing drugs'});svg.classList.add('audited-disease-svg');
     let edgeCount=0;
     for(let i=0;i<points.length;i++)for(let j=0;j<i;j++){const a=points[i],b=points[j];
       const [small,large]=a.ids.size<=b.ids.size?[a.ids,b.ids]:[b.ids,a.ids];const shared=[...small].filter(id=>large.has(id));const union=a.ids.size+b.ids.size-shared.length;
@@ -97,9 +98,9 @@
       const title=svgNode('title');title.textContent=`${a.term} + ${b.term}: ${num(shared.length)} shared drug records`;g.append(title);
       const action=()=>{const detail=$('audit-disease-detail');detail.hidden=false;detail.innerHTML=`<div class="audited-detail-title"><h3>${esc(a.term)} &amp; ${esc(b.term)}</h3><button type="button" data-close-disease>Close</button></div><p>${num(shared.length)} drug records appear under both source disease terms. This does not establish that they were studied in the same trial or that either indication is approved.</p><p>${shared.map(id=>esc(drugs.get(id).name)).sort().join(' · ')}</p>`;detail.scrollIntoView({behavior:'smooth',block:'start'});};
       g.addEventListener('click',action);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();action();}});svg.append(g);}
-    points.sort((a,b)=>b.ids.size-a.ids.size).forEach(p=>{const r=4+9*Math.sqrt(p.ids.size/maxN),g=svgNode('g',{role:'button',tabindex:'0','aria-label':`${p.term}, ${p.group}: ${num(p.ids.size)} linked drugs`});g.classList.add('audited-chart-row');
+    points.sort((a,b)=>b.ids.size-a.ids.size).forEach(p=>{const r=4+9*Math.sqrt(p.ids.size/maxN),g=svgNode('g',{role:'button',tabindex:'0','aria-label':`${p.term}, ${p.group}: ${num(p.ids.size)} drugs`});g.classList.add('audited-chart-row');
       g.append(svgNode('circle',{cx:xp(p.x),cy:yp(p.y),r,fill:groupColor(p.group),'fill-opacity':'.8',stroke:'#fff','stroke-width':1.2}));const title=svgNode('title');title.textContent=`${p.term} · ${p.group} · ${num(p.ids.size)} drugs`;g.append(title);
-      const action=()=>{const detail=$('audit-disease-detail');detail.hidden=false;detail.innerHTML=`<div class="audited-detail-title"><h3>${esc(p.term)}</h3><button type="button" data-close-disease>Close</button></div><p>${esc(p.group)} · ${num(p.ids.size)} distinct linked drug records in this view.</p><p>${[...p.ids].map(id=>esc(drugs.get(id).name)).sort().join(' · ')}</p>`;detail.scrollIntoView({behavior:'smooth',block:'start'});};
+      const action=()=>{const detail=$('audit-disease-detail');detail.hidden=false;detail.innerHTML=`<div class="audited-detail-title"><h3>${esc(p.term)}</h3><button type="button" data-close-disease>Close</button></div><p>${esc(p.group)} · ${num(p.ids.size)} distinct drugs in this view.</p><p>${[...p.ids].map(id=>esc(drugs.get(id).name)).sort().join(' · ')}</p>`;detail.scrollIntoView({behavior:'smooth',block:'start'});};
       g.addEventListener('click',action);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();action();}});svg.append(g);});
     const occupied=[];for(const p of points){if(occupied.length>=10)break;const label=p.term.length>27?p.term.slice(0,25)+'…':p.term;
       const tw=label.length*7.1,x=Math.max(6,Math.min(w-tw-6,xp(p.x)+7)),y=Math.max(14,Math.min(h-5,yp(p.y)-7));
@@ -107,31 +108,31 @@
       occupied.push({x,y:y-13,w:tw});const text=svgNode('text',{x,y,class:'audited-map-label','pointer-events':'none'});text.textContent=label;svg.append(text);}
     box.append(svg);const status=document.createElement('p');status.className='audited-note';status.textContent=`${num(points.length)} disease terms and ${num(edgeCount)} qualifying shared-drug connections in the selected view.`;box.append(status);const legend=document.createElement('div');legend.className='audited-map-legend';legend.innerHTML=categories.filter(c=>points.some(p=>p.group===c)).map(c=>`<span><i style="background:${groupColor(c)}"></i>${esc(c)}</span>`).join('');box.append(legend);}
   function render(){const links=filtered(),a=aggregate(links),allDrugs=new Set(links.map(l=>l.d));
-    $('audit-summary').textContent=`${num(allDrugs.size)} distinct linked drug records · ${num(a.length)} targets · ${num(links.length)} relationships in this view`;
+    $('audit-summary').textContent=`${num(allDrugs.size)} distinct drugs · ${num(a.length)} targets · ${num(links.length)} relationships in this view`;
     const leader=a.slice().sort((x,y)=>y.all.size-x.all.size||targetLabel(x.target).localeCompare(targetLabel(y.target)))[0];
     const without=a.filter(x=>x.approved.size===0&&x.all.size>0).sort((x,y)=>y.all.size-x.all.size||targetLabel(x.target).localeCompare(targetLabel(y.target)))[0];
-    $('audit-insight').textContent=leader?`${targetLabel(leader.target)} has the most linked drug records in this filtered view (${num(leader.all.size)}; ${num(leader.approved.size)} have a source-reported approval). ${without?`${targetLabel(without.target)} leads the targets with no approval recorded (${num(without.all.size)} linked drugs).`:''} These rankings describe source coverage, not target efficacy or clinical success.`:'No target records match these filters.';
+    $('audit-insight').textContent=leader?`${targetLabel(leader.target)} has the most drugs in this filtered view (${num(leader.all.size)}; ${num(leader.approved.size)} have a source-reported approval). ${without?`${targetLabel(without.target)} leads the targets with no approval recorded (${num(without.all.size)} drugs).`:''} These rankings describe source coverage, not target efficacy or clinical success.`:'No target records match these filters.';
     $('audit-target-detail').hidden=true;$('audit-disease-detail').hidden=true;
     const targetClick=r=>targetDetail(r.target.id);
-    bars('audit-top',targetRows(a,'all'),[{name:'Distinct linked drugs',value:r=>r.all.size}],targetClick);
+    bars('audit-top',targetRows(a,'all'),[{name:'Drugs for this target',value:r=>r.all.size}],targetClick);
     bars('audit-approved-only',targetRows(a.filter(r=>r.approved.size),'approved'),[{name:'Drugs with reported approval',value:r=>r.approved.size}],targetClick);
-    bars('audit-approval',targetRows(a,'all'),[{name:'Linked drugs',value:r=>r.all.size},{name:'Drugs with reported approval',value:r=>r.approved.size,outline:true}],targetClick);
+    bars('audit-approval',targetRows(a,'all'),[{name:'Drugs for this target',value:r=>r.all.size},{name:'Drugs with reported approval',value:r=>r.approved.size,outline:true}],targetClick);
     const hot=a.filter(r=>r.approved.size===0&&r.all.size>0);
-    bars('audit-no-approval',targetRows(hot,'all'),[{name:'Linked drugs',value:r=>r.all.size}],targetClick);
+    bars('audit-no-approval',targetRows(hot,'all'),[{name:'Drugs for this target',value:r=>r.all.size}],targetClick);
     const share=targetRows(a,'all').map(r=>`<tr><td><button type="button" class="audited-text-button" data-target="${esc(r.target.id)}">${esc(targetLabel(r.target))}</button></td><td>${num(r.all.size)}</td><td>${num(r.approved.size)}</td><td>${(100*r.approved.size/r.all.size).toFixed(1)}%</td></tr>`).join('');
-    $('audit-share').innerHTML=`<div class="audited-table-wrap"><table><thead><tr><th>Target</th><th>Linked drugs</th><th>With recorded approval</th><th>Descriptive share</th></tr></thead><tbody>${share}</tbody></table></div>`;
+    $('audit-share').innerHTML=`<div class="audited-table-wrap"><table><thead><tr><th>Target</th><th>Drugs for this target</th><th>With recorded approval</th><th>Descriptive share</th></tr></thead><tbody>${share}</tbody></table></div>`;
     categoryChart('audit-classes',links,'target');categoryChart('audit-modalities',links,'drug');diseaseCharts(links);
     renderMatrices(links,a);
     const recent=targetRows(a.filter(r=>r.recent.size),'recent'),approved=targetRows(a.filter(r=>r.recentApproved.size),'recentApproved');
     bars('audit-recent-trial',recent,[{name:'Study-date candidates',value:r=>r.recent.size}],targetClick);
-    bars('audit-recent-approval',approved,[{name:'Paper-year approvals',value:r=>r.recentApproved.size}],targetClick);
+    bars('audit-recent-approval',approved,[{name:'Approval year in paper',value:r=>r.recentApproved.size}],targetClick);
     const combined=a.filter(r=>r.recent.size||r.recentApproved.size).sort((x,y)=>Math.max(y.recent.size,y.recentApproved.size)-Math.max(x.recent.size,x.recentApproved.size)||targetLabel(x.target).localeCompare(targetLabel(y.target))).slice(0,20).map(r=>({...r,label:targetLabel(r.target)}));
-    bars('audit-recent-combined',combined,[{name:'Study-date candidates',value:r=>r.recent.size},{name:'Paper-year approvals',value:r=>r.recentApproved.size,outline:true}],targetClick);
+    bars('audit-recent-combined',combined,[{name:'Study-date candidates',value:r=>r.recent.size},{name:'Approval year in paper',value:r=>r.recentApproved.size,outline:true}],targetClick);
   }
   root.addEventListener('change',e=>{const el=e.target;if(el.id==='audit-scope')state.scope=el.value;if(el.id==='audit-category')state.category=el.value;if(el.id==='audit-modality')state.modality=el.value;if(el.id==='audit-limit')state.limit=Number(el.value);render();});
   root.addEventListener('click',e=>{const target=e.target.closest('[data-target]');if(target)targetDetail(target.dataset.target);if(e.target.closest('[data-close-target]'))$('audit-target-detail').hidden=true;if(e.target.closest('[data-close-disease]'))$('audit-disease-detail').hidden=true;
     if(e.target.closest('[data-reset-audited]')){state.scope='clinical';state.category='all';state.modality='all';state.limit=50;$('audit-scope').value='clinical';$('audit-category').value='all';$('audit-modality').value='all';$('audit-limit').value='50';render();}});
-  Promise.all([fetch('/data/generated/audited-landscape-analysis.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(`HTTP ${r.status}`);return r.json();}),fetch('/data/generated/disease-similarity-layout.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(`HTTP ${r.status}`);return r.json();}).catch(()=>null)]).then(([payload,layout])=>{data=payload;diseaseLayout=layout;drugs=new Map(data.drugs.map(d=>[d.id,d]));targets=new Map(data.targets.map(t=>[t.id,t]));
+  Promise.all([fetch('/data/generated/audited-landscape-fda2026.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(`HTTP ${r.status}`);return r.json();}),fetch('/data/generated/disease-similarity-layout.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(`HTTP ${r.status}`);return r.json();}).catch(()=>null)]).then(([payload,layout])=>{data=payload;diseaseLayout=layout;drugs=new Map(data.drugs.map(d=>[d.id,d]));targets=new Map(data.targets.map(t=>[t.id,t]));
     for(const [id,values] of [['audit-category',[...new Set(data.targets.map(t=>t.category))]],['audit-modality',[...new Set(data.drugs.map(d=>d.category))]]])for(const value of values.sort()){const option=document.createElement('option');option.value=value;option.textContent=value;$(id).append(option);}
     render();}).catch(error=>{$('audit-summary').textContent='The audited analysis could not be loaded. Please reload the page.';console.error(error);});
 })();
