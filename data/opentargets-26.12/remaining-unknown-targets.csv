@@ -2,7 +2,6 @@ priority,drug_key,generic,display_name,source_ids,trial_count,fda_application_re
 0,curcumin,CURCUMIN,curcumin,CHEMBL140,44,0,19,1,name match in supplier catalog,https://www.selleckchem.com/products/Curcumin.html,unknown target,Catalog screening is not an individual mechanism review.
 0,pirfenidone,PIRFENIDONE,Esbriet,CHEMBL1256391,40,1,1,1,name match in supplier catalog,https://www.selleckchem.com/products/pirfenidone.html,unknown target,Catalog screening is not an individual mechanism review.
 0,methylene blue,METHYLENE BLUE,Provayblue,CHEMBL550495,29,1,2,1,name match in supplier catalog,https://www.selleckchem.com/products/methylene-blue.html,unknown target,Catalog screening is not an individual mechanism review.
-0,sodium bicarbonate,SODIUM BICARBONATE,Sodibic,CHEMBL1353,23,1,2,1,name match in supplier catalog,https://www.selleckchem.com/products/sodium-bicarbonate.html,unknown target,Catalog screening is not an individual mechanism review.
 0,artesunate,ARTESUNATE,Arsumax,CHEMBL361497,20,1,1,1,name match in supplier catalog,https://www.selleckchem.com/products/Artesunate.html,unknown target,Catalog screening is not an individual mechanism review.
 0,resveratrol,RESVERATROL,resveratrol,CHEMBL165,16,0,2,1,name match in supplier catalog,https://www.selleckchem.com/products/Resveratrol.html,unknown target,Catalog screening is not an individual mechanism review.
 0,chlorhexidine,CHLORHEXIDINE,chlorhexidine,CHEMBL790,15,0,1,1,name match in supplier catalog,https://www.selleckchem.com/products/chlorhexidine.html,unknown target,Catalog screening is not an individual mechanism review.
@@ -11,7 +10,6 @@ priority,drug_key,generic,display_name,source_ids,trial_count,fda_application_re
 0,l-citrulline,L-CITRULLINE,citrulline,CHEMBL444814,12,0,1,1,name match in supplier catalog,https://www.selleckchem.com/products/l-citrulline.html,unknown target,Catalog screening is not an individual mechanism review.
 0,berberine,BERBERINE,berberine,CHEMBL295124,11,0,1,1,name match in supplier catalog,https://www.selleckchem.com/products/berberine.html,unknown target,Catalog screening is not an individual mechanism review.
 0,sulforaphane,SULFORAPHANE,sulforaphane,CHEMBL48802,11,0,1,1,name match in supplier catalog,https://www.selleckchem.com/products/sulforaphane.html,unknown target,Catalog screening is not an individual mechanism review.
-0,folic acid,FOLIC ACID,Roche,CHEMBL1622,10,1,3,1,name match in supplier catalog,https://www.selleckchem.com/products/folic-acid.html,unknown target,Catalog screening is not an individual mechanism review.
 0,moxidectin,MOXIDECTIN,moxidectin,CHEMBL2104415,10,1,3,1,name match in supplier catalog,https://www.selleckchem.com/products/moxidectin.html,unknown target,Catalog screening is not an individual mechanism review.
 0,taurine,TAURINE,O-due,CHEMBL239243,10,0,1,1,name match in supplier catalog,https://www.selleckchem.com/products/Taurine.html,unknown target,Catalog screening is not an individual mechanism review.
 0,thymoquinone,THYMOQUINONE,thymoquinone,CHEMBL1672002,9,0,3,1,name match in supplier catalog,https://www.selleckchem.com/products/thymoquinone.html,unknown target,Catalog screening is not an individual mechanism review.
@@ -42,10 +40,8 @@ priority,drug_key,generic,display_name,source_ids,trial_count,fda_application_re
 0,fasoracetam,FASORACETAM,AEVI-001,CHEMBL2106179,2,0,1,1,name match in supplier catalog,https://www.selleckchem.com/products/fasoracetam-ns-105.html,unknown target,Catalog screening is not an individual mechanism review.
 0,glatiramer,GLATIRAMER ACETATE,Glatopa,CHEMBL1201507,2,1,1,1,name match in supplier catalog,https://www.selleckchem.com/products/glatiramer-acetate.html,unknown target,Catalog screening is not an individual mechanism review.
 0,glutathione,GLUTATHIONE,glutathione,CHEMBL1543,2,0,1,1,name match in supplier catalog,https://www.selleckchem.com/products/glutathione.html,unknown target,Catalog screening is not an individual mechanism review.
-0,iron dextran,IRON DEXTRAN,Ferrum,CHEMBL1201544,2,1,1,1,name match in supplier catalog,https://www.selleckchem.com/products/iron-dextran.html,unknown target,Catalog screening is not an individual mechanism review.
 0,perillyl alcohol,PERILLYL ALCOHOL,perillyl alcohol,CHEMBL236687,2,0,1,1,name match in supplier catalog,https://www.selleckchem.com/products/perillyl-alcohol.html,unknown target,Catalog screening is not an individual mechanism review.
 0,plumbagin,PLUMBAGIN,PCUR-101,CHEMBL295316,2,0,1,1,name match in supplier catalog,https://www.selleckchem.com/products/plumbagin.html,unknown target,Catalog screening is not an individual mechanism review.
-0,potassium chloride,POTASSIUM CHLORIDE,K+8,CHEMBL1200731,2,1,1,1,name match in supplier catalog,https://www.selleckchem.com/products/potassium-chloride.html,unknown target,Catalog screening is not an individual mechanism review.
 0,stiripentol,STIRIPENTOL,Diacomit,CHEMBL1983350,2,1,1,1,name match in supplier catalog,https://www.selleckchem.com/products/stiripentol.html,unknown target,Catalog screening is not an individual mechanism review.
 0,triptolide,TRIPTOLIDE,triptolide,CHEMBL463763,2,0,1,1,name match in supplier catalog,https://www.selleckchem.com/products/triptolide.html,unknown target,Catalog screening is not an individual mechanism review.
 0,vinpocetine,VINPOCETINE,Cavinton,CHEMBL71752,2,0,1,1,name match in supplier catalog,https://www.selleckchem.com/products/vinpocetine-cavinton.html,unknown target,Catalog screening is not an individual mechanism review.
@@ -82,11 +78,7 @@ priority,drug_key,generic,display_name,source_ids,trial_count,fda_application_re
 0,urapidil,URAPIDIL,urapidil,CHEMBL279229,1,0,2,1,name match in supplier catalog,https://www.selleckchem.com/products/urapidil.html,unknown target,Catalog screening is not an individual mechanism review.
 0,vgx-1027,VGX-1027,GLS-1027,CHEMBL1320667,1,0,1,1,name match in supplier catalog,https://www.selleckchem.com/products/vgx-1027.html,unknown target,Catalog screening is not an individual mechanism review.
 0,abametapir,ABAMETAPIR,Xeglyze,CHEMBL2205807,0,1,1,1,name match in supplier catalog,https://www.selleckchem.com/products/abametapir.html,unknown target,Catalog screening is not an individual mechanism review.
-1,sodium chloride,SODIUM CHLORIDE,Salex,CHEMBL1200574,46,1,1,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
-1,albumin human,ALBUMIN HUMAN,Buminate,CHEMBL1201451,41,1,1,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
-1,ferric carboxymaltose,FERRIC CARBOXYMALTOSE,Injectafer,CHEMBL2108597,41,1,1,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 1,hydrogen peroxide,HYDROGEN PEROXIDE,Eskata,CHEMBL71595,23,1,1,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
-1,ferric derisomaltose,FERRIC DERISOMALTOSE,Diafertm,CHEMBL4298187,22,1,1,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 1,reproxalap,REPROXALAP,ADX-102,CHEMBL4297210,20,0,1,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 1,nitrous oxide,NITROUS OXIDE,Entonox,CHEMBL1234579,18,1,1,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 1,acoltremon,ACOLTREMON,AVX-012,CHEMBL2441929,17,1,1,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
@@ -102,7 +94,6 @@ priority,drug_key,generic,display_name,source_ids,trial_count,fda_application_re
 1,papaverine,PAPAVERINE,papaverine,CHEMBL19224,8,0,2,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 1,pegloticase,PEGLOTICASE,Puricase,CHEMBL1237025,8,1,1,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 1,lotilaner,LOTILANER,Xdemvy,CHEMBL3707310,7,1,1,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
-1,omacetaxine mepesuccinate,OMACETAXINE MEPESUCCINATE,Synribo,CHEMBL46286,7,1,1,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 1,phenol,PHENOL,S.b. ward,CHEMBL14060,7,0,7,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 1,antroquinonol,ANTROQUINONOL,antroquinonol,CHEMBL3235620,6,0,1,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 1,beclomethasone,BECLOMETHASONE,Beclometason,CHEMBL1586,6,0,1,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
@@ -112,7 +103,6 @@ priority,drug_key,generic,display_name,source_ids,trial_count,fda_application_re
 1,icosapent ethyl,ICOSAPENT ETHYL,Vascepa,CHEMBL2095209,6,1,1,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 1,porfimer,PORFIMER SODIUM,Photobarr,CHEMBL1201481,6,1,1,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 1,ingenol mebutate,INGENOL MEBUTATE,Picato,CHEMBL1863513,5,1,1,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
-1,mannitol,MANNITOL,Diosmol,CHEMBL689,5,1,2,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 1,oritavancin,ORITAVANCIN,oritavancin,CHEMBL1688530,5,0,1,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 1,pegzilarginase,PEGZILARGINASE,Loargys,CHEMBL4297803,5,1,1,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 1,tocotrienol,TOCOTRIENOL,tocotrienol,CHEMBL120643,5,0,1,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
@@ -199,7 +189,6 @@ priority,drug_key,generic,display_name,source_ids,trial_count,fda_application_re
 2,upadacitinib,UPADACITINIB,Rinvoq,CHEMBL3622821|CHEMBL5315119,58,1,0,1,name match in supplier catalog,https://www.selleckchem.com/products/upadacitinib.html,unknown target,Catalog screening is not an individual mechanism review.
 2,doxycycline,DOXYCYCLINE,Oracea,CHEMBL1200699|CHEMBL2364574,48,1,0,1,name match in supplier catalog,https://www.selleckchem.com/products/doxycycline.html,unknown target,Catalog screening is not an individual mechanism review.
 2,atropine,ATROPINE,Atropen,CHEMBL2146146|CHEMBL517712,46,1,0,1,name match in supplier catalog,https://www.selleckchem.com/products/atropine.html,unknown target,Catalog screening is not an individual mechanism review.
-2,dextrose,DEXTROSE,Capd,CHEMBL1222250,38,1,0,1,name match in supplier catalog,https://www.selleckchem.com/products/Dextrose(D-glucose).html,unknown target,Catalog screening is not an individual mechanism review.
 2,pentoxifylline,PENTOXIFYLLINE,Trental,CHEMBL628,34,1,0,1,name match in supplier catalog,https://www.selleckchem.com/products/pentoxifylline.html,unknown target,Catalog screening is not an individual mechanism review.
 2,sugammadex,SUGAMMADEX,Bridion,CHEMBL2107374|CHEMBL2111107,34,1,0,1,name match in supplier catalog,https://www.selleck.cn/products/sugammadex.html,unknown target,Catalog screening is not an individual mechanism review.
 2,vancomycin,VANCOMYCIN,Vancor,CHEMBL1200628|CHEMBL262777,33,1,0,1,name match in supplier catalog,https://www.selleckchem.com/products/vancomycin.html,unknown target,Catalog screening is not an individual mechanism review.
@@ -360,7 +349,6 @@ priority,drug_key,generic,display_name,source_ids,trial_count,fda_application_re
 2,cenicriviroc,CENICRIVIROC,cenicriviroc,CHEMBL2105686|CHEMBL2110727,3,0,0,1,name match in supplier catalog,https://www.selleckchem.com/products/cenicriviroc.html,unknown target,Catalog screening is not an individual mechanism review.
 2,cirtuvivint,CIRTUVIVINT,cirtuvivint,CHEMBL4784318,3,0,0,1,name match in supplier catalog,https://www.selleckchem.com/products/cirtuvivint.html,unknown target,Catalog screening is not an individual mechanism review.
 2,clemizole,CLEMIZOLE,clemizole,CHEMBL1407943,3,0,0,1,name match in supplier catalog,https://www.selleck.cn/products/clemizole.html,unknown target,Catalog screening is not an individual mechanism review.
-2,dianhydrogalactitol,DIANHYDROGALACTITOL,dianhydrogalactitol,CHEMBL3137322,3,0,0,1,name match in supplier catalog,https://www.selleckchem.com/products/dianhydrogalactitol-val-083.html,unknown target,Catalog screening is not an individual mechanism review.
 2,dronedarone,DRONEDARONE,Multaq,CHEMBL1201729|CHEMBL184412,3,1,0,1,name match in supplier catalog,https://www.selleckchem.com/products/dronedarone.html,unknown target,Catalog screening is not an individual mechanism review.
 2,gedatolisib,GEDATOLISIB,gedatolisib,CHEMBL592445,3,1,0,1,name match in supplier catalog,https://www.selleckchem.com/products/pki587.html,unknown target,Catalog screening is not an individual mechanism review.
 2,hypericin,HYPERICIN,hypericin,CHEMBL286494|CHEMBL5314602,3,0,0,1,name match in supplier catalog,https://www.selleckchem.com/products/hypericin.html,unknown target,Catalog screening is not an individual mechanism review.
@@ -454,7 +442,6 @@ priority,drug_key,generic,display_name,source_ids,trial_count,fda_application_re
 2,hydroxytyrosol,HYDROXYTYROSOL,hydroxytyrosol,CHEMBL1950045,1,0,0,1,name match in supplier catalog,https://www.selleckchem.com/products/hydroxytyrosol.html,unknown target,Catalog screening is not an individual mechanism review.
 2,hypromellose,HYPROMELLOSE,Artelac,CHEMBL2108956,1,0,0,1,name match in supplier catalog,https://www.selleckchem.com/products/hypromellose.html,unknown target,Catalog screening is not an individual mechanism review.
 2,indole-3-carbinol,INDOLE-3-CARBINOL,indole-3-carbinol,CHEMBL155625,1,0,0,1,name match in supplier catalog,https://www.selleckchem.com/products/Indole-3-carbinol.html,unknown target,Catalog screening is not an individual mechanism review.
-2,lactulose,LACTULOSE,Acilac,CHEMBL296306,1,1,0,1,name match in supplier catalog,https://www.selleckchem.com/products/Lactulose(Enulose).html,unknown target,Catalog screening is not an individual mechanism review.
 2,lanolin,LANOLIN,lanolin,CHEMBL2108387,1,0,0,1,name match in supplier catalog,https://www.selleckchem.com/products/lanolin.html,unknown target,Catalog screening is not an individual mechanism review.
 2,levomefolic acid,LEVOMEFOLIC ACID,Bodyfolin,CHEMBL1231574,1,0,0,1,name match in supplier catalog,https://www.selleckchem.com/products/levomefolic-acid.html,unknown target,Catalog screening is not an individual mechanism review.
 2,levomenol,LEVOMENOL,alpha-bisabolol,CHEMBL1096927,1,0,0,1,name match in supplier catalog,https://www.selleckchem.com/products/levomenol.html,unknown target,Catalog screening is not an individual mechanism review.
@@ -598,7 +585,6 @@ priority,drug_key,generic,display_name,source_ids,trial_count,fda_application_re
 3,streptococcus pneumoniae polysaccharide conjugated to corynebacterium diphtheriae crm197,STREPTOCOCCUS PNEUMONIAE POLYSACCHARIDE CONJUGATED TO CORYNEBACTERIUM DIPHTHERIAE CRM197,Prevenar,CHEMBL6068493,13,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,telisotuzumab adizutecan,TELISOTUZUMAB ADIZUTECAN,ABBV-400,CHEMBL6068181,13,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,ubidecarenone,UBIDECARENONE,ubiquinol,CHEMBL454801,13,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
-3,amino acids,AMINO ACIDS,Trophamine,CHEMBL1201498,12,1,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,conbercept,CONBERCEPT,conbercept,CHEMBL2108313,12,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,dordaviprone,DORDAVIPRONE,ONC201,CHEMBL4297310|CHEMBL6068398,12,1,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,lisdexamfetamine,LISDEXAMFETAMINE,Elvanse,CHEMBL1201178|CHEMBL1201222,12,1,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
@@ -841,7 +827,6 @@ priority,drug_key,generic,display_name,source_ids,trial_count,fda_application_re
 3,bleximenib,BLEXIMENIB,bleximenib,CHEMBL5314509,4,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,bp-14979,BP-14979,BP1.4979,CHEMBL4297484,4,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,bromelains,BROMELAINS,Ananase,CHEMBL2109027,4,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
-3,calcium gluconate,CALCIUM GLUCONATE,Calglucon,CHEMBL2106119,4,1,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,cebranopadol,CEBRANOPADOL,cebranopadol,CHEMBL2364605,4,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,choline,CHOLINE,choline,CHEMBL2105935|CHEMBL920,4,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,cilmostim,CILMOSTIM,CSF-1,CHEMBL2108239,4,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
@@ -1012,7 +997,6 @@ priority,drug_key,generic,display_name,source_ids,trial_count,fda_application_re
 3,peppermint oil,PEPPERMINT OIL,Mintec,CHEMBL2108758,3,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,perflenapent,PERFLENAPENT,Echogen,CHEMBL1899801,3,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,pexipepimut-s,PEXIPEPIMUT-S,PDS0101,CHEMBL5095479,3,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
-3,polyethylene glycol 3350,POLYETHYLENE GLYCOL 3350,Miralax,CHEMBL1201479,3,1,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,posoleucel,POSOLEUCEL,Viralym-m,CHEMBL4594340,3,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,pulrodemstat besilate,PULRODEMSTAT BESILATE,CC-90011,CHEMBL4650360,3,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,puxitatug samrotecan,PUXITATUG SAMROTECAN,AZD8205,CHEMBL5314766,3,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
@@ -1099,7 +1083,6 @@ priority,drug_key,generic,display_name,source_ids,trial_count,fda_application_re
 3,centella asiatica extract,CENTELLA ASIATICA EXTRACT,Oneness,CHEMBL5095437,2,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,centhaquine,CENTHAQUINE,centhaquine,CHEMBL4594437|CHEMBL4650227,2,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,cep-11981,CEP-11981,ESK981,CHEMBL2010872,2,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
-3,"charcoal, activated","CHARCOAL, ACTIVATED",activated charcoal,CHEMBL2106049,2,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,chlorin e6,CHLORIN E6,chlorin e6,CHEMBL1956500,2,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,cimlanod,CIMLANOD,BMS-986231,CHEMBL4297915,2,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,cocoa,COCOA,cocoa,CHEMBL2108233,2,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
@@ -1134,7 +1117,6 @@ priority,drug_key,generic,display_name,source_ids,trial_count,fda_application_re
 3,ferric pyrophosphate,FERRIC PYROPHOSPHATE,Triferic,CHEMBL3833317|CHEMBL4297752,2,1,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,folinic acid,FOLINIC ACID,folinic acid,CHEMBL1232801,2,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,forimtamig,FORIMTAMIG,forimtamig,CHEMBL5314680,2,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
-3,fosgemcitabine palabenamide,FOSGEMCITABINE PALABENAMIDE,NUC-1031,CHEMBL3126004,2,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,garlic,GARLIC,garlic oil,CHEMBL2108463,2,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,gebasaxturev,GEBASAXTUREV,coxsackievirus A21,CHEMBL5095439,2,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,gefurulimab,GEFURULIMAB,ALXN1720,CHEMBL5095307,2,1,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
@@ -1143,7 +1125,6 @@ priority,drug_key,generic,display_name,source_ids,trial_count,fda_application_re
 3,gemibotulinumtoxin a,GEMIBOTULINUMTOXIN A,gemibotulinumtoxinA,CHEMBL4594337,2,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,glutamate decarboxylase 2,GLUTAMATE DECARBOXYLASE 2,glutamic acid decarboxylase,CHEMBL4594599,2,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,greziprubart,GREZIPRUBART,STSA-1002,CHEMBL6068253,2,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
-3,hetastarch,HETASTARCH,Hespan,CHEMBL2108448,2,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,hexaminolevulinate,HEXAMINOLEVULINATE,Hexvix,CHEMBL1201784|CHEMBL1201785,2,1,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,hmpl-453,HMPL-453,HMPL-453,CHEMBL4650297,2,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,human neuregulin-1 recombinant (177-237),HUMAN NEUREGULIN-1 RECOMBINANT (177-237),rhNRG-1,CHEMBL4594600,2,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
@@ -1210,7 +1191,6 @@ priority,drug_key,generic,display_name,source_ids,trial_count,fda_application_re
 3,plg-0206,PLG-0206,PLG0206,CHEMBL5315035,2,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,polaprezinc,POLAPREZINC,zinc L-carnosine,CHEMBL3184454,2,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,polihexanide,POLIHEXANIDE,Akantior,CHEMBL2106939,2,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
-3,polyethylene glycol 4000,POLYETHYLENE GLYCOL 4000,Idrolax,CHEMBL2108780,2,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,potassium sodium hydrogen,POTASSIUM SODIUM HYDROGEN CITRATE,Cg 120,CHEMBL6068001,2,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,prademagene zamikeracel,PRADEMAGENE ZAMIKERACEL,EB-101,CHEMBL4594312,2,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,pravibismane,PRAVIBISMANE,MBN-101,CHEMBL5314962,2,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
@@ -1400,7 +1380,6 @@ priority,drug_key,generic,display_name,source_ids,trial_count,fda_application_re
 3,detomidine,DETOMIDINE,detomidine,CHEMBL2110829,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,deutarserine,DEUTARSERINE,CTP-692,CHEMBL4650463,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,dexfadrostat,DEXFADROSTAT,dexfadrostat,CHEMBL287677,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
-3,dextran 40,DEXTRAN 40,Dextran-m,CHEMBL2109168,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,diazoxide choline,DIAZOXIDE CHOLINE,diazoxide choline,CHEMBL4297276,1,1,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,dibotermin alfa,DIBOTERMIN ALFA,Inductos,CHEMBL2109171,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,dilanubicel,DILANUBICEL,NLA101,CHEMBL4297239,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
@@ -1443,7 +1422,6 @@ priority,drug_key,generic,display_name,source_ids,trial_count,fda_application_re
 3,fgfr inhibitor debio 1347,FGFR INHIBITOR DEBIO 1347,Debio 1347,CHEMBL3907479,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,fibrin,FIBRIN,fibrin,CHEMBL2108390,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,fibroblast growth factor-1,FIBROBLAST GROWTH FACTOR-1,Bio-fd&c afgf,CHEMBL4297954,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
-3,fish oil triglycerides,FISH OIL TRIGLYCERIDES,Omegaven,CHEMBL4297535,1,1,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,flubentylosin,FLUBENTYLOSIN,ABBV-4083,CHEMBL4649378,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,fluoroestradiol,FLUOROESTRADIOL,F-18 16 alpha-fluoroestradiol,CHEMBL1627367,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,fosclevudine alafenamide,FOSCLEVUDINE ALAFENAMIDE,ATI-2173,CHEMBL5095214,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
@@ -1501,7 +1479,6 @@ priority,drug_key,generic,display_name,source_ids,trial_count,fda_application_re
 3,iodine,IODINE,iodine complex,CHEMBL1201225,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,iodofalan,IODOFALAN,iodofalan,CHEMBL1235284,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,ip-2018,IP-2018,IP2018,CHEMBL4650310,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
-3,irofulven,IROFULVEN,irofulven,CHEMBL118218,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,isomiosamine,ISOMIOSAMINE,Isomyosamine,CHEMBL6068056,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,isopropyl alcohol,ISOPROPYL ALCOHOL,Manugel,CHEMBL582,1,1,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,izuralimab,IZURALIMAB,XmAb23104,CHEMBL4802269,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
@@ -1542,7 +1519,6 @@ priority,drug_key,generic,display_name,source_ids,trial_count,fda_application_re
 3,marzeptacog alfa (activated),MARZEPTACOG ALFA (ACTIVATED),marzeptacog alfa (activated),CHEMBL4298072,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,mb-12,MB-12,MB12,CHEMBL204224,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,mecbotamab vedotin,MECBOTAMAB VEDOTIN,BA3011,CHEMBL5095312,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
-3,melphalan flufenamide,MELPHALAN FLUFENAMIDE,Pepaxti,CHEMBL4297403|CHEMBL4303060,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,menaquinone,MENAQUINONE,menaquinone,CHEMBL4297659,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,methoxyamine,METHOXYAMINE,methoxyamine,CHEMBL1213633|CHEMBL1609430,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,methylcellulose,METHYLCELLULOSE,Celevac,CHEMBL2109198,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
@@ -1610,7 +1586,6 @@ priority,drug_key,generic,display_name,source_ids,trial_count,fda_application_re
 3,phi-101,PHI-101,PHI-101,CHEMBL4802136,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,pirepemat,PIREPEMAT,pirepemat,CHEMBL5095193,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,pirmitegravir,PIRMITEGRAVIR,pirmitegravir,CHEMBL5095077,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
-3,pixantrone,PIXANTRONE,Pixuvri,CHEMBL167731|CHEMBL2103844,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,pl-8177,PL-8177,PL8177,CHEMBL3977876,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,plantago seed,PLANTAGO SEED,psyllium,CHEMBL2108130,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,platelet concentrate,PLATELET CONCENTRATE,cold-stored platelet concentrate,CHEMBL2108774,1,0,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
@@ -1767,7 +1742,6 @@ priority,drug_key,generic,display_name,source_ids,trial_count,fda_application_re
 3,cipaglucosidase alfa,CIPAGLUCOSIDASE ALFA,Pombiliti,CHEMBL4594329,0,1,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,copper histidine,COPPER HISTIDINE,COPPER HISTIDINE,CHEMBL4297731,0,1,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,copper oxodotreotide cu-64,COPPER OXODOTREOTIDE CU-64,Detectnet,CHEMBL4297339,0,1,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
-3,cysteine,CYSTEINE,Elcys,CHEMBL1200630|CHEMBL863,0,1,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,etrasimod arginine,ETRASIMOD ARGININE,Velsipity,CHEMBL3989933,0,1,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,floretyrosine f18,FLORETYROSINE F18,FLORETYROSINE F18,CHEMBL477278,0,1,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,florquinitau f18,FLORQUINITAU F18,FLORQUINITAU F18,CHEMBL4802252,0,1,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
@@ -1784,8 +1758,6 @@ priority,drug_key,generic,display_name,source_ids,trial_count,fda_application_re
 3,pegulicianine,PEGULICIANINE ACETATE,Lumisight,CHEMBL4594345,0,1,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,piflufolastat f18,PIFLUFOLASTAT F18,Pylarify,CHEMBL4297334,0,1,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,riboflavin 5'-phosphate,RIBOFLAVIN 5'-PHOSPHATE,Photrexa,CHEMBL1201794|CHEMBL3989697,0,1,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
-3,selenious acid,SELENIOUS ACID,SELENIOUS ACID,CHEMBL2009089,0,1,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
-3,sodium glycerophosphate,SODIUM GLYCEROPHOSPHATE,SODIUM GLYCEROPHOSPHATE,CHEMBL6067979,0,1,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,sodium pertechnetate tc 99m,SODIUM PERTECHNETATE TC 99M,Minitec,CHEMBL2096641,0,1,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,taletrectinib adipate,TALETRECTINIB ADIPATE,TALETRECTINIB ADIPATE,CHEMBL4650361,0,1,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.
 3,technetium tc 99m albumin aggregated,TECHNETIUM TC 99M ALBUMIN AGGREGATED,An-maa,CHEMBL1201522,0,1,0,0,no name match in the two screened supplier catalogs,,unknown target,Catalog screening is not an individual mechanism review.

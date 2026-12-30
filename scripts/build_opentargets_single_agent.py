@@ -127,8 +127,8 @@ def main():
         group_names={(name,typ) for name,typ,moa in g['moa_groups']}
         evidence=None
         if g['key'] in non_target:
-            t={'id':'non_target','gene':'','name':'Non-target therapy','class':'Non-target therapy'};status='conventional cytotoxic chemotherapy'
             evidence=non_target[g['key']]
+            t={'id':'non_target','gene':'','name':'Non-targeted therapy','class':'Non-targeted therapy'};status=evidence['category']
         elif g['key'] in overrides:
             evidence=overrides[g['key']]
             if evidence['ensembl_target_id'] not in targets:raise ValueError('Unknown curated target '+g['key'])
@@ -222,7 +222,7 @@ def main():
          'Reports with multiple mapped drugs are excluded; this is not proof of monotherapy.',
          'FDA approval status uses FDA application records from all available years, while the window count uses 2017–2026 application records. Original application dates are not necessarily first ingredient approvals; approval does not verify target or indication.',
          'Names are simplified using a limited salt suffix list; unresolved synonyms may remain.',
-         'Conventional cytotoxic chemotherapy is labeled non-target therapy for this view, even though many cytotoxic medicines have molecular mechanisms; the list is not exhaustive.',
+         'Non-targeted therapy includes selected supportive and replacement uses and conventional cytotoxic chemotherapy. This describes the documented use, not proof that the substance lacks molecular interactions; classification is incomplete and may differ by indication.',
          'A single source-recorded family or complex is presented at family or complex level; this is not proof that the source identifies it as the primary target.',
          'Open Targets integrates multiple upstream sources and includes electronically inferred mechanisms.',
          'Historical exact-name target leads are unverified and excluded from rankings; reported interactions may be secondary or experimental.',

@@ -41,6 +41,18 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(self.drugs['brivanib']['target']['id'], 'unclear')
         self.assertEqual(self.drugs['linsitinib']['target']['name'], 'IGF1R / INSR')
 
+    def test_non_targeted_uses_are_separate_from_unknown(self):
+        for key, category in [('sodium chloride', 'fluid and electrolyte replacement'),
+                              ('albumin human', 'volume replacement'),
+                              ('dextrose', 'nutrition and fluid replacement')]:
+            drug = self.drugs[key]
+            self.assertEqual(drug['target']['id'], 'non_target')
+            self.assertEqual(drug['target_assignment'], category)
+            self.assertTrue(drug['target_evidence']['source_url'].startswith('https://'))
+        for key in ('curcumin', 'pirfenidone'):
+            self.assertEqual(self.drugs[key]['target']['id'], 'unclear')
+        self.assertFalse(any(t['id'] == 'non_target' for t in self.data['targets']))
+
     def test_rankings_reconcile(self):
         groups = defaultdict(list)
         for drug in self.data['drugs']:
