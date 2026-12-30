@@ -180,7 +180,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Modified</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">December 29, 2026</p>
+      <p class="date-modified">December 30, 2026</p>
     </div>
   </div>
     
@@ -191,10 +191,11 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>This resource explores the relationship between therapeutic targets and drugs, combining the approved-drug baseline from <em>The evolving landscape of drug targets</em> with an additional TTD clinical-development dataset and FDA evidence. The integrated analysis and the original paper-based explorer are separate views with different coverage. FDA indication coverage in the original catalog is partial: as of October 13, 2026, 164 of 1,766 catalog drugs have a verified earliest indication; 1,602 remain pending review. Pending records are not evidence that a drug lacks FDA approval.</p>
+<p>The primary analysis below uses Open Targets Platform 26.12 to explore drugs and their targets. Earlier analyses based on <em>The evolving landscape of drug targets</em>, TTD and FDA evidence are retained separately and have different coverage. FDA indication coverage in the original catalog is partial: as of October 13, 2026, 164 of 1,766 catalog drugs have a verified earliest indication; 1,602 remain pending review. Pending records are not evidence that a drug lacks FDA approval.</p>
 <link rel="stylesheet" href="../../posts/2026-10-02-drug-target-landscape/integrated-analysis.css">
 <link rel="stylesheet" href="../../posts/2026-10-02-drug-target-landscape/audited-analysis.css">
 <link rel="stylesheet" href="../../posts/2026-10-02-drug-target-landscape/fda-annual.css">
+<link rel="stylesheet" href="../../posts/2026-10-02-drug-target-landscape/opentargets-analysis.css">
 <div id="landscape-app" class="landscape-app page-columns page-full">
   <section class="landscape-panel landscape-attribution" aria-label="Data sources">
     <p><strong>Paper baseline:</strong> <a href="https://doi.org/10.1038/s41573-026-01530-3" target="_blank" rel="noopener"><em>The evolving landscape of drug targets</em></a>. The integrated figures also use Therapeutic Target Database records and FDA evidence; the original explorer includes a separately sourced clinical pilot and FDA indication layer.</p>
@@ -204,7 +205,13 @@ ul.task-list li input[type="checkbox"] {
       <p class="landscape-muted"><strong>Construction note:</strong> AI-assisted extraction, coding, and drafting contributed to this resource. The release passed scripted data and source-link checks, but its selected clinical pilot is not a systematic review; verify consequential interpretations against the linked primary sources.</p>
     </details>
   </section>
-  <nav class="landscape-jump-nav" aria-label="Explore this dashboard"><button type="button" data-jump="fda-annual">FDA approvals by year</button><button type="button" data-jump="audited-landscape">Drug–target analysis</button><button type="button" data-jump="target-explorer">Browse target classes</button><button type="button" data-jump="drug-explorer-title">Find a drug</button><button type="button" data-jump="clinical-explorer">Clinical pilot</button></nav>
+  <nav class="landscape-jump-nav" aria-label="Explore this dashboard"><button type="button" data-jump="opentargets-landscape">Open Targets analysis</button><button type="button" data-jump="fda-annual">FDA approvals by year</button><button type="button" data-jump="audited-landscape">Drug–target analysis</button><button type="button" data-jump="target-explorer">Browse target classes</button><button type="button" data-jump="drug-explorer-title">Find a drug</button><button type="button" data-jump="clinical-explorer">Clinical pilot</button></nav>
+  <section id="opentargets-landscape" class="landscape-panel">
+    <h2 class="anchored">Drug development by target: Open Targets</h2>
+    <p>Explore single-drug records from <a href="https://platform.opentargets.org/">Open Targets Platform 26.12</a>. The study window is 2017–2026; the ClinicalTrials.gov snapshot is through November 3, 2026. Open Targets integrates clinical, regulatory and mechanism data from multiple sources.</p>
+    <p>Drugs with one recorded target are shown under that target. Multiple or unrecorded targets are labeled unclear; a single recorded target is not necessarily the main target. Brand names are displayed when available, otherwise the study name. Common salt suffixes are grouped. Studies reporting multiple mapped drugs are excluded; this does not prove the remaining studies used only one drug. A small set of conventional cytotoxic drugs is labeled non-target therapy.</p>
+    <div id="ot-view" role="region" aria-live="polite">Loading Open Targets data…</div>
+  </section>
   <section id="fda-annual" class="landscape-panel fda-annual" aria-labelledby="fda-annual-title">
     <h2 id="fda-annual-title" class="anchored">New FDA approvals by year</h2>
     <p>How many novel medicines and selected cell or gene therapies did the FDA approve each year from 2015 through 2026?</p>
@@ -213,6 +220,7 @@ ul.task-list li input[type="checkbox"] {
     <div id="fda-annual-chart" role="region" aria-live="polite">Loading FDA approval data…</div>
     <p class="fda-annual-note">Sources: <a href="https://www.fda.gov/drugs/novel-drug-approvals-fda">FDA CDER novel drug lists</a>; <a href="https://www.fda.gov/vaccines-blood-biologics/cellular-gene-therapy-products/approved-cellular-and-gene-therapy-products">FDA CBER product pages and approval letters</a>. The 2026 total is preliminary while the year remains open. CDER product details for 2019 and 2021–2026 have been checked against FDA's annual lists; earlier CBER product details have been checked against FDA approval decisions. CBER year totals are still incomplete.</p>
   </section>
+  <details class="landscape-panel"><summary><strong>Earlier combined-source target analysis</strong></summary>
   <section id="audited-landscape" class="landscape-panel audited-landscape" aria-labelledby="audited-title">
     <h2 id="audited-title" class="anchored">A wider view of drug targets</h2>
     <p class="audited-lede">Which targets have the most drugs in our data—and how many of those drugs have a reported approval? Select any bar to inspect the underlying records.</p>
@@ -270,6 +278,7 @@ ul.task-list li input[type="checkbox"] {
       <div id="audit-disease" class="audited-chart" data-label="Distinct drugs by source-reported disease area"></div><div id="audit-disease-detail" class="audited-detail" hidden="" aria-live="polite"></div>
     </details>
   </section>
+  </details>
   <details class="landscape-panel"><summary><strong>Earlier integrated analysis (different source subset)</strong></summary>
   <section id="integrated-landscape" class="landscape-panel integrated-landscape" aria-labelledby="ia-title">
     <h2 id="ia-title" class="anchored">Drug development across targets</h2>
@@ -1662,6 +1671,7 @@ ul.task-list li input[type="checkbox"] {
   });
 })();
 </script>
+<script src="../../posts/2026-10-02-drug-target-landscape/opentargets-analysis.js" defer=""></script>
 <script src="../../posts/2026-10-02-drug-target-landscape/audited-analysis.js?v=20261106-2" defer=""></script>
 <script src="../../posts/2026-10-02-drug-target-landscape/integrated-analysis.js?v=20261106-2" defer=""></script>
 <script src="../../posts/2026-10-02-drug-target-landscape/fda-annual.js?v=20261229-1" defer=""></script>
