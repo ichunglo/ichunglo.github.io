@@ -13,11 +13,18 @@ import duckdb
 SALTS=('dihydrochloride','hydrochloride','hydrobromide','dimesylate','dimesilate','dimaleate',
        'dihydrate','trihydrate','monohydrate','hemihydrate','phosphate','phosphates','sulfate',
        'sulphate','mesylate','mesilate','besylate','maleate','fumarate','succinate','citrate',
-       'acetate','tartrate','tosylate','ditosylate','sodium','potassium','calcium','magnesium',
+       'acetate','bitartrate','tartrate','strontium','tosylate','ditosylate','sodium','potassium','calcium','magnesium',
        'disodium','dipotassium','meglumine','lactate','tromethamine','hydroxide')
 
 # Conventional cytotoxic examples, not an exhaustive drug-class vocabulary.
-NON_TARGET_CYTOTOXICS={'cisplatin','carboplatin','oxaliplatin','cyclophosphamide','ifosfamide','melphalan','busulfan','temozolomide'}
+CURATION_DIR=Path(__file__).resolve().parents[1]/'data/opentargets-26.12'
+
+def curated_rows(filename):
+    with (CURATION_DIR/filename).open(encoding='utf-8-sig',newline='') as f:
+        rows=list(csv.DictReader(f))
+    keys=[r['drug_key'] for r in rows]
+    if len(keys)!=len(set(keys)):raise ValueError('Duplicate curation key in '+filename)
+    return {r['drug_key']:r for r in rows}
 
 def base_name(name):
     s=re.sub(r'\s+',' ',(name or '').strip().casefold())
@@ -56,6 +63,7 @@ def main():
         path=a.input_dir/item['file']
         if hashlib.sha256(path.read_bytes()).hexdigest()!=item['sha256']:raise ValueError('Source hash mismatch '+item['dataset'])
     db=duckdb.connect();root=a.input_dir
+    overrides=curated_rows('curated-targets.csv'); non_target=curated_rows('curated-nontarget.csv')
     drugs=db.execute('select id,name,drugType,tradeNames from read_parquet(?)',[str(root/'drug_molecule.parquet')]).fetchall()
     targets={r[0]:{'id':r[0],'gene':r[1] or '', 'name':r[2] or '', 'class':target_class(r[3])}
              for r in db.execute('select id,approvedSymbol,approvedName,targetClass from read_parquet(?)',[str(root/'target.parquet')]).fetchall()}
@@ -65,18 +73,26 @@ def main():
         key=base_name(name)
         if not key:continue
         g=groups.setdefault(key,{'key':key,'names':set(),'brands':set(),'ids':set(),'types':set(),
-             'targets':set(),'named_targets':set(),'mechanisms':set(),'curations':set(),'trial':{},'fda':{}})
+             'targets':set(),'named_targets':set(),'mechanisms':set(),'curations':set(),'moa_groups':{},'trial':{},'fda':{}})
         g['names'].add(name);g['ids'].add(did);g['types'].add(typ or 'Unknown');ids[did]=key
         for b in brands or []:
             label=(b.get('label') or '').strip()
             if label and not re.search(r'component|\s\+\s|\sand\s',label,re.I):g['brands'].add(label)
-    moas=db.execute('select chemblIds,targets,targetName,targetType,mechanismOfAction,curation from read_parquet(?)',[str(root/'drug_mechanism_of_action.parquet')]).fetchall()
-    for mids,tids,tname,ttype,mechanism,curation in moas:
+    moas=db.execute('select chemblIds,targets,targetName,targetType,mechanismOfAction,curation,"references" from read_parquet(?)',[str(root/'drug_mechanism_of_action.parquet')]).fetchall()
+    for mids,tids,tname,ttype,mechanism,curation,refs in moas:
         for key in {ids[x] for x in (mids or []) if x in ids}:
             g=groups[key];g['targets'].update(t for t in (tids or []) if t in targets)
             if not tids and tname:g['named_targets'].add((tname,ttype or ''))
             if mechanism:g['mechanisms'].add(mechanism)
             if curation:g['curations'].add(curation)
+            if tname and mechanism:
+                group_key=(tname,ttype or '',mechanism)
+                info=g['moa_groups'].setdefault(group_key,{'targets':set(),'references':set(),'curation':set()})
+                info['targets'].update(t for t in (tids or []) if t in targets)
+                if curation:info['curation'].add(curation)
+                for ref in refs or []:
+                    for url in (ref.get('urls') or []):
+                        if url.startswith(('http://','https://')):info['references'].add(url)
     sql='''select id,source,origin,clinicalStage,trialStudyType,trialStartDate,year,url,drugs,qualityControls
       from read_parquet(?) where (source='ClinicalTrials.gov' and trialStudyType='INTERVENTIONAL'
       and trialStartDate between ?::DATE and ?::DATE and len(qualityControls)=0)
@@ -94,12 +110,25 @@ def main():
     for g in groups.values():
         if not g['trial'] and not any(a.start <= (x['year'] or 0) <= a.end for x in g['fda'].values()):continue
         tids=g['targets']; named=g['named_targets']
-        if g['key'] in NON_TARGET_CYTOTOXICS:
-            t={'id':'non_target','gene':'','name':'Non-target therapy','class':'Non-target therapy'};status='conventional cytotoxic therapy'
+        evidence=None
+        if g['key'] in non_target:
+            t={'id':'non_target','gene':'','name':'Non-target therapy','class':'Non-target therapy'};status='conventional cytotoxic chemotherapy'
+            evidence=non_target[g['key']]
+        elif g['key'] in overrides:
+            evidence=overrides[g['key']]
+            if evidence['ensembl_target_id'] not in targets:raise ValueError('Unknown curated target '+g['key'])
+            t=targets[evidence['ensembl_target_id']];status='FDA label: curated main target'
         elif len(tids)==1 and not named:
             t=targets[next(iter(tids))];status='single recorded target'
         elif not tids and len(named)==1:
             name,typ=next(iter(named));t={'id':'source:'+name,'gene':'','name':name,'class':'Other / unclear'};status='single recorded target'
+        elif len(g['moa_groups'])==1 and not named and len(tids)>1 and next(iter(g['moa_groups']))[1] in ('protein family','protein complex','protein complex group'):
+            name,typ,moa=next(iter(g['moa_groups']))
+            group=g['moa_groups'][(name,typ,moa)]
+            stable=hashlib.sha256((typ+'|'+name).casefold().encode('utf8')).hexdigest()[:16]
+            t={'id':'group:'+stable,'gene':'','name':name,'class':'Protein family / complex'}
+            status='one source-recorded target family or complex'
+            evidence={'mechanism':moa,'target_type':typ,'source':'Open Targets Platform 26.12','curation':sorted(group['curation']),'member_target_ids':sorted(group['targets']),'urls':sorted(group['references'])[:10]}
         else:
             t={'id':'unclear','gene':'','name':'Unclear target','class':'Other / unclear'};status='unclear: multiple or unreported targets'
         trial=sorted(g['trial'].values(),key=lambda x:(x['year'] or 9999,x['id']))
@@ -110,7 +139,7 @@ def main():
         shown=brands[0] if brands else ((trial[0]['name'] if trial else '') or names[0])
         selected.append({'key':g['key'],'name':shown,'generic':names[0],'brands':brands,
           'source_ids':sorted(g['ids']),'category':sorted(g['types']),'target':t,
-          'target_assignment':status,'target_count':len(tids)+len(named),
+          'target_assignment':status,'target_count':len(tids)+len(named),'target_evidence':evidence,
           'mechanisms':sorted(g['mechanisms']),'curation':sorted(g['curations']),
           'has_trial':bool(trial),'has_fda':bool(fda),'has_fda_window':bool(fda_window),'trial_count':len(trial),
           'first_trial_year':trial[0]['year'] if trial else None,
@@ -120,6 +149,8 @@ def main():
         counts['fda_window_drugs']+=bool(fda_window)
         counts['unclear_drugs']+=t['id']=='unclear'
         counts['non_target_drugs']+=t['id']=='non_target'
+        counts['family_complex_drugs']+=t['id'].startswith('group:')
+        counts['curated_target_drugs']+=status=='FDA label: curated main target'
     selected.sort(key=lambda r:(r['name'].casefold(),r['key']))
     bytarget=collections.defaultdict(lambda:{'trial':set(),'fda':set(),'drugs':set(),'target':None})
     for r in selected:
@@ -137,7 +168,8 @@ def main():
          'Reports with multiple mapped drugs are excluded; this is not proof of monotherapy.',
          'FDA approval status uses FDA application records from all available years, while the window count uses 2017–2026 application records. Original application dates are not necessarily first ingredient approvals; approval does not verify target or indication.',
          'Names are simplified using a limited salt suffix list; unresolved synonyms may remain.',
-         'A small explicit list of conventional cytotoxic drugs is labeled non-target therapy; this classification is not exhaustive.',
+         'Conventional cytotoxic chemotherapy is labeled non-target therapy for this view, even though many cytotoxic medicines have molecular mechanisms; the list is not exhaustive.',
+         'A single source-recorded family or complex is presented at family or complex level; this is not proof that the source identifies it as the primary target.',
          'Open Targets integrates multiple upstream sources and includes electronically inferred mechanisms.']}
     payload={'meta':meta,'targets':ranking,'drugs':selected}
     a.output_json.parent.mkdir(parents=True,exist_ok=True)

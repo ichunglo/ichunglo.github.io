@@ -1,0 +1,9 @@
+drug_key,ensembl_target_id,evidence,source_url
+guselkumab,ENSG00000110944,IL23A (IL-23 p19): antibody binds p19 and blocks IL-23 receptor interaction.,https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761061s034lbl.pdf#page=19
+risankizumab,ENSG00000110944,IL23A (IL-23 p19): antibody binds p19 and blocks IL-23 receptor interaction.,https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761105s053lbl.pdf#page=18
+tildrakizumab,ENSG00000110944,IL23A (IL-23 p19): antibody binds p19 and blocks IL-23 receptor interaction.,https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761067s027lbl.pdf#page=8
+mirikizumab,ENSG00000110944,IL23A (IL-23 p19): antibody binds p19 and blocks IL-23 receptor interaction.,https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761279s005lbl.pdf#page=9
+ustekinumab,ENSG00000113302,IL12B (p40): antibody binds the subunit shared by IL-12 and IL-23.,https://www.accessdata.fda.gov/drugsatfda_docs/nda/2025/761379Orig1s000Lbl.pdf#page=21
+spesolimab,ENSG00000115598,IL1RL2 (IL-36 receptor): antibody binds receptor and blocks ligand activation.,https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761244s004s006lbl.pdf#page=9
+trastuzumab deruxtecan,ENSG00000141736,ERBB2 (HER2): antibody-directed surface target; conjugated payload inhibits topoisomerase I.,https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761139s038s042lbl.pdf#page=35
+sacituzumab govitecan,ENSG00000184292,TACSTD2 (TROP-2): antibody-directed surface target; conjugated SN-38 inhibits topoisomerase I.,https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/761115s063lbl.pdf#page=25
