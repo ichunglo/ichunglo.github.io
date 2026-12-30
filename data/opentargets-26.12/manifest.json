@@ -1,0 +1,43 @@
+{
+  "release": "26.12",
+  "retrieved_utc": "2026-12-30T16:59:02.705550+00:00",
+  "files": [
+    {
+      "dataset": "drug_molecule",
+      "url": "https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/26.12/output/drug_molecule/00000000.parquet",
+      "file": "drug_molecule.parquet",
+      "bytes": 7005520,
+      "sha256": "79ebd0a8f1f96c06ad6216828b83482a3223212230d50066c38f2ceb543661ce"
+    },
+    {
+      "dataset": "drug_mechanism_of_action",
+      "url": "https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/26.12/output/drug_mechanism_of_action/00000000.parquet",
+      "file": "drug_mechanism_of_action.parquet",
+      "bytes": 433290,
+      "sha256": "7372be5218a54be4b723656b897c52707493a22439e34a6460cd63e8e3f53789"
+    },
+    {
+      "dataset": "clinical_target",
+      "url": "https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/26.12/output/clinical_target/00000000.parquet",
+      "file": "clinical_target.parquet",
+      "bytes": 2688349,
+      "sha256": "69a0d61e5a2725aa193d8aa29254b76362e07f6a66cbb5bd8166ddb218ce47e1"
+    },
+    {
+      "dataset": "clinical_report",
+      "url": "https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/26.12/output/clinical_report/00000000.parquet",
+      "file": "clinical_report.parquet",
+      "bytes": 58521656,
+      "sha256": "22c7424a55a6562e49c496e5ad3f2e0c47a2c745dadddbe6a3bd5e11ea9f6aed"
+    },
+    {
+      "dataset": "target",
+      "url": "https://ftp.ebi.ac.uk/pub/databases/opentargets/platform/26.12/output/target/00000000.parquet",
+      "file": "target.parquet",
+      "bytes": 21482174,
+      "sha256": "ded9b23ddf20b8e9f8132d8e1afd6ac6997757503e6d766da8013d9cbecbd0cc"
+    }
+  ],
+  "source": "Open Targets Platform versioned FTP",
+  "license": "See Open Targets dataset terms."
+}

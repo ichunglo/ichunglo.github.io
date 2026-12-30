@@ -2,6 +2,9 @@ project:
   type: website
   output-dir: _site
   resources:
+    - data/generated/opentargets-single-agent-2026.json
+    - posts/2026-10-02-drug-target-landscape/opentargets-analysis.js
+    - posts/2026-10-02-drug-target-landscape/opentargets-analysis.css
     - data/generated/landscape.json
     - data/generated/blog-target-analysis.json
     - data/generated/audited-landscape-analysis.json
