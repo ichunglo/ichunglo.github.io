@@ -1,0 +1,17 @@
+{
+  "retrieved_utc": "2026-12-30T17:46:15.405847+00:00",
+  "files": [
+    {
+      "file": "20261217-L1700-Bioactive-Compound-Library-I-96-well.xlsx",
+      "url": "https://file.selleckchem.com/downloads/library/20261217-L1700-Bioactive-Compound-Library-I-96-well.xlsx",
+      "bytes": 3467471,
+      "sha256": "71291fec1deb1c79f56c33e9c10b5b9fa5abb4e4f65d1f66c54ba06ea744b910"
+    },
+    {
+      "file": "20261217-L1300-FDA-approved-Drug-Library-96-well.xlsx",
+      "url": "https://file.selleckchem.com/downloads/library/20261217-L1300-FDA-approved-Drug-Library-96-well.xlsx",
+      "bytes": 1407617,
+      "sha256": "0608b8c958067e3f77dbdb232a86dd663e7068b6a98a901929da286fc7936973"
+    }
+  ]
+}

@@ -7,3 +7,7 @@ tirzepatide,GIPR / GLP1R,GIPR|GLP1R,FDA describes agonism of both GIP and GLP-1 
 niraparib,PARP enzymes,PARP1|PARP2,FDA describes PARP enzyme inhibition including PARP1 and PARP2.,https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/214876s000lbl.pdf#page=17
 olaparib,PARP enzymes,PARP1|PARP2|PARP3,"FDA describes PARP enzyme inhibition including PARP1, PARP2 and PARP3.",https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/208558s031lbl.pdf#page=28
 talazoparib,PARP enzymes,PARP1|PARP2,FDA describes PARP enzyme inhibition including PARP1 and PARP2.,https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217439s004lbl.pdf#page=17
+defactinib,FAK / PYK2,PTK2|PTK2B,FDA describes inhibition of FAK and PYK2.,https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/219616s000lbl.pdf#page=17
+domatinostat,Class I HDAC (HDAC1 / 2 / 3),HDAC1|HDAC2|HDAC3,"SelleckChem describes inhibition of HDAC1, HDAC2 and HDAC3 and also reports LSD1 activity; roles in the clinical effect are not established.",https://www.selleckchem.com/products/4sc-202.html
+elafibranor,PPAR alpha / delta,PPARA|PPARD,FDA describes activation of PPAR alpha and delta as potentially relevant; PPAR gamma activity is also observed in vitro.,https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/218860s003lbl.pdf#page=11
+saroglitazar,PPAR alpha / gamma,PPARA|PPARG,SelleckChem reports agonist activity at both PPAR alpha and PPAR gamma.,https://www.selleckchem.com/products/saroglitazar.html

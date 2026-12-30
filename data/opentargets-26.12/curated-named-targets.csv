@@ -1,0 +1,7 @@
+drug_key,target_name,target_type,evidence,source_url
+aficamten,Cardiac myosin,Protein family / complex,FDA describes inhibition of cardiac myosin motor protein; the label does not identify a single gene.,https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/219083s000lbl.pdf
+amphotericin b,Fungal ergosterol,Non-protein target,FDA describes binding to ergosterol in fungal cell membranes.,https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/050740s031lbl.pdf
+deferiprone,Iron,Non-protein target,FDA describes iron chelation; the target is not a protein.,https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/208030s009lbl.pdf
+dornase alfa,Extracellular DNA,Non-protein target,FDA describes an enzyme that cleaves extracellular DNA in mucus.,https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/103532s5191lbl.pdf
+methoxsalen,DNA (after UVA activation),Non-protein target,FDA describes covalent binding to DNA after photoactivation; the source notes other mechanisms may contribute.,https://www.accessdata.fda.gov/drugsatfda_docs/nda/99/20969_clinphrmr_P1.pdf#page=3
+nystatin,Fungal ergosterol,Non-protein target,PubChem describes binding to ergosterol in fungal membranes; direct targeting of a human protein is not asserted.,https://pubchem.ncbi.nlm.nih.gov/compound/Nystatin

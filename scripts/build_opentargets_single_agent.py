@@ -69,7 +69,15 @@ def main():
             if row['match_tier']!='strict exact canonical name' or row['risk_flags']:
                 raise ValueError('Unaccepted historical candidate: '+row['ot_key'])
             candidates[row['ot_key']].append(row)
-    overrides=curated_rows('curated-targets.csv'); curated_groups=curated_rows('curated-target-groups.csv'); non_target=curated_rows('curated-nontarget.csv')
+    overrides=curated_rows('curated-targets.csv'); curated_groups=curated_rows('curated-target-groups.csv'); non_target=curated_rows('curated-nontarget.csv'); named_overrides=curated_rows('curated-named-targets.csv')
+    supplier=collections.defaultdict(list)
+    with (CURATION_DIR/'selleck-catalog-candidates.csv').open(encoding='utf-8-sig',newline='') as f:
+        for row in csv.DictReader(f):
+            if not row['product_url'].startswith(('https://www.selleckchem.com/','https://www.selleck.cn/','https://file.selleckchem.com/')):
+                raise ValueError('Unexpected supplier URL: '+row['product_url'])
+            supplier[row['drug_key']].append(row)
+    with (CURATION_DIR/'selleck-screened-drugs.csv').open(encoding='utf-8-sig',newline='') as f:
+        supplier_screened={row['drug_key'] for row in csv.DictReader(f)}
     drugs=db.execute('select id,name,drugType,tradeNames from read_parquet(?)',[str(root/'drug_molecule.parquet')]).fetchall()
     targets={r[0]:{'id':r[0],'gene':r[1] or '', 'name':r[2] or '', 'class':target_class(r[3])}
              for r in db.execute('select id,approvedSymbol,approvedName,targetClass from read_parquet(?)',[str(root/'target.parquet')]).fetchall()}
@@ -124,7 +132,12 @@ def main():
         elif g['key'] in overrides:
             evidence=overrides[g['key']]
             if evidence['ensembl_target_id'] not in targets:raise ValueError('Unknown curated target '+g['key'])
-            t=targets[evidence['ensembl_target_id']];status='FDA label: curated main target'
+            t=targets[evidence['ensembl_target_id']];status='reviewed source-supported main target'
+        elif g['key'] in named_overrides:
+            evidence=named_overrides[g['key']]
+            name=evidence['target_name'];kind=evidence['target_type']
+            stable=hashlib.sha256((kind+'|'+name).casefold().encode('utf8')).hexdigest()[:16]
+            t={'id':'named:'+stable,'gene':'','name':name,'class':kind};status='reviewed named target; see evidence'
         elif g['key'] in curated_groups:
             evidence=curated_groups[g['key']]
             genes=evidence['member_genes'].split('|')
@@ -132,7 +145,7 @@ def main():
             if {targets[tid]['gene'] for tid in member_ids} != set(genes):raise ValueError('Curated group members missing from source '+g['key'])
             evidence=dict(evidence,member_target_ids=member_ids)
             name=evidence['target_name'];stable=hashlib.sha256(('FDA group|'+name).casefold().encode('utf8')).hexdigest()[:16]
-            t={'id':'group:'+stable,'gene':'','name':name,'class':'Protein family / complex'};status='FDA label: curated target group'
+            t={'id':'group:'+stable,'gene':'','name':name,'class':'Protein family / complex'};status='reviewed source-supported target group'
         elif len(tids)==1 and not named:
             t=targets[next(iter(tids))];status='single recorded target'
         elif not tids and len(named)==1:
@@ -149,7 +162,7 @@ def main():
                 'member_target_ids':sorted(set().union(*(r['targets'] for r in records))),
                 'urls':sorted(set().union(*(r['references'] for r in records)))[:10]}
         else:
-            t={'id':'unclear','gene':'','name':'Unclear target','class':'Other / unclear'};status='unclear: multiple or unreported targets'
+            t={'id':'unclear','gene':'','name':'Unknown target','class':'Other / unclear'};status='unknown: target not established'
         trial=sorted(g['trial'].values(),key=lambda x:(x['year'] or 9999,x['id']))
         fda=sorted(g['fda'].values(),key=lambda x:(x['year'] or 9999,x['id']))
         fda_window=[x for x in fda if a.start <= (x['year'] or 0) <= a.end]
@@ -168,9 +181,14 @@ def main():
                     'source_role':candidate['mechanism_or_role'],'association_scope':candidate['association_scope'],
                     'source_url':candidate['source_url'] or 'https://doi.org/10.1038/s41573-026-01530-3',
                     'source_detail':candidate['source_detail'],'evidence_id':candidate['evidence_id']})
+        supplier_leads=[];supplier_status='not screened in these supplier catalogs'
+        if t['id']=='unclear' and g['key'] in supplier_screened:
+            supplier_status='name match in supplier catalog' if supplier.get(g['key']) else 'no name match in the two screened supplier catalogs'
+            for row in supplier.get(g['key'],[]):
+                supplier_leads.append({k:row[k] for k in ('catalog_id','product_name','target_categories','product_url','match_method','source_id_count','product_count')})
         selected.append({'key':g['key'],'name':shown,'generic':names[0],'brands':brands,
           'source_ids':sorted(g['ids']),'category':sorted(g['types']),'target':t,
-          'target_assignment':status,'target_count':len(tids)+len(named),'target_evidence':evidence,'possible_target_records':possible,
+          'target_assignment':status,'target_count':len(tids)+len(named),'target_evidence':evidence,'possible_target_records':possible,'supplier_catalog_status':supplier_status,'supplier_catalog_leads':supplier_leads,
           'mechanisms':sorted(g['mechanisms']),'curation':sorted(g['curations']),
           'has_trial':bool(trial),'has_fda':bool(fda),'has_fda_window':bool(fda_window),'trial_count':len(trial),
           'first_trial_year':trial[0]['year'] if trial else None,
@@ -181,8 +199,11 @@ def main():
         counts['unclear_drugs']+=t['id']=='unclear'
         counts['non_target_drugs']+=t['id']=='non_target'
         counts['family_complex_drugs']+=t['id'].startswith('group:')
-        counts['curated_target_drugs']+=status=='FDA label: curated main target'
-        counts['curated_group_drugs']+=status=='FDA label: curated target group'
+        counts['curated_target_drugs']+=status=='reviewed source-supported main target'
+        counts['curated_named_drugs']+=status=='reviewed named target; see evidence'
+        counts['supplier_catalog_matches']+=bool(supplier_leads)
+        counts['supplier_catalog_no_match']+=t['id']=='unclear' and supplier_status=='no name match in the two screened supplier catalogs'
+        counts['curated_group_drugs']+=status=='reviewed source-supported target group'
         counts['historical_candidate_drugs']+=bool(possible)
     selected.sort(key=lambda r:(r['name'].casefold(),r['key']))
     bytarget=collections.defaultdict(lambda:{'trial':set(),'fda':set(),'drugs':set(),'target':None})
@@ -204,7 +225,8 @@ def main():
          'Conventional cytotoxic chemotherapy is labeled non-target therapy for this view, even though many cytotoxic medicines have molecular mechanisms; the list is not exhaustive.',
          'A single source-recorded family or complex is presented at family or complex level; this is not proof that the source identifies it as the primary target.',
          'Open Targets integrates multiple upstream sources and includes electronically inferred mechanisms.',
-         'Historical exact-name target leads are unverified and excluded from rankings; reported interactions may be secondary or experimental.']}
+         'Historical exact-name target leads are unverified and excluded from rankings; reported interactions may be secondary or experimental.',
+         'Selleck product matches are unverified catalog-name leads, not established mechanisms; the two downloadable libraries do not cover either supplier website exhaustively.']}
     payload={'meta':meta,'targets':ranking,'drugs':selected}
     a.output_json.parent.mkdir(parents=True,exist_ok=True)
     a.output_json.write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf8')
