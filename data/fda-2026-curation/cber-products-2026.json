@@ -1,0 +1,98 @@
+[
+  {
+    "product": "KRESLADI",
+    "active_ingredient": "marnetegragene autotemcel",
+    "approval_date": "2026-03-26",
+    "center": "CBER",
+    "application_number": "125806",
+    "product_page_url": "https://www.fda.gov/vaccines-blood-biologics/kresladi",
+    "approval_letter_url": "https://www.fda.gov/media/191723/download",
+    "indication": "Pediatric severe leukocyte adhesion deficiency I due to biallelic ITGB2 variants, without an HLA-matched sibling donor.",
+    "record_status": "FDA_product_page_and_original_approval_confirmed",
+    "notes": ""
+  },
+  {
+    "product": "OTARMENI",
+    "active_ingredient": "lunsotogene parvec-cwha",
+    "approval_date": "2026-04-23",
+    "center": "CBER",
+    "application_number": "125874",
+    "product_page_url": "https://www.fda.gov/vaccines-blood-biologics/otarmeni",
+    "approval_letter_url": "https://www.fda.gov/media/192490/download",
+    "indication": "Patients with specified severe-to-profound hearing loss due to biallelic OTOF variants and no prior cochlear implant in the same ear.",
+    "record_status": "FDA_product_page_and_original_approval_confirmed",
+    "notes": "Approval letter link obtained from FDA product page; tool could not retrieve PDF content. Annual CBER table gives the date."
+  },
+  {
+    "product": "TREGZI",
+    "active_ingredient": "allogeneic regulatory T cell immunotherapy with HSPC and T cells-vldq",
+    "approval_date": "2026-06-30",
+    "center": "CBER",
+    "application_number": "125868",
+    "product_page_url": "https://www.fda.gov/vaccines-blood-biologics/tregzi",
+    "approval_letter_url": "https://www.fda.gov/media/193424/download",
+    "indication": "Matched-donor transplantation in adults with hematological malignancies.",
+    "record_status": "FDA_product_page_and_original_approval_confirmed",
+    "notes": "Replacement letter dated July 1 states effective approval remains June 30."
+  },
+  {
+    "product": "TUDRIQEV",
+    "active_ingredient": "vusolimogene oderparepvec-wtpg",
+    "approval_date": "2026-08-06",
+    "center": "CBER",
+    "application_number": "125827",
+    "product_page_url": "https://www.fda.gov/vaccines-blood-biologics/tudriqev",
+    "approval_letter_url": "https://www.fda.gov/media/194128/download",
+    "indication": "With nivolumab for adult patients with unresectable advanced cutaneous melanoma after progression on PD-1-blocking antibody therapy.",
+    "record_status": "FDA_product_page_and_original_approval_confirmed",
+    "notes": ""
+  },
+  {
+    "product": "GENGLYCOS",
+    "active_ingredient": "pariglasgene brecaparvovec-opnr",
+    "approval_date": "2026-08-19",
+    "center": "CBER",
+    "application_number": "125858",
+    "product_page_url": "https://www.fda.gov/vaccines-blood-biologics/genglycos",
+    "approval_letter_url": "https://www.fda.gov/media/194371/download",
+    "indication": "Adjunct to nutritional management in adults and children aged 8 years and older with glycogen storage disease type Ia.",
+    "record_status": "FDA_product_page_and_original_approval_confirmed",
+    "notes": "FDA product page lists original approval letter; annual CBER table gives date."
+  },
+  {
+    "product": "FAYUVI",
+    "active_ingredient": "rebisufligene etisparvovec-hopf",
+    "approval_date": "2026-09-17",
+    "center": "CBER",
+    "application_number": "125845",
+    "product_page_url": "https://www.fda.gov/vaccines-blood-biologics/fayuvi",
+    "approval_letter_url": "https://www.fda.gov/media/194921/download",
+    "indication": "Neurologic manifestations of MPS IIIA in pediatric patients with preserved neurodevelopmental function.",
+    "record_status": "FDA_product_page_and_original_approval_confirmed",
+    "notes": ""
+  },
+  {
+    "product": "VOCERYQ",
+    "active_ingredient": "doruxapapogene ralaplasmid and lalikinogene sifuplasmid-gxfd",
+    "approval_date": "2026-10-30",
+    "center": "CBER",
+    "application_number": "125825",
+    "product_page_url": "https://www.fda.gov/vaccines-blood-biologics/cellular-gene-therapy-products/voceryq",
+    "approval_letter_url": "https://www.fda.gov/media/196199/download",
+    "indication": "Reduce frequency of surgical papilloma excisions in adults with recurrent respiratory papillomatosis.",
+    "record_status": "FDA_product_page_and_original_approval_confirmed",
+    "notes": ""
+  },
+  {
+    "product": "ZENDDMYA",
+    "active_ingredient": "anitocabtagene autoleucel",
+    "approval_date": "2026-12-21",
+    "center": "CBER",
+    "application_number": "125864",
+    "product_page_url": "https://www.fda.gov/vaccines-blood-biologics/zenddmya",
+    "approval_letter_url": "https://www.fda.gov/media/197473/download",
+    "indication": "Adults with relapsed or refractory multiple myeloma after at least three prior lines including PI, IMiD and anti-CD38 therapy.",
+    "record_status": "FDA_product_page_and_original_approval_confirmed",
+    "notes": "FDA annual CBER table omits this product as of retrieval; FDA product page and FDA oncology approval notification confirm original approval."
+  }
+]

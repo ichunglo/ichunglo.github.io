@@ -1,0 +1,123 @@
+[
+  {
+    "year": 2015,
+    "cder_novel_drugs": 45,
+    "cder_coverage": "FDA_annual_count",
+    "cder_source_url": "https://www.fda.gov/media/184967/download",
+    "cber_cell_gene_therapies": null,
+    "cber_coverage": "not_yet_curated",
+    "combined_total": null,
+    "as_of_utc": "2026-12-29"
+  },
+  {
+    "year": 2016,
+    "cder_novel_drugs": 22,
+    "cder_coverage": "FDA_annual_count",
+    "cder_source_url": "https://www.fda.gov/media/184967/download",
+    "cber_cell_gene_therapies": null,
+    "cber_coverage": "not_yet_curated",
+    "combined_total": null,
+    "as_of_utc": "2026-12-29"
+  },
+  {
+    "year": 2017,
+    "cder_novel_drugs": 46,
+    "cder_coverage": "FDA_annual_count",
+    "cder_source_url": "https://www.fda.gov/media/184967/download",
+    "cber_cell_gene_therapies": null,
+    "cber_coverage": "not_yet_curated",
+    "combined_total": null,
+    "as_of_utc": "2026-12-29"
+  },
+  {
+    "year": 2018,
+    "cder_novel_drugs": 59,
+    "cder_coverage": "FDA_annual_count",
+    "cder_source_url": "https://www.fda.gov/media/184967/download",
+    "cber_cell_gene_therapies": null,
+    "cber_coverage": "not_yet_curated",
+    "combined_total": null,
+    "as_of_utc": "2026-12-29"
+  },
+  {
+    "year": 2019,
+    "cder_novel_drugs": 48,
+    "cder_coverage": "FDA_annual_count",
+    "cder_source_url": "https://www.fda.gov/media/184967/download",
+    "cber_cell_gene_therapies": null,
+    "cber_coverage": "not_yet_curated",
+    "combined_total": null,
+    "as_of_utc": "2026-12-29"
+  },
+  {
+    "year": 2020,
+    "cder_novel_drugs": 53,
+    "cder_coverage": "FDA_annual_count",
+    "cder_source_url": "https://www.fda.gov/media/184967/download",
+    "cber_cell_gene_therapies": null,
+    "cber_coverage": "not_yet_curated",
+    "combined_total": null,
+    "as_of_utc": "2026-12-29"
+  },
+  {
+    "year": 2021,
+    "cder_novel_drugs": 50,
+    "cder_coverage": "FDA_annual_count",
+    "cder_source_url": "https://www.fda.gov/media/184967/download",
+    "cber_cell_gene_therapies": null,
+    "cber_coverage": "not_yet_curated",
+    "combined_total": null,
+    "as_of_utc": "2026-12-29"
+  },
+  {
+    "year": 2022,
+    "cder_novel_drugs": 37,
+    "cder_coverage": "FDA_annual_count",
+    "cder_source_url": "https://www.fda.gov/media/184967/download",
+    "cber_cell_gene_therapies": null,
+    "cber_coverage": "not_yet_curated",
+    "combined_total": null,
+    "as_of_utc": "2026-12-29"
+  },
+  {
+    "year": 2023,
+    "cder_novel_drugs": 55,
+    "cder_coverage": "FDA_annual_count",
+    "cder_source_url": "https://www.fda.gov/media/184967/download",
+    "cber_cell_gene_therapies": null,
+    "cber_coverage": "not_yet_curated",
+    "combined_total": null,
+    "as_of_utc": "2026-12-29"
+  },
+  {
+    "year": 2024,
+    "cder_novel_drugs": 50,
+    "cder_coverage": "FDA_annual_count",
+    "cder_source_url": "https://www.fda.gov/media/184967/download",
+    "cber_cell_gene_therapies": null,
+    "cber_coverage": "not_yet_curated",
+    "combined_total": null,
+    "as_of_utc": "2026-12-29"
+  },
+  {
+    "year": 2025,
+    "cder_novel_drugs": 46,
+    "cder_coverage": "FDA_annual_count",
+    "cder_source_url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2025",
+    "cber_cell_gene_therapies": null,
+    "cber_coverage": "not_yet_curated",
+    "combined_total": null,
+    "as_of_utc": "2026-12-29"
+  },
+  {
+    "year": 2026,
+    "cder_novel_drugs": 61,
+    "cder_coverage": "FDA_list_year_to_date",
+    "cder_source_url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+    "cber_cell_gene_therapies": null,
+    "cber_coverage": "8_FDA_documented_products_year_to_date_not_exhaustiveness_certified",
+    "cber_documented_product_count": 8,
+    "combined_total": null,
+    "as_of_utc": "2026-12-29"
+  }
+]
