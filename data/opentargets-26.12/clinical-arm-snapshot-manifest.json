@@ -1,0 +1,111 @@
+{
+  "source": "https://clinicaltrials.gov/api/v2/studies",
+  "fields": "NCTId,StartDate,ArmGroupLabel,ArmGroupType,ArmGroupInterventionName,ArmGroupDescription,InterventionType,InterventionName,InterventionOtherName,InterventionArmGroupLabel,InterventionDescription",
+  "version_before": {
+    "apiVersion": "2.0.5",
+    "dataTimestamp": "2026-12-29T10:00:05"
+  },
+  "version_after": {
+    "apiVersion": "2.0.5",
+    "dataTimestamp": "2026-12-29T10:00:05"
+  },
+  "years": [
+    {
+      "year": 2015,
+      "query": "AREA[StartDate]RANGE[2015-01-01,2015-12-31] AND AREA[StudyType]INTERVENTIONAL AND (AREA[Phase]PHASE1 OR AREA[Phase]PHASE2 OR AREA[Phase]PHASE3 OR AREA[Phase]EARLY_PHASE1)",
+      "pages": 8,
+      "matched_studies": 3539,
+      "retrieved_utc": "2026-12-30T21:57:27.405380+00:00",
+      "sha256": "aa4865de4cf6b491a2866db5120f57fbe44a0516b250ac0f97e5991c416a3b1c"
+    },
+    {
+      "year": 2016,
+      "query": "AREA[StartDate]RANGE[2016-01-01,2016-12-31] AND AREA[StudyType]INTERVENTIONAL AND (AREA[Phase]PHASE1 OR AREA[Phase]PHASE2 OR AREA[Phase]PHASE3 OR AREA[Phase]EARLY_PHASE1)",
+      "pages": 8,
+      "matched_studies": 3558,
+      "retrieved_utc": "2026-12-30T21:57:27.426915+00:00",
+      "sha256": "3a06ac0d9cc3ff3d6939fcbef508f745459940074737f8f081d124093e9fe245"
+    },
+    {
+      "year": 2017,
+      "query": "AREA[StartDate]RANGE[2017-01-01,2017-12-31] AND AREA[StudyType]INTERVENTIONAL AND (AREA[Phase]PHASE1 OR AREA[Phase]PHASE2 OR AREA[Phase]PHASE3 OR AREA[Phase]EARLY_PHASE1)",
+      "pages": 8,
+      "matched_studies": 3696,
+      "retrieved_utc": "2026-12-30T21:57:27.377667+00:00",
+      "sha256": "fcedf07bb28386c81b28f00f979c080b9e0f7f018e7e96fc90de60dfe8ad96c2"
+    },
+    {
+      "year": 2018,
+      "query": "AREA[StartDate]RANGE[2018-01-01,2018-12-31] AND AREA[StudyType]INTERVENTIONAL AND (AREA[Phase]PHASE1 OR AREA[Phase]PHASE2 OR AREA[Phase]PHASE3 OR AREA[Phase]EARLY_PHASE1)",
+      "pages": 8,
+      "matched_studies": 3837,
+      "retrieved_utc": "2026-12-30T21:57:27.457887+00:00",
+      "sha256": "fb5a75730fa95e1c0d486f2a96015cc9567021177190bcf48e9d9a924422dda3"
+    },
+    {
+      "year": 2019,
+      "query": "AREA[StartDate]RANGE[2019-01-01,2019-12-31] AND AREA[StudyType]INTERVENTIONAL AND (AREA[Phase]PHASE1 OR AREA[Phase]PHASE2 OR AREA[Phase]PHASE3 OR AREA[Phase]EARLY_PHASE1)",
+      "pages": 9,
+      "matched_studies": 4061,
+      "retrieved_utc": "2026-12-30T21:57:37.747217+00:00",
+      "sha256": "a08c758650217118fe6d122cf2712215039d71cfc6c7aaa77906952ff0cbcf7e"
+    },
+    {
+      "year": 2020,
+      "query": "AREA[StartDate]RANGE[2020-01-01,2020-12-31] AND AREA[StudyType]INTERVENTIONAL AND (AREA[Phase]PHASE1 OR AREA[Phase]PHASE2 OR AREA[Phase]PHASE3 OR AREA[Phase]EARLY_PHASE1)",
+      "pages": 9,
+      "matched_studies": 4724,
+      "retrieved_utc": "2026-12-30T21:57:38.467583+00:00",
+      "sha256": "aeb32eeb7810cdfa0ced634935dbae28cca72b4c848a360d50309977f859539f"
+    },
+    {
+      "year": 2021,
+      "query": "AREA[StartDate]RANGE[2021-01-01,2021-12-31] AND AREA[StudyType]INTERVENTIONAL AND (AREA[Phase]PHASE1 OR AREA[Phase]PHASE2 OR AREA[Phase]PHASE3 OR AREA[Phase]EARLY_PHASE1)",
+      "pages": 10,
+      "matched_studies": 4984,
+      "retrieved_utc": "2026-12-30T21:57:39.538480+00:00",
+      "sha256": "35491570c70785ad2c5a23b5c7a25e8bb38dfc58aa75eb8c88509ca5abb64ac3"
+    },
+    {
+      "year": 2022,
+      "query": "AREA[StartDate]RANGE[2022-01-01,2022-12-31] AND AREA[StudyType]INTERVENTIONAL AND (AREA[Phase]PHASE1 OR AREA[Phase]PHASE2 OR AREA[Phase]PHASE3 OR AREA[Phase]EARLY_PHASE1)",
+      "pages": 9,
+      "matched_studies": 4532,
+      "retrieved_utc": "2026-12-30T21:57:38.560521+00:00",
+      "sha256": "d302a82646b65c1bf43e1944a80ce80995c6bf286b335ba7196fe051a2fd80ca"
+    },
+    {
+      "year": 2023,
+      "query": "AREA[StartDate]RANGE[2023-01-01,2023-12-31] AND AREA[StudyType]INTERVENTIONAL AND (AREA[Phase]PHASE1 OR AREA[Phase]PHASE2 OR AREA[Phase]PHASE3 OR AREA[Phase]EARLY_PHASE1)",
+      "pages": 9,
+      "matched_studies": 4564,
+      "retrieved_utc": "2026-12-30T21:57:48.432507+00:00",
+      "sha256": "7a9e931d37e0bf11f02a03714222de851fefdd5603fd2bf77754d53c74dfc93b"
+    },
+    {
+      "year": 2024,
+      "query": "AREA[StartDate]RANGE[2024-01-01,2024-12-31] AND AREA[StudyType]INTERVENTIONAL AND (AREA[Phase]PHASE1 OR AREA[Phase]PHASE2 OR AREA[Phase]PHASE3 OR AREA[Phase]EARLY_PHASE1)",
+      "pages": 10,
+      "matched_studies": 4683,
+      "retrieved_utc": "2026-12-30T21:57:49.955526+00:00",
+      "sha256": "678ec9e0a4ba1ef6fa014a41709640182c82208737d5ca44961503c935a27017"
+    },
+    {
+      "year": 2025,
+      "query": "AREA[StartDate]RANGE[2025-01-01,2025-12-31] AND AREA[StudyType]INTERVENTIONAL AND (AREA[Phase]PHASE1 OR AREA[Phase]PHASE2 OR AREA[Phase]PHASE3 OR AREA[Phase]EARLY_PHASE1)",
+      "pages": 10,
+      "matched_studies": 5090,
+      "retrieved_utc": "2026-12-30T21:57:50.414438+00:00",
+      "sha256": "05bd8f81265ebef9fc526808df7e462b40102afcfce16696fe0fe6d3482137fb"
+    },
+    {
+      "year": 2026,
+      "query": "AREA[StartDate]RANGE[2026-01-01,2026-12-31] AND AREA[StudyType]INTERVENTIONAL AND (AREA[Phase]PHASE1 OR AREA[Phase]PHASE2 OR AREA[Phase]PHASE3 OR AREA[Phase]EARLY_PHASE1)",
+      "pages": 11,
+      "matched_studies": 5121,
+      "retrieved_utc": "2026-12-30T21:57:52.505333+00:00",
+      "sha256": "961056cdff3a3c1ff973021161512378e8e5443224dd86c56d3a1b680a6497ad"
+    }
+  ],
+  "source_candidate_studies": 60456
+}

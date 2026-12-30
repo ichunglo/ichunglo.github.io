@@ -9,6 +9,7 @@ import re
 import sqlite3
 from pathlib import Path
 import duckdb
+from clinical_arm_filter import intervention_eligible
 
 SALTS=('dihydrochloride','hydrochloride','hydrobromide','dimesylate','dimesilate','dimaleate',
        'dihydrate','trihydrate','monohydrate','hemihydrate','phosphate','phosphates','sulfate',
@@ -55,7 +56,9 @@ def target_class(classes):
 def main():
     p=argparse.ArgumentParser();p.add_argument('--input-dir',type=Path,required=True)
     p.add_argument('--output-json',type=Path,required=True);p.add_argument('--output-sqlite',type=Path,required=True)
-    p.add_argument('--start',type=int,default=2017);p.add_argument('--end',type=int,default=2026);a=p.parse_args()
+    p.add_argument('--arm-dir',type=Path,required=True)
+    p.add_argument('--output-decisions',type=Path)
+    p.add_argument('--start',type=int,default=2015);p.add_argument('--end',type=int,default=2026);a=p.parse_args()
     if a.output_json.exists() or a.output_sqlite.exists():raise FileExistsError('Choose new output paths; existing files are not overwritten')
     manifest=json.loads((a.input_dir/'manifest.json').read_text(encoding='utf8'))
     if manifest['release']!='26.12':raise ValueError('Unexpected Open Targets release')
@@ -70,6 +73,19 @@ def main():
                 raise ValueError('Unaccepted historical candidate: '+row['ot_key'])
             candidates[row['ot_key']].append(row)
     overrides=curated_rows('curated-targets.csv'); curated_groups=curated_rows('curated-target-groups.csv'); non_target=curated_rows('curated-nontarget.csv'); named_overrides=curated_rows('curated-named-targets.csv')
+    arm_manifest=json.loads((a.arm_dir/'manifest.json').read_text(encoding='utf8'))
+    arm_records={}
+    for part in arm_manifest['years']:
+        path=a.arm_dir/f"arms-{part['year']}.jsonl"
+        if hashlib.sha256(path.read_bytes()).hexdigest()!=part['sha256']:raise ValueError('Arm snapshot checksum mismatch')
+        with path.open(encoding='utf8') as f:
+            for line in f:
+                study=json.loads(line);nct=study['protocolSection']['identificationModule']['nctId'].lower()
+                if nct in arm_records:raise ValueError('Duplicate registry record '+nct)
+                arm_records[nct]=study
+    cutoff=dt.date.fromisoformat(arm_manifest['version_after']['dataTimestamp'][:10])
+    audit=collections.Counter()
+    decisions=[]
     supplier=collections.defaultdict(list)
     with (CURATION_DIR/'selleck-catalog-candidates.csv').open(encoding='utf-8-sig',newline='') as f:
         for row in csv.DictReader(f):
@@ -117,12 +133,36 @@ def main():
         if len(items or [])!=1:continue
         x=items[0];did=x.get('drugId');key=ids.get(did)
         if not key:continue
+        if key in non_target and non_target[key]['category']!='conventional cytotoxic chemotherapy':
+            audit['excluded_supportive_use']+=1
+            if source=='ClinicalTrials.gov':decisions.append({'nct_id':rid,'drug_key':key,'source_name':x.get('drugFromSource') or '', 'decision':'excluded_supportive_use'})
+            continue
         g=groups[key];record={'id':rid,'url':url or '', 'year':start.year if start else year,
                               'name':x.get('drugFromSource') or '', 'stage':stage or ''}
+        if source=='ClinicalTrials.gov':
+            if stage not in ('EARLY_PHASE_1','PHASE_1','PHASE_1_2','PHASE_2','PHASE_2_3','PHASE_3'):
+                audit['excluded_phase_4_or_unknown']+=1;decisions.append({'nct_id':rid,'drug_key':key,'source_name':record['name'],'decision':'excluded_phase_4_or_unknown'});continue
+            if not start or start>cutoff:
+                audit['excluded_future_or_missing_start']+=1;decisions.append({'nct_id':rid,'drug_key':key,'source_name':record['name'],'decision':'excluded_future_or_missing_start'});continue
+            study=arm_records.get(rid.lower())
+            if not study:
+                audit['missing_registry_arm_record']+=1;decisions.append({'nct_id':rid,'drug_key':key,'source_name':record['name'],'decision':'missing_registry_arm_record'});continue
+            current_date=study['protocolSection'].get('statusModule',{}).get('startDateStruct',{}).get('date','')
+            if current_date and current_date[:4]!=str(start.year):
+                audit['registry_start_year_changed']+=1;decisions.append({'nct_id':rid,'drug_key':key,'source_name':record['name'],'decision':'registry_start_year_changed'});continue
+            arm,reason=intervention_eligible(study,record['name'],g['names']|g['brands'],base_name)
+            audit[reason]+=1
+            decisions.append({'nct_id':rid,'drug_key':key,'source_name':record['name'],'decision':reason,
+                              'arm_label':arm['arm_label'] if arm else '', 'intervention_name':arm['intervention_name'] if arm else '',
+                              'study_url':url or ''})
+            if not arm:continue
+            record.update(arm)
         (g['trial'] if source=='ClinicalTrials.gov' else g['fda'])[rid]=record
     selected=[];counts=collections.Counter();
     for g in groups.values():
-        if not g['trial'] and not any(a.start <= (x['year'] or 0) <= a.end for x in g['fda'].values()):continue
+        years=[x['year'] for x in g['fda'].values() if x['year']]
+        first_fda=min(years) if years else None
+        if not g['trial'] and not (first_fda and a.start <= first_fda <= a.end):continue
         tids=g['targets']; named=g['named_targets']
         group_names={(name,typ) for name,typ,moa in g['moa_groups']}
         evidence=None
@@ -152,20 +192,20 @@ def main():
             name,typ=next(iter(named));t={'id':'source:'+name,'gene':'','name':name,'class':'Other / unclear'};status='single recorded target'
         elif len(group_names)==1 and not named and len(tids)>1 and next(iter(group_names))[1] in ('protein family','protein complex','protein complex group'):
             name,typ=next(iter(group_names))
-            records=list(g['moa_groups'].values())
+            moa_records=list(g['moa_groups'].values())
             stable=hashlib.sha256((typ+'|'+name).casefold().encode('utf8')).hexdigest()[:16]
             t={'id':'group:'+stable,'gene':'','name':name,'class':'Protein family / complex'}
             status='one source-recorded target family or complex'
             evidence={'mechanism':'; '.join(sorted({moa for _,_,moa in g['moa_groups']})),
                 'target_type':typ,'source':'Open Targets Platform 26.12',
-                'curation':sorted(set().union(*(r['curation'] for r in records))),
-                'member_target_ids':sorted(set().union(*(r['targets'] for r in records))),
-                'urls':sorted(set().union(*(r['references'] for r in records)))[:10]}
+                'curation':sorted(set().union(*(r['curation'] for r in moa_records))),
+                'member_target_ids':sorted(set().union(*(r['targets'] for r in moa_records))),
+                'urls':sorted(set().union(*(r['references'] for r in moa_records)))[:10]}
         else:
             t={'id':'unclear','gene':'','name':'Unknown target','class':'Other / unclear'};status='unknown: target not established'
         trial=sorted(g['trial'].values(),key=lambda x:(x['year'] or 9999,x['id']))
         fda=sorted(g['fda'].values(),key=lambda x:(x['year'] or 9999,x['id']))
-        fda_window=[x for x in fda if a.start <= (x['year'] or 0) <= a.end]
+        fda_window=[x for x in fda if first_fda and a.start <= first_fda <= a.end and x['year']==first_fda]
         brands=sorted(g['brands'],key=lambda x:(len(x),x.casefold()))
         names=sorted(g['names'],key=lambda x:(len(x),x.casefold()))
         shown=brands[0] if brands else ((trial[0]['name'] if trial else '') or names[0])
@@ -211,24 +251,39 @@ def main():
         if r['target']['id'] in ('unclear','non_target'):continue
         v=bytarget[r['target']['id']];v['target']=r['target'];v['drugs'].add(r['key'])
         if r['has_trial']:v['trial'].add(r['key'])
-        if r['has_fda']:v['fda'].add(r['key'])
+        if r['has_fda_window']:v['fda'].add(r['key'])
     ranking=[dict(v['target'],drug_count=len(v['drugs']),trial_count=len(v['trial']),fda_count=len(v['fda'])) for v in bytarget.values()]
     ranking.sort(key=lambda r:(-r['trial_count'],-r['fda_count'],r['name']))
     meta={'source':'Open Targets Platform 26.12','retrieved_utc':manifest['retrieved_utc'],
-       'trial_snapshot':'AACT archive 2026-11-03 per Open Targets documentation', 'start':a.start,'end':a.end,
+       'trial_snapshot':'AACT archive 2026-11-03 per Open Targets documentation; registry arm details '+arm_manifest['version_after']['dataTimestamp'], 'start':a.start,'end':a.end,
+       'cohort_audit':dict(audit),
        'counts':dict(counts),'target_count':len(ranking),
        'limitations':['Single recorded target is not independently established as primary; multiple or missing targets are unclear.',
          'A trial start is the study start, not necessarily the date the drug entered development.',
-         'Reports with multiple mapped drugs are excluded; this is not proof of monotherapy.',
-         'FDA approval status uses FDA application records from all available years, while the window count uses 2017–2026 application records. Original application dates are not necessarily first ingredient approvals; approval does not verify target or indication.',
+         'Study inclusion requires a uniquely matched intervention in a single-drug experimental arm in phase 1–3; unlinked, mixed-arm, phase 4, combination and uncertain records are excluded. A registry arm does not prove first development or exclude undisclosed background use.',
+         'FDA window eligibility uses the earliest available FDA original-application record for the mapped drug in the selected window; it may not be its first ingredient approval. FDA coverage and identity mapping are incomplete.',
          'Names are simplified using a limited salt suffix list; unresolved synonyms may remain.',
-         'Non-targeted therapy includes selected supportive and replacement uses and conventional cytotoxic chemotherapy. This describes the documented use, not proof that the substance lacks molecular interactions; classification is incomplete and may differ by indication.',
+         'Identified supportive and replacement uses are excluded; conventional cytotoxic chemotherapy is retained as non-targeted therapy. These ingredient-level categories are incomplete and a drug may have different uses.',
          'A single source-recorded family or complex is presented at family or complex level; this is not proof that the source identifies it as the primary target.',
          'Open Targets integrates multiple upstream sources and includes electronically inferred mechanisms.',
          'Historical exact-name target leads are unverified and excluded from rankings; reported interactions may be secondary or experimental.',
          'Selleck product matches are unverified catalog-name leads, not established mechanisms; the two downloadable libraries do not cover either supplier website exhaustively.']}
     payload={'meta':meta,'targets':ranking,'drugs':selected}
     a.output_json.parent.mkdir(parents=True,exist_ok=True)
+    if a.output_decisions:
+        if a.output_decisions.exists():raise FileExistsError(a.output_decisions)
+        a.output_decisions.parent.mkdir(parents=True,exist_ok=True)
+        trial_info={}
+        for rid,source,origin,stage,study_type,start,year,url,items,qc in records:
+            if source=='ClinicalTrials.gov' and len(items or [])==1:
+                key=ids.get(items[0].get('drugId'))
+                trial_info[(rid,key)]={'trial_start':str(start or ''),'phase':stage or '',
+                                      'study_url':url or ''}
+        for decision in decisions:
+            decision.update(trial_info.get((decision['nct_id'],decision['drug_key']),{}))
+        with a.output_decisions.open('w',encoding='utf8',newline='') as f:
+            writer=csv.DictWriter(f,fieldnames=['nct_id','drug_key','source_name','trial_start','phase','decision','arm_label','intervention_name','study_url'])
+            writer.writeheader();writer.writerows(decisions)
     a.output_json.write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf8')
     if a.output_sqlite.exists():raise FileExistsError(a.output_sqlite)
     a.output_sqlite.parent.mkdir(parents=True,exist_ok=True)
