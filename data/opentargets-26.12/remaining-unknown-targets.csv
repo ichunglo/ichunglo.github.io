@@ -1,5 +1,4 @@
 priority,drug_key,generic,display_name,source_ids,trial_count,fda_application_recorded,historical_leads,supplier_leads,supplier_catalog_status,supplier_product_urls,review_outcome,review_note
-0,tucidinostat,TUCIDINOSTAT,Epidaza in china,CHEMBL3621988,82,0,4,1,name match in supplier catalog,https://www.selleckchem.com/products/tucidinostat-chidamide.html,unknown target,Catalog screening is not an individual mechanism review.
 0,curcumin,CURCUMIN,curcumin,CHEMBL140,44,0,19,1,name match in supplier catalog,https://www.selleckchem.com/products/Curcumin.html,unknown target,Catalog screening is not an individual mechanism review.
 0,pirfenidone,PIRFENIDONE,Esbriet,CHEMBL1256391,40,1,1,1,name match in supplier catalog,https://www.selleckchem.com/products/pirfenidone.html,unknown target,Catalog screening is not an individual mechanism review.
 0,methylene blue,METHYLENE BLUE,Provayblue,CHEMBL550495,29,1,2,1,name match in supplier catalog,https://www.selleckchem.com/products/methylene-blue.html,unknown target,Catalog screening is not an individual mechanism review.
@@ -372,7 +371,6 @@ priority,drug_key,generic,display_name,source_ids,trial_count,fda_application_re
 2,orlistat,ORLISTAT,Alli,CHEMBL175247,4,1,0,1,name match in supplier catalog,https://www.selleckchem.com/products/Orlistat(Alli).html,unknown target,Catalog screening is not an individual mechanism review.
 2,oxybutynin,OXYBUTYNIN,Urimin,CHEMBL1231,4,1,0,1,name match in supplier catalog,https://www.selleckchem.com/products/Oxybutynin(Ditropan).html,unknown target,Catalog screening is not an individual mechanism review.
 2,pexidartinib,PEXIDARTINIB,Turalio,CHEMBL3813873|CHEMBL3989973,4,1,0,1,name match in supplier catalog,https://www.selleckchem.com/products/pexidartinib-plx3397.html,unknown target,Catalog screening is not an individual mechanism review.
-2,pimicotinib,PIMICOTINIB,pimicotinib,CHEMBL5314535|CHEMBL6068433,4,1,0,1,name match in supplier catalog,https://www.selleckchem.com/products/pimicotinib.html,unknown target,Catalog screening is not an individual mechanism review.
 2,pyridoxine,PYRIDOXINE,Benadon,CHEMBL1200756|CHEMBL1364,4,0,0,1,name match in supplier catalog,https://www.selleckchem.com/products/pyridoxine.html,unknown target,Catalog screening is not an individual mechanism review.
 2,quinine,QUININE,Quinate,CHEMBL170|CHEMBL2359966,4,1,0,1,name match in supplier catalog,https://www.selleckchem.com/products/quinine.html,unknown target,Catalog screening is not an individual mechanism review.
 2,sodium benzoate,SODIUM BENZOATE,Mthwsh,CHEMBL1356,4,0,0,1,name match in supplier catalog,https://www.selleckchem.com/products/sodium-benzoate.html,unknown target,Catalog screening is not an individual mechanism review.
