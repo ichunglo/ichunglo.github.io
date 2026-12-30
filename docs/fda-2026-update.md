@@ -1,5 +1,15 @@
 # FDA and trial evidence update — December 29, 2026
 
+## Latest review: 2019 CDER, 2022 CBER and 2026 drug identities
+
+The current FDA layer uses `curated-events-v6.csv`, `curated-coverage-v3.csv`, and `curated-crosswalk-v2.csv`. It contains **390 source-verified product events** (347 CDER and 43 selected CBER). This includes all 48 FDA novel drugs in the 2019 report appendix: the 26 previously pending product rows were checked and 22 missing product rows were added. These are original approval events; annual-report summaries do not establish current marketing status or replace an FDA label. All events presently in this layer have been checked at the stated source level, but its product inventory is not complete for every year or FDA center.
+
+The 2026 crosswalk now contains 17 FDA ingredient-level identities: the original ten exact names and seven independently reviewed development-code aliases. Independent supporting URLs are in `fda-alias-next-review.csv`; the records do not establish formulation or salt equivalence, target mechanism for the approved use, or trial outcomes. The updated target display carries the seven extra drug-level approvals, not a new assertion about each target's role.
+
+FDA's archived 2022 CBER original-BLA table was reconciled row by row: five selected human cell/gene therapies were already in the layer, eight entries are outside its scope, and one is REBYOTA, a live microbial therapy. REBYOTA is recorded in the review inventory; this figure's selected human cell and gene therapy series does not count microbiota products. The 2022 BLA table is not a complete census of all CBER regulatory pathways, and all CBER annual totals remain partial. The review does not assert that REBYOTA lacks FDA approval. The earlier 2,694 manual-only ClinicalTrials.gov pairs remain unresolved after second-tier rule review; no target or trial role was inferred.
+
+The sections below document earlier checkpoints, not the current product counts or crosswalk.
+
 ## Subsequent review
 
 The current release uses `curated-events-v5.csv` and a separate v5 SQLite build. It contains 368 distinct FDA product events: **342 verified at the stated source level and 26 pending**. Of the verified events, 299 are CDER products (2021–2026) and 43 are CBER products. The 238 new CDER confirmations compare each product, ingredient, date, and summarized use with a separately retrieved FDA annual-list row; they do not constitute independent label or current marketing-status review. Fifteen earlier CBER product approvals were reviewed against original FDA approval letters, except IMLYGIC, whose date and original use are supported by FDA's Purple Book and orphan approval entry. These source-backed product events are not automatically matched to targets.

@@ -32,7 +32,7 @@ def main():
         if link['d'] in changed:link['clinical']=True
     data['meta']['fda_2026_overlay']={'drug_count':len(changed),'newly_approved_in_view':new_approvals,
         'fda_layer_sha256':hashlib.sha256(a.fda.read_bytes()).hexdigest(),
-        'note':'Unique exact canonical-name matches to FDA products; target relevance for the approved indication is not necessarily verified.'}
+        'note':'FDA ingredient-name matches include exact canonical names and source-reviewed development-code aliases; target relevance for the approved indication is not necessarily verified.'}
     a.out.parent.mkdir(parents=True,exist_ok=True)
     a.out.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf8')
     print(json.dumps(data['meta']['fda_2026_overlay']))

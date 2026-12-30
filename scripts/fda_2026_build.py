@@ -125,6 +125,11 @@ def build(events_file, coverage_file, as_of, mappings_file=None, baseline=None):
             # Preserve the missing application; do not invent one.
             annual_list = (r['center']=='CDER' and r['source_url']==
                 f'https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-{approved.year}')
+            # FDA's 2019 annual report appendix is its numbered source for
+            # original product, ingredient, date and summarized use.
+            annual_list = annual_list or (r['center']=='CDER' and approved.year==2019 and r['source_url'] in {
+                'https://www.fda.gov/media/133911/download#page=25',
+                'https://www.fda.gov/media/133911/download#page=26'})
             if not substantive(r['application_number']) and not annual_list:
                 raise ValueError(f'{ctx}: counted record requires application_number or the official CDER annual list')
         if r['review_status'] == 'excluded' and (r['include_in_annual'] != 'no' or not r['exclusion_reason']):
