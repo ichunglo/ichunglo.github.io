@@ -1,0 +1,9 @@
+drug_key,target_name,member_genes,evidence,source_url
+abemaciclib,CDK4 / CDK6,CDK4|CDK6,FDA identifies CDK4 and CDK6 as inhibitory targets.,https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/208716s017lbl.pdf#page=45
+palbociclib,CDK4 / CDK6,CDK4|CDK6,FDA identifies CDK4 and CDK6 as inhibitory targets.,https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/207103s022lbl.pdf#page=14
+ribociclib,CDK4 / CDK6,CDK4|CDK6,FDA identifies CDK4 and CDK6 as inhibitory targets.,https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/209092s024lbl.pdf#page=19
+ruxolitinib,JAK1 / JAK2,JAK1|JAK2,FDA identifies JAK1 and JAK2 inhibition; it states the contribution of specific JAK enzymes to effectiveness is unknown.,https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/215309s009sdn953lbl.pdf#page=14
+tirzepatide,GIPR / GLP1R,GIPR|GLP1R,FDA describes agonism of both GIP and GLP-1 receptors.,https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/217806s005s006s011s015s019lbl.pdf#page=11
+niraparib,PARP enzymes,PARP1|PARP2,FDA describes PARP enzyme inhibition including PARP1 and PARP2.,https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/214876s000lbl.pdf#page=17
+olaparib,PARP enzymes,PARP1|PARP2|PARP3,"FDA describes PARP enzyme inhibition including PARP1, PARP2 and PARP3.",https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/208558s031lbl.pdf#page=28
+talazoparib,PARP enzymes,PARP1|PARP2,FDA describes PARP enzyme inhibition including PARP1 and PARP2.,https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/217439s004lbl.pdf#page=17

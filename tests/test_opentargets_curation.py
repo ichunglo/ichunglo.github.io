@@ -20,7 +20,11 @@ class SnapshotTests(unittest.TestCase):
             self.assertIn('seer.cancer.gov', self.drugs[name]['target_evidence']['source_url'])
         self.assertTrue(self.drugs['omeprazole']['target']['id'].startswith('group:'))
         self.assertGreater(len(self.drugs['omeprazole']['target_evidence']['member_target_ids']),1)
-        self.assertEqual(self.drugs['ruxolitinib']['target']['id'],'unclear')
+        self.assertEqual(self.drugs['ruxolitinib']['target']['name'],'JAK1 / JAK2')
+        self.assertIn('accessdata.fda.gov', self.drugs['ruxolitinib']['target_evidence']['source_url'])
+        self.assertEqual(self.drugs['methoxsalen']['target']['id'],'unclear')
+        self.assertGreater(len(self.drugs['methoxsalen']['possible_target_records']),0)
+        self.assertEqual(self.drugs['tirzepatide']['target']['name'],'GIPR / GLP1R')
         self.assertEqual(self.drugs['pembrolizumab']['first_fda_year'],2014)
         self.assertNotIn('hydrocodone bitartrate',self.drugs)
 

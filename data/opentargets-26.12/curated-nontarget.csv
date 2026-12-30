@@ -8,7 +8,7 @@ cytarabine,conventional cytotoxic chemotherapy,Conventional chemotherapy categor
 gemcitabine,conventional cytotoxic chemotherapy,Conventional chemotherapy category; may have a molecular mechanism or target.,https://seer.cancer.gov/manuals/2025/SPCSM_2025_MainDoc.pdf#page=221
 fludarabine,conventional cytotoxic chemotherapy,Conventional chemotherapy category; may have a molecular mechanism or target.,https://seer.cancer.gov/manuals/2025/SPCSM_2025_MainDoc.pdf#page=221
 nelarabine,conventional cytotoxic chemotherapy,Conventional chemotherapy category; may have a molecular mechanism or target.,https://seer.cancer.gov/manuals/2025/SPCSM_2025_MainDoc.pdf#page=221
-cladribine,conventional cytotoxic chemotherapy,Conventional chemotherapy category; may have a molecular mechanism or target.,https://seer.cancer.gov/manuals/2025/SPCSM_2025_MainDoc.pdf#page=221
+cladribine,conventional cytotoxic chemotherapy,Conventional chemotherapy category; may have a molecular mechanism or target.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/cladribine
 vincristine,conventional cytotoxic chemotherapy,Conventional chemotherapy category; may have a molecular mechanism or target.,https://seer.cancer.gov/manuals/2025/SPCSM_2025_MainDoc.pdf#page=221
 vinblastine,conventional cytotoxic chemotherapy,Conventional chemotherapy category; may have a molecular mechanism or target.,https://seer.cancer.gov/manuals/2025/SPCSM_2025_MainDoc.pdf#page=221
 vinorelbine,conventional cytotoxic chemotherapy,Conventional chemotherapy category; may have a molecular mechanism or target.,https://seer.cancer.gov/manuals/2025/SPCSM_2025_MainDoc.pdf#page=221
@@ -40,3 +40,20 @@ irinotecan,conventional cytotoxic chemotherapy,Conventional chemotherapy categor
 topotecan,conventional cytotoxic chemotherapy,Conventional chemotherapy category; may have a molecular mechanism or target.,https://seer.cancer.gov/manuals/2025/SPCSM_2025_MainDoc.pdf#page=221
 methotrexate,conventional cytotoxic chemotherapy,Conventional chemotherapy category; may have a molecular mechanism or target.,https://seer.cancer.gov/manuals/2025/SPCSM_2025_MainDoc.pdf#page=221
 floxuridine,conventional cytotoxic chemotherapy,Conventional chemotherapy category; may have a molecular mechanism or target.,https://seer.cancer.gov/manuals/2025/SPCSM_2025_MainDoc.pdf#page=221
+aclarubicin,conventional cytotoxic chemotherapy,Anthracycline antitumor antibiotic.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/aclarubicin
+aminopterin,conventional cytotoxic chemotherapy,Folate antagonist antimetabolite.,https://www.cancer.gov/publications/dictionaries/cancer-terms/def/aminopterin
+asparaginase,conventional cytotoxic chemotherapy,Antineoplastic enzyme that depletes asparagine.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/asparaginase
+asparaginase erwinia chrysanthemi,conventional cytotoxic chemotherapy,Erwinia-derived asparaginase enzyme; distinct ingredient.,https://www.cancer.gov/publications/dictionaries/cancer-terms/def/asparaginase-erwinia-chrysanthemi
+azacitidine,conventional cytotoxic chemotherapy,Pyrimidine analog antimetabolite.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/azacitidine
+bendamustine,conventional cytotoxic chemotherapy,Alkylating agent; snapshot key groups the hydrochloride salt.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/bendamustine-hydrochloride
+calaspargase pegol,conventional cytotoxic chemotherapy,PEG-linked asparaginase enzyme; distinct ingredient.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/calaspargase-pegol
+clofarabine,conventional cytotoxic chemotherapy,Purine analog antimetabolite.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/clofarabine
+decitabine,conventional cytotoxic chemotherapy,Cytidine analog antimetabolite.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/decitabine
+lobaplatin,conventional cytotoxic chemotherapy,Platinum compound that cross-links DNA.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/lobaplatin
+lurbinectedin,conventional cytotoxic chemotherapy,DNA-binding alkylating agent.,https://www.cancer.gov/publications/dictionaries/cancer-terms/def/lurbinectedin
+nedaplatin,conventional cytotoxic chemotherapy,Platinum compound that cross-links DNA.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/nedaplatin
+pegaspargase,conventional cytotoxic chemotherapy,PEG-linked asparaginase enzyme; distinct ingredient.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/pegaspargase
+pemetrexed,conventional cytotoxic chemotherapy,Folate analog antimetabolite.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/pemetrexed-disodium
+pirarubicin,conventional cytotoxic chemotherapy,Anthracycline antitumor antibiotic.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/pirarubicin
+trabectedin,conventional cytotoxic chemotherapy,DNA-damaging alkylating agent.,https://www.cancer.gov/publications/dictionaries/cancer-terms/def/trabectedin
+treosulfan,conventional cytotoxic chemotherapy,Alkyl sulfonate chemotherapy; also used as a transplant conditioning agent.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/treosulfan

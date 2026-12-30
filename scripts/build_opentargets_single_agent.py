@@ -63,7 +63,13 @@ def main():
         path=a.input_dir/item['file']
         if hashlib.sha256(path.read_bytes()).hexdigest()!=item['sha256']:raise ValueError('Source hash mismatch '+item['dataset'])
     db=duckdb.connect();root=a.input_dir
-    overrides=curated_rows('curated-targets.csv'); non_target=curated_rows('curated-nontarget.csv')
+    candidates=collections.defaultdict(list)
+    with (CURATION_DIR/'historical-target-candidates.csv').open(encoding='utf-8-sig',newline='') as f:
+        for row in csv.DictReader(f):
+            if row['match_tier']!='strict exact canonical name' or row['risk_flags']:
+                raise ValueError('Unaccepted historical candidate: '+row['ot_key'])
+            candidates[row['ot_key']].append(row)
+    overrides=curated_rows('curated-targets.csv'); curated_groups=curated_rows('curated-target-groups.csv'); non_target=curated_rows('curated-nontarget.csv')
     drugs=db.execute('select id,name,drugType,tradeNames from read_parquet(?)',[str(root/'drug_molecule.parquet')]).fetchall()
     targets={r[0]:{'id':r[0],'gene':r[1] or '', 'name':r[2] or '', 'class':target_class(r[3])}
              for r in db.execute('select id,approvedSymbol,approvedName,targetClass from read_parquet(?)',[str(root/'target.parquet')]).fetchall()}
@@ -110,6 +116,7 @@ def main():
     for g in groups.values():
         if not g['trial'] and not any(a.start <= (x['year'] or 0) <= a.end for x in g['fda'].values()):continue
         tids=g['targets']; named=g['named_targets']
+        group_names={(name,typ) for name,typ,moa in g['moa_groups']}
         evidence=None
         if g['key'] in non_target:
             t={'id':'non_target','gene':'','name':'Non-target therapy','class':'Non-target therapy'};status='conventional cytotoxic chemotherapy'
@@ -118,17 +125,29 @@ def main():
             evidence=overrides[g['key']]
             if evidence['ensembl_target_id'] not in targets:raise ValueError('Unknown curated target '+g['key'])
             t=targets[evidence['ensembl_target_id']];status='FDA label: curated main target'
+        elif g['key'] in curated_groups:
+            evidence=curated_groups[g['key']]
+            genes=evidence['member_genes'].split('|')
+            member_ids=sorted(tid for tid in tids if targets[tid]['gene'] in genes)
+            if {targets[tid]['gene'] for tid in member_ids} != set(genes):raise ValueError('Curated group members missing from source '+g['key'])
+            evidence=dict(evidence,member_target_ids=member_ids)
+            name=evidence['target_name'];stable=hashlib.sha256(('FDA group|'+name).casefold().encode('utf8')).hexdigest()[:16]
+            t={'id':'group:'+stable,'gene':'','name':name,'class':'Protein family / complex'};status='FDA label: curated target group'
         elif len(tids)==1 and not named:
             t=targets[next(iter(tids))];status='single recorded target'
         elif not tids and len(named)==1:
             name,typ=next(iter(named));t={'id':'source:'+name,'gene':'','name':name,'class':'Other / unclear'};status='single recorded target'
-        elif len(g['moa_groups'])==1 and not named and len(tids)>1 and next(iter(g['moa_groups']))[1] in ('protein family','protein complex','protein complex group'):
-            name,typ,moa=next(iter(g['moa_groups']))
-            group=g['moa_groups'][(name,typ,moa)]
+        elif len(group_names)==1 and not named and len(tids)>1 and next(iter(group_names))[1] in ('protein family','protein complex','protein complex group'):
+            name,typ=next(iter(group_names))
+            records=list(g['moa_groups'].values())
             stable=hashlib.sha256((typ+'|'+name).casefold().encode('utf8')).hexdigest()[:16]
             t={'id':'group:'+stable,'gene':'','name':name,'class':'Protein family / complex'}
             status='one source-recorded target family or complex'
-            evidence={'mechanism':moa,'target_type':typ,'source':'Open Targets Platform 26.12','curation':sorted(group['curation']),'member_target_ids':sorted(group['targets']),'urls':sorted(group['references'])[:10]}
+            evidence={'mechanism':'; '.join(sorted({moa for _,_,moa in g['moa_groups']})),
+                'target_type':typ,'source':'Open Targets Platform 26.12',
+                'curation':sorted(set().union(*(r['curation'] for r in records))),
+                'member_target_ids':sorted(set().union(*(r['targets'] for r in records))),
+                'urls':sorted(set().union(*(r['references'] for r in records)))[:10]}
         else:
             t={'id':'unclear','gene':'','name':'Unclear target','class':'Other / unclear'};status='unclear: multiple or unreported targets'
         trial=sorted(g['trial'].values(),key=lambda x:(x['year'] or 9999,x['id']))
@@ -137,9 +156,21 @@ def main():
         brands=sorted(g['brands'],key=lambda x:(len(x),x.casefold()))
         names=sorted(g['names'],key=lambda x:(len(x),x.casefold()))
         shown=brands[0] if brands else ((trial[0]['name'] if trial else '') or names[0])
+        possible=[]
+        if t['id']=='unclear':
+            seen=set()
+            for candidate in candidates.get(g['key'],[]):
+                sig=(candidate['source'],candidate['target_id'])
+                if sig in seen:continue
+                seen.add(sig)
+                possible.append({'source':candidate['source'],'target_name':candidate['target_name'],
+                    'gene_symbol':candidate['gene_symbol'],'target_id':candidate['target_id'],
+                    'source_role':candidate['mechanism_or_role'],'association_scope':candidate['association_scope'],
+                    'source_url':candidate['source_url'] or 'https://doi.org/10.1038/s41573-026-01530-3',
+                    'source_detail':candidate['source_detail'],'evidence_id':candidate['evidence_id']})
         selected.append({'key':g['key'],'name':shown,'generic':names[0],'brands':brands,
           'source_ids':sorted(g['ids']),'category':sorted(g['types']),'target':t,
-          'target_assignment':status,'target_count':len(tids)+len(named),'target_evidence':evidence,
+          'target_assignment':status,'target_count':len(tids)+len(named),'target_evidence':evidence,'possible_target_records':possible,
           'mechanisms':sorted(g['mechanisms']),'curation':sorted(g['curations']),
           'has_trial':bool(trial),'has_fda':bool(fda),'has_fda_window':bool(fda_window),'trial_count':len(trial),
           'first_trial_year':trial[0]['year'] if trial else None,
@@ -151,6 +182,8 @@ def main():
         counts['non_target_drugs']+=t['id']=='non_target'
         counts['family_complex_drugs']+=t['id'].startswith('group:')
         counts['curated_target_drugs']+=status=='FDA label: curated main target'
+        counts['curated_group_drugs']+=status=='FDA label: curated target group'
+        counts['historical_candidate_drugs']+=bool(possible)
     selected.sort(key=lambda r:(r['name'].casefold(),r['key']))
     bytarget=collections.defaultdict(lambda:{'trial':set(),'fda':set(),'drugs':set(),'target':None})
     for r in selected:
@@ -170,7 +203,8 @@ def main():
          'Names are simplified using a limited salt suffix list; unresolved synonyms may remain.',
          'Conventional cytotoxic chemotherapy is labeled non-target therapy for this view, even though many cytotoxic medicines have molecular mechanisms; the list is not exhaustive.',
          'A single source-recorded family or complex is presented at family or complex level; this is not proof that the source identifies it as the primary target.',
-         'Open Targets integrates multiple upstream sources and includes electronically inferred mechanisms.']}
+         'Open Targets integrates multiple upstream sources and includes electronically inferred mechanisms.',
+         'Historical exact-name target leads are unverified and excluded from rankings; reported interactions may be secondary or experimental.']}
     payload={'meta':meta,'targets':ranking,'drugs':selected}
     a.output_json.parent.mkdir(parents=True,exist_ok=True)
     a.output_json.write_text(json.dumps(payload,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf8')
