@@ -51,3 +51,10 @@ selpercatinib,ENSG00000165731,"Selectively inhibits RET, including mutant and fu
 vodobatinib,ENSG00000097007,SelleckChem describes inhibition of the BCR–ABL1 fusion; the gene identifier represents its ABL1 component.,https://www.selleckchem.com/products/vodobatinib.html
 radotinib,ENSG00000097007,SelleckChem describes inhibition of the BCR–ABL1 fusion; the gene identifier represents its ABL1 component.,https://www.selleckchem.com/products/radotinib.html
 pimicotinib,ENSG00000182578,CSF1R: NCI identifies pimicotinib as a CSF1R inhibitor.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/pimicotinib
+emavusertib,ENSG00000198001,NCI describes emavusertib as targeting IRAK4; see source for context.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/emavusertib
+mezigdomide,ENSG00000113851,NCI describes mezigdomide as targeting CRBN; see source for context.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/mezigdomide
+prexasertib,ENSG00000149554,NCI describes prexasertib as targeting CHEK1; see source for context.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/prexasertib
+tulmimetostat,ENSG00000106462,NCI describes tulmimetostat as targeting EZH2; see source for context.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/tulmimetostat
+ceritinib,ENSG00000171094,NCI describes ceritinib as targeting ALK; see source for context.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/ceritinib
+idasanutlin,ENSG00000135679,NCI describes idasanutlin as targeting MDM2; see source for context.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/idasanutlin
+pralsetinib,ENSG00000165731,NCI describes pralsetinib as targeting RET; see source for context.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/pralsetinib

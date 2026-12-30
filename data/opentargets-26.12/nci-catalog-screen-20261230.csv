@@ -1,0 +1,429 @@
+drug_key,screen_status,nci_name,nci_concept_url,note
+curcumin,found,curcumin,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/curcumin,Exact-slug screen; found entries are leads until individually reviewed.
+pirfenidone,found,pirfenidone,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/pirfenidone,Exact-slug screen; found entries are leads until individually reviewed.
+methylene blue,found,methylene blue,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/methylene-blue,Exact-slug screen; found entries are leads until individually reviewed.
+sodium bicarbonate,found,sodium bicarbonate,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/sodium-bicarbonate,Exact-slug screen; found entries are leads until individually reviewed.
+artesunate,found,artesunate,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/artesunate,Exact-slug screen; found entries are leads until individually reviewed.
+resveratrol,found,resveratrol,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/resveratrol,Exact-slug screen; found entries are leads until individually reviewed.
+chlorhexidine,found,chlorhexidine,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/chlorhexidine,Exact-slug screen; found entries are leads until individually reviewed.
+quercetin,found,quercetin,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/quercetin,Exact-slug screen; found entries are leads until individually reviewed.
+diacerein,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+l-citrulline,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+berberine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+sulforaphane,found,sulforaphane,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/sulforaphane,Exact-slug screen; found entries are leads until individually reviewed.
+folic acid,found,Folic Acid,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/folic-acid,Exact-slug screen; found entries are leads until individually reviewed.
+moxidectin,found,moxidectin,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/moxidectin,Exact-slug screen; found entries are leads until individually reviewed.
+taurine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+thymoquinone,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+nicorandil,found,nicorandil,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/nicorandil,Exact-slug screen; found entries are leads until individually reviewed.
+polidocanol,found,polidocanol,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/polidocanol,Exact-slug screen; found entries are leads until individually reviewed.
+genistein,found,genistein,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/genistein,Exact-slug screen; found entries are leads until individually reviewed.
+tranilast,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+inulin,found,inulin,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/inulin,Exact-slug screen; found entries are leads until individually reviewed.
+silymarin,found,silymarin,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/silymarin,Exact-slug screen; found entries are leads until individually reviewed.
+miltefosine,found,miltefosine,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/miltefosine,Exact-slug screen; found entries are leads until individually reviewed.
+rebamipide,found,rebamipide,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/rebamipide,Exact-slug screen; found entries are leads until individually reviewed.
+rutin,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+sodium phenylbutyrate,found,sodium phenylbutyrate,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/sodium-phenylbutyrate,Exact-slug screen; found entries are leads until individually reviewed.
+ademetionine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+clofazimine,found,clofazimine,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/clofazimine,Exact-slug screen; found entries are leads until individually reviewed.
+fenretinide,found,fenretinide,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/fenretinide,Exact-slug screen; found entries are leads until individually reviewed.
+tempol,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+azelaic acid,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+delamanid,found,delamanid,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/delamanid,Exact-slug screen; found entries are leads until individually reviewed.
+flibanserin,found,flibanserin,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/flibanserin,Exact-slug screen; found entries are leads until individually reviewed.
+sodium tetradecyl,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+spermidine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+tirapazamine,found,tirapazamine,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/tirapazamine,Exact-slug screen; found entries are leads until individually reviewed.
+artemisinin,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+citric acid,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+daptomycin,found,daptomycin,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/daptomycin,Exact-slug screen; found entries are leads until individually reviewed.
+erdosteine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+fasoracetam,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+glatiramer,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+glutathione,found,glutathione,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/glutathione,Exact-slug screen; found entries are leads until individually reviewed.
+iron dextran,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+perillyl alcohol,found,perillyl alcohol,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/perillyl-alcohol,Exact-slug screen; found entries are leads until individually reviewed.
+plumbagin,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+potassium chloride,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+stiripentol,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+tenoxicam,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+triptolide,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+vinpocetine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+amodiaquine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+baicalein,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+benzocaine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+benzonatate,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+benzyl benzoate,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+cepharanthine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+chlorogenic acid,found,chlorogenic acid,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/chlorogenic-acid,Exact-slug screen; found entries are leads until individually reviewed.
+cholic acid,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+ciclopirox,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+clioquinol,found,Clioquinol,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/clioquinol,Exact-slug screen; found entries are leads until individually reviewed.
+coumarin,found,coumarin,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/coumarin,Exact-slug screen; found entries are leads until individually reviewed.
+daidzein,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+ellagic acid,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+fructose,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+fucoxanthin,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+furazolidone,found,furazolidone,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/furazolidone,Exact-slug screen; found entries are leads until individually reviewed.
+hesperidin,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+honokiol,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+icariin,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+kaempferol,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+lumefantrine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+malic acid,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+nicergoline,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+paeoniflorin,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+penicillamine,found,penicillamine,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/penicillamine,Exact-slug screen; found entries are leads until individually reviewed.
+pretomanid,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+psoralen,found,psoralen,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/psoralen,Exact-slug screen; found entries are leads until individually reviewed.
+puerarin,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+sinomenine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+teicoplanin,found,teicoplanin,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/teicoplanin,Exact-slug screen; found entries are leads until individually reviewed.
+tenofovir,found,tenofovir,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/tenofovir,Exact-slug screen; found entries are leads until individually reviewed.
+tolnaftate,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+triclabendazole,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+trifluridine,found,trifluridine,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/trifluridine,Exact-slug screen; found entries are leads until individually reviewed.
+urapidil,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+vgx-1027,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+abametapir,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+metformin,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+baricitinib,found,baricitinib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/baricitinib,Exact-slug screen; found entries are leads until individually reviewed.
+hyaluronic acid,found,hyaluronic acid,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/hyaluronic-acid,Exact-slug screen; found entries are leads until individually reviewed.
+cabozantinib,found,cabozantinib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/cabozantinib,Exact-slug screen; found entries are leads until individually reviewed.
+acetaminophen,found,acetaminophen,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/acetaminophen,Exact-slug screen; found entries are leads until individually reviewed.
+upadacitinib,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+doxycycline,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+atropine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+dextrose,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+pentoxifylline,found,pentoxifylline,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/pentoxifylline,Exact-slug screen; found entries are leads until individually reviewed.
+sugammadex,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+vancomycin,found,vancomycin,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/vancomycin,Exact-slug screen; found entries are leads until individually reviewed.
+nitazoxanide,found,nitazoxanide,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/nitazoxanide,Exact-slug screen; found entries are leads until individually reviewed.
+nintedanib,found,nintedanib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/nintedanib,Exact-slug screen; found entries are leads until individually reviewed.
+imatinib,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+levetiracetam,found,levetiracetam,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/levetiracetam,Exact-slug screen; found entries are leads until individually reviewed.
+pemigatinib,found,pemigatinib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/pemigatinib,Exact-slug screen; found entries are leads until individually reviewed.
+regorafenib,found,regorafenib hydrate,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/regorafenib,Exact-slug screen; found entries are leads until individually reviewed.
+acetazolamide,found,acetazolamide,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/acetazolamide,Exact-slug screen; found entries are leads until individually reviewed.
+filgotinib,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+fluzoparib,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+lumateperone,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+afatinib,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+levofloxacin,found,levofloxacin,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/levofloxacin,Exact-slug screen; found entries are leads until individually reviewed.
+remdesivir,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+aripiprazole,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+duloxetine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+etrasimod,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+trametinib,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+levosimendan,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+pacritinib,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+carvedilol,found,carvedilol,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/carvedilol,Exact-slug screen; found entries are leads until individually reviewed.
+selumetinib,found,Selumetinib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/selumetinib,Exact-slug screen; found entries are leads until individually reviewed.
+sotagliflozin,found,sotagliflozin,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/sotagliflozin,Exact-slug screen; found entries are leads until individually reviewed.
+vadadustat,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+amantadine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+ozanimod,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+ritlecitinib,found,ritlecitinib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/ritlecitinib,Exact-slug screen; found entries are leads until individually reviewed.
+neratinib,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+tenofovir disoproxil,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+niclosamide,found,niclosamide,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/niclosamide,Exact-slug screen; found entries are leads until individually reviewed.
+olanzapine,found,olanzapine,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/olanzapine,Exact-slug screen; found entries are leads until individually reviewed.
+ponatinib,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+duvelisib,found,duvelisib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/duvelisib,Exact-slug screen; found entries are leads until individually reviewed.
+edaravone,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+metronidazole,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+tafenoquine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+trimetazidine,found,trimetazidine,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/trimetazidine,Exact-slug screen; found entries are leads until individually reviewed.
+vorinostat,found,Vorinostat,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/vorinostat,Exact-slug screen; found entries are leads until individually reviewed.
+ambroxol,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+chloroquine,found,chloroquine,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/chloroquine,Exact-slug screen; found entries are leads until individually reviewed.
+gilteritinib,found,gilteritinib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/gilteritinib,Exact-slug screen; found entries are leads until individually reviewed.
+iguratimod,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+lamivudine,found,lamivudine,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/lamivudine,Exact-slug screen; found entries are leads until individually reviewed.
+mifepristone,found,mifepristone,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/mifepristone,Exact-slug screen; found entries are leads until individually reviewed.
+mirtazapine,found,mirtazapine,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/mirtazapine,Exact-slug screen; found entries are leads until individually reviewed.
+pamiparib,found,pamiparib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/pamiparib,Exact-slug screen; found entries are leads until individually reviewed.
+quizartinib,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+risperidone,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+sorafenib,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+topiramate,found,topiramate,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/topiramate,Exact-slug screen; found entries are leads until individually reviewed.
+zinc,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+avapritinib,found,avapritinib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/avapritinib,Exact-slug screen; found entries are leads until individually reviewed.
+mesalamine,found,mesalamine,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/mesalamine,Exact-slug screen; found entries are leads until individually reviewed.
+molnupiravir,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+brepocitinib,found,brepocitinib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/brepocitinib,Exact-slug screen; found entries are leads until individually reviewed.
+crizotinib,found,crizotinib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/crizotinib,Exact-slug screen; found entries are leads until individually reviewed.
+indocyanine green,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+lithium carbonate,found,lithium carbonate,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/lithium-carbonate,Exact-slug screen; found entries are leads until individually reviewed.
+moxifloxacin,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+pregnenolone,found,pregnenolone,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/pregnenolone,Exact-slug screen; found entries are leads until individually reviewed.
+sodium,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+triheptanoin,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+vitamin e,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+vorolanib,found,vorolanib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/vorolanib,Exact-slug screen; found entries are leads until individually reviewed.
+xevinapant,found,xevinapant,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/xevinapant,Exact-slug screen; found entries are leads until individually reviewed.
+amitriptyline,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+binimetinib,found,binimetinib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/binimetinib,Exact-slug screen; found entries are leads until individually reviewed.
+citicoline,found,Citicoline,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/citicoline,Exact-slug screen; found entries are leads until individually reviewed.
+fisetin,found,fisetin,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/fisetin,Exact-slug screen; found entries are leads until individually reviewed.
+lurasidone,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+mirdametinib,found,mirdametinib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/mirdametinib,Exact-slug screen; found entries are leads until individually reviewed.
+nilotinib,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+ranolazine,found,ranolazine,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/ranolazine,Exact-slug screen; found entries are leads until individually reviewed.
+sitravatinib,found,Sitravatinib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/sitravatinib,Exact-slug screen; found entries are leads until individually reviewed.
+sulfasalazine,found,sulfasalazine,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/sulfasalazine,Exact-slug screen; found entries are leads until individually reviewed.
+trazodone,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+venlafaxine,found,venlafaxine,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/venlafaxine,Exact-slug screen; found entries are leads until individually reviewed.
+vorasidenib,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+bardoxolone methyl,found,bardoxolone methyl,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/bardoxolone-methyl,Exact-slug screen; found entries are leads until individually reviewed.
+deferasirox,found,deferasirox,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/deferasirox,Exact-slug screen; found entries are leads until individually reviewed.
+esmolol,found,esmolol,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/esmolol,Exact-slug screen; found entries are leads until individually reviewed.
+momelotinib,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+sunitinib,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+tinengotinib,found,tinengotinib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/tinengotinib,Exact-slug screen; found entries are leads until individually reviewed.
+calcium chloride,found,calcium chloride,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/calcium-chloride,Exact-slug screen; found entries are leads until individually reviewed.
+clozapine,found,clozapine,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/clozapine,Exact-slug screen; found entries are leads until individually reviewed.
+colistin,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+deoxycholic acid,found,deoxycholic acid,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/deoxycholic-acid,Exact-slug screen; found entries are leads until individually reviewed.
+emodepside,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+ibudilast,found,ibudilast,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/ibudilast,Exact-slug screen; found entries are leads until individually reviewed.
+masitinib,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+midostaurin,found,midostaurin,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/midostaurin,Exact-slug screen; found entries are leads until individually reviewed.
+mirogabalin,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+nitrofurantoin,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+quetiapine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+repotrectinib,found,repotrectinib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/repotrectinib,Exact-slug screen; found entries are leads until individually reviewed.
+ribavirin,found,ribavirin,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/ribavirin,Exact-slug screen; found entries are leads until individually reviewed.
+ripretinib,found,ripretinib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/ripretinib,Exact-slug screen; found entries are leads until individually reviewed.
+tenalisib,found,tenalisib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/tenalisib,Exact-slug screen; found entries are leads until individually reviewed.
+valemetostat,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+varlitinib,found,varlitinib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/varlitinib,Exact-slug screen; found entries are leads until individually reviewed.
+verteporfin,found,verteporfin,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/verteporfin,Exact-slug screen; found entries are leads until individually reviewed.
+alprostadil,found,alprostadil,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/alprostadil,Exact-slug screen; found entries are leads until individually reviewed.
+amisulpride,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+dalbavancin,found,dalbavancin,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/dalbavancin,Exact-slug screen; found entries are leads until individually reviewed.
+dasatinib,found,dasatinib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/dasatinib,Exact-slug screen; found entries are leads until individually reviewed.
+diosmin,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+elamipretide,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+emavusertib,found,emavusertib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/emavusertib,Exact-slug screen; found entries are leads until individually reviewed.
+fedratinib,found,fedratinib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/fedratinib,Exact-slug screen; found entries are leads until individually reviewed.
+gusacitinib,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+iloperidone,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+lanreotide,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+metoclopramide,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+mezigdomide,found,mezigdomide,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/mezigdomide,Exact-slug screen; found entries are leads until individually reviewed.
+pasireotide,found,pasireotide,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/pasireotide,Exact-slug screen; found entries are leads until individually reviewed.
+pazopanib,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+probenecid,found,probenecid,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/probenecid,Exact-slug screen; found entries are leads until individually reviewed.
+sebetralstat,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+seralutinib,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+ulixertinib,found,ulixertinib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/ulixertinib,Exact-slug screen; found entries are leads until individually reviewed.
+xylitol,found,xylitol,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/xylitol,Exact-slug screen; found entries are leads until individually reviewed.
+benznidazole,found,benznidazole,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/benznidazole,Exact-slug screen; found entries are leads until individually reviewed.
+chlorpromazine,found,chlorpromazine,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/chlorpromazine,Exact-slug screen; found entries are leads until individually reviewed.
+cobimetinib,found,cobimetinib fumarate,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/cobimetinib,Exact-slug screen; found entries are leads until individually reviewed.
+deutenzalutamide,found,deuterated enzalutamide,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/deutenzalutamide,Exact-slug screen; found entries are leads until individually reviewed.
+glycerol phenylbutyrate,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+idebenone,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+iron sucrose,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+losmapimod,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+methenamine hippurate,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+navitoclax,found,navitoclax,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/navitoclax,Exact-slug screen; found entries are leads until individually reviewed.
+nebivolol,found,nebivolol,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/nebivolol,Exact-slug screen; found entries are leads until individually reviewed.
+nesuparib,found,nesuparib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/nesuparib,Exact-slug screen; found entries are leads until individually reviewed.
+praziquantel,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+prexasertib,found,prexasertib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/prexasertib,Exact-slug screen; found entries are leads until individually reviewed.
+reparixin,found,reparixin,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/reparixin,Exact-slug screen; found entries are leads until individually reviewed.
+rivastigmine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+salicylic acid,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+setanaxib,found,setanaxib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/setanaxib,Exact-slug screen; found entries are leads until individually reviewed.
+sparsentan,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+taletrectinib,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+tamibarotene,found,tamibarotene,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/tamibarotene,Exact-slug screen; found entries are leads until individually reviewed.
+acarbose,found,acarbose,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/acarbose,Exact-slug screen; found entries are leads until individually reviewed.
+alverine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+aminophylline,found,aminophylline,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/aminophylline,Exact-slug screen; found entries are leads until individually reviewed.
+ataluren,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+bosutinib,found,bosutinib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/bosutinib,Exact-slug screen; found entries are leads until individually reviewed.
+butylscopolamine bromide,found,butylscopolamine bromide,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/butylscopolamine-bromide,Exact-slug screen; found entries are leads until individually reviewed.
+cetylpyridinium chloride,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+desidustat,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+desvenlafaxine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+dipyridamole,found,dipyridamole,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/dipyridamole,Exact-slug screen; found entries are leads until individually reviewed.
+entrectinib,found,entrectinib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/entrectinib,Exact-slug screen; found entries are leads until individually reviewed.
+haloperidol,found,haloperidol,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/haloperidol,Exact-slug screen; found entries are leads until individually reviewed.
+isavuconazole,found,isavuconazole,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/isavuconazole,Exact-slug screen; found entries are leads until individually reviewed.
+isuzinaxib,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+lb-100,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+molidustat,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+mosapride,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+orlistat,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+oxybutynin,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+pexidartinib,found,pexidartinib hydrochloride,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/pexidartinib,Exact-slug screen; found entries are leads until individually reviewed.
+pyridoxine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+quinine,found,quinine,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/quinine,Exact-slug screen; found entries are leads until individually reviewed.
+sodium benzoate,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+tivozanib,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+urea,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+zolmitriptan,found,zolmitriptan,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/zolmitriptan,Exact-slug screen; found entries are leads until individually reviewed.
+astaxanthin,found,astaxanthin,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/astaxanthin,Exact-slug screen; found entries are leads until individually reviewed.
+avutometinib,found,avutometinib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/avutometinib,Exact-slug screen; found entries are leads until individually reviewed.
+bicyclol,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+bimiralisib,found,bimiralisib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/bimiralisib,Exact-slug screen; found entries are leads until individually reviewed.
+calcium dobesilate,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+cenicriviroc,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+cirtuvivint,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+clemizole,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+dianhydrogalactitol,found,dianhydrogalactitol,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/dianhydrogalactitol,Exact-slug screen; found entries are leads until individually reviewed.
+dronedarone,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+gedatolisib,found,gedatolisib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/gedatolisib,Exact-slug screen; found entries are leads until individually reviewed.
+hypericin,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+l-fucose,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+lapatinib,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+linsitinib,found,linsitinib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/linsitinib,Exact-slug screen; found entries are leads until individually reviewed.
+ningetinib,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+pri-724,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+ribitol,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+saracatinib,found,saracatinib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/saracatinib,Exact-slug screen; found entries are leads until individually reviewed.
+secnidazole,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+sirpiglenastat,found,sirpiglenastat,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/sirpiglenastat,Exact-slug screen; found entries are leads until individually reviewed.
+telacebec,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+tulmimetostat,found,tulmimetostat,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/tulmimetostat,Exact-slug screen; found entries are leads until individually reviewed.
+umbralisib,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+zotiraciclib,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+agomelatine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+asiaticoside,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+caffeic acid,found,caffeic acid,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/caffeic-acid,Exact-slug screen; found entries are leads until individually reviewed.
+cediranib,found,cediranib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/cediranib,Exact-slug screen; found entries are leads until individually reviewed.
+ceritinib,found,ceritinib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/ceritinib,Exact-slug screen; found entries are leads until individually reviewed.
+chondroitin,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+cordycepin,found,cordycepin,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/cordycepin,Exact-slug screen; found entries are leads until individually reviewed.
+crenolanib,found,crenolanib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/crenolanib,Exact-slug screen; found entries are leads until individually reviewed.
+d-galactose,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+daphnetin,found,daphnetin,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/daphnetin,Exact-slug screen; found entries are leads until individually reviewed.
+diazoxide,found,diazoxide,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/diazoxide,Exact-slug screen; found entries are leads until individually reviewed.
+droperidol,found,droperidol,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/droperidol,Exact-slug screen; found entries are leads until individually reviewed.
+drospirenone,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+fexinidazole,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+idasanutlin,found,idasanutlin,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/idasanutlin,Exact-slug screen; found entries are leads until individually reviewed.
+inosine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+iohexol,found,iohexol,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/iohexol,Exact-slug screen; found entries are leads until individually reviewed.
+isoleucine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+isosorbide,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+lufotrelvir,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+milciclib,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+mocetinostat,found,mocetinostat,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/mocetinostat,Exact-slug screen; found entries are leads until individually reviewed.
+mrx-2843,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+ornidazole,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+paliperidone,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+perflubron,found,perflubron,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/perflubron,Exact-slug screen; found entries are leads until individually reviewed.
+pimozide,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+pralsetinib,found,pralsetinib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/pralsetinib,Exact-slug screen; found entries are leads until individually reviewed.
+propafenone,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+raloxifene,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+rimiducid,found,rimiducid,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/rimiducid,Exact-slug screen; found entries are leads until individually reviewed.
+ruxotemitide,found,ruxotemitide,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/ruxotemitide,Exact-slug screen; found entries are leads until individually reviewed.
+solifenacin,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+sultamicillin,found,ampicillin sodium/sulbactam sodium,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/sultamicillin,Exact-slug screen; found entries are leads until individually reviewed.
+tak-733,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+tasquinimod,found,tasquinimod,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/tasquinimod,Exact-slug screen; found entries are leads until individually reviewed.
+taurolidine,found,taurolidine,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/taurolidine,Exact-slug screen; found entries are leads until individually reviewed.
+teprenone,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+tinidazole,found,tinidazole,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/tinidazole,Exact-slug screen; found entries are leads until individually reviewed.
+withaferin a,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+2'-fucosyllactose,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+6-diazo-5-oxo-l-norleucine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+acetylleucine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+adelmidrol,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+amcasertib,found,amcasertib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/amcasertib,Exact-slug screen; found entries are leads until individually reviewed.
+benzalkonium chloride,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+berberine chloride,found,berberine chloride,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/berberine-chloride,Exact-slug screen; found entries are leads until individually reviewed.
+betahistine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+biotin,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+bisacodyl,found,bisacodyl,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/bisacodyl,Exact-slug screen; found entries are leads until individually reviewed.
+branaplam,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+brivanib,found,brivanib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/brivanib,Exact-slug screen; found entries are leads until individually reviewed.
+bromhexine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+cerdulatinib,found,Cerdulatinib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/cerdulatinib,Exact-slug screen; found entries are leads until individually reviewed.
+clodronate,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+creatine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+cridanimod,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+crocin,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+cupric,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+cytosine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+d-mannose,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+delafloxacin,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+diammonium glycyrrhizinate,found,diammonium glycyrrhizinate,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/diammonium-glycyrrhizinate,Exact-slug screen; found entries are leads until individually reviewed.
+diatrizoate,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+diatrizoic acid,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+dimesna,found,dimesna,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/dimesna,Exact-slug screen; found entries are leads until individually reviewed.
+domiphen bromide,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+doxapram,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+doxofylline,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+e-7386,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+enoxacin,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+escin,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+ethamsylate,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+evofosfamide,found,evofosfamide,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/evofosfamide,Exact-slug screen; found entries are leads until individually reviewed.
+fimepinostat,found,fimepinostat,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/fimepinostat,Exact-slug screen; found entries are leads until individually reviewed.
+flubendazole,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+fn-1501,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+foxy-5,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+galeterone,found,galeterone,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/galeterone,Exact-slug screen; found entries are leads until individually reviewed.
+gastrodin,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+gefarnate,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+hydroxytyrosol,found,hydroxytyrosol,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/hydroxytyrosol,Exact-slug screen; found entries are leads until individually reviewed.
+hypromellose,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+indole-3-carbinol,found,indole-3-carbinol,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/indole-3-carbinol,Exact-slug screen; found entries are leads until individually reviewed.
+lactulose,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+lanolin,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+levomefolic acid,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+levomenol,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+magnesium chloride,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+maltol,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+manganese chloride,found,manganese chloride,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/manganese-chloride,Exact-slug screen; found entries are leads until individually reviewed.
+mbq-167,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+menthol,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+mesna,found,mesna,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/mesna,Exact-slug screen; found entries are leads until individually reviewed.
+metaxalone,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+methionine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+methylcobalamin,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+n-acetylglucosamine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+nimodipine,found,nimodipine,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/nimodipine,Exact-slug screen; found entries are leads until individually reviewed.
+octanoic acid,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+osalmid,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+pentylenetetrazol,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+pterostilbene,found,pterostilbene,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/pterostilbene,Exact-slug screen; found entries are leads until individually reviewed.
+pyrvinium,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+ramatroban,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+resiquimod,found,resiquimod,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/resiquimod,Exact-slug screen; found entries are leads until individually reviewed.
+s-nitrosoglutathione,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+salidroside,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+sepantronium bromide,found,sepantronium bromide,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/sepantronium-bromide,Exact-slug screen; found entries are leads until individually reviewed.
+sodium ascorbate,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+sodium carbonate,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+sodium monofluorophosphate,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+solasodine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+sorbitol,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+strontium ranelate,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+succimer,found,succimer,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/succimer,Exact-slug screen; found entries are leads until individually reviewed.
+talabostat,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+thymol,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+tiopronin,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+tocofersolan,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+tolfenamic acid,found,tolfenamic acid,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/tolfenamic-acid,Exact-slug screen; found entries are leads until individually reviewed.
+trifluoperazine,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+troxerutin,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+vitamin b12,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+xanthohumol,found,xanthohumol,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/xanthohumol,Exact-slug screen; found entries are leads until individually reviewed.
+brilliant blue g,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+dacomitinib,found,dacomitinib,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/dacomitinib,Exact-slug screen; found entries are leads until individually reviewed.
+doxycycline hyclate,found,doxycycline hyclate injection,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/doxycycline-hyclate,Exact-slug screen; found entries are leads until individually reviewed.
+iopamidol,found,iopamidol,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/iopamidol,Exact-slug screen; found entries are leads until individually reviewed.
+lactitol,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+nifurtimox,found,nifurtimox,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/nifurtimox,Exact-slug screen; found entries are leads until individually reviewed.
+oritavancin diphosphate,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+ozenoxacin,not_found,,,Exact-slug screen; found entries are leads until individually reviewed.
+ritonavir,found,ritonavir,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/ritonavir,Exact-slug screen; found entries are leads until individually reviewed.
+rizatriptan benzoate,found,rizatriptan benzoate,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/rizatriptan-benzoate,Exact-slug screen; found entries are leads until individually reviewed.

@@ -11,3 +11,23 @@ defactinib,FAK / PYK2,PTK2|PTK2B,FDA describes inhibition of FAK and PYK2.,https
 domatinostat,Class I HDAC (HDAC1 / 2 / 3),HDAC1|HDAC2|HDAC3,"SelleckChem describes inhibition of HDAC1, HDAC2 and HDAC3 and also reports LSD1 activity; roles in the clinical effect are not established.",https://www.selleckchem.com/products/4sc-202.html
 elafibranor,PPAR alpha / delta,PPARA|PPARD,FDA describes activation of PPAR alpha and delta as potentially relevant; PPAR gamma activity is also observed in vitro.,https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/218860s003lbl.pdf#page=11
 saroglitazar,PPAR alpha / gamma,PPARA|PPARG,SelleckChem reports agonist activity at both PPAR alpha and PPAR gamma.,https://www.selleckchem.com/products/saroglitazar.html
+pemigatinib,FGFR1 / FGFR2 / FGFR3,FGFR1|FGFR2|FGFR3,NCI identifies pemigatinib as acting on the named target group.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/pemigatinib
+selumetinib,MAP2K1 / MAP2K2,MAP2K1|MAP2K2,NCI identifies selumetinib as acting on the named target group.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/selumetinib
+binimetinib,MAP2K1 / MAP2K2,MAP2K1|MAP2K2,NCI identifies binimetinib as acting on the named target group.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/binimetinib
+duvelisib,PIK3CD / PIK3CG,PIK3CD|PIK3CG,NCI identifies duvelisib as acting on the named target group.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/duvelisib
+tenalisib,PIK3CD / PIK3CG,PIK3CD|PIK3CG,NCI identifies tenalisib as acting on the named target group.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/tenalisib
+brepocitinib,TYK2 / JAK1,TYK2|JAK1,NCI identifies brepocitinib as acting on the named target group.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/brepocitinib
+ulixertinib,MAPK3 / MAPK1,MAPK3|MAPK1,NCI identifies ulixertinib as acting on the named target group.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/ulixertinib
+navitoclax,BCL2 / BCL2L1 / BCL2L2,BCL2|BCL2L1|BCL2L2,NCI identifies navitoclax as acting on the named target group.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/navitoclax
+setanaxib,NOX1 / NOX4,NOX1|NOX4,NCI identifies setanaxib as acting on the named target group.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/setanaxib
+cediranib,FLT1 / KDR / FLT4,FLT1|KDR|FLT4,NCI identifies cediranib as acting on the named target group.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/cediranib
+mocetinostat,HDAC1 / HDAC2 / HDAC3,HDAC1|HDAC2|HDAC3,NCI identifies mocetinostat as acting on the named target group.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/mocetinostat
+resiquimod,TLR7 / TLR8,TLR7|TLR8,NCI identifies resiquimod as acting on the named target group.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/resiquimod
+dacomitinib,EGFR / ERBB2 / ERBB4,EGFR|ERBB2|ERBB4,NCI identifies dacomitinib as acting on the named target group.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/dacomitinib
+baricitinib,JAK1 / JAK2,JAK1|JAK2,NCI describes baricitinib as acting on the named targets.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/baricitinib
+sotagliflozin,SLC5A1 / SLC5A2,SLC5A1|SLC5A2,NCI describes sotagliflozin as acting on the named targets.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/sotagliflozin
+varlitinib,EGFR / ERBB2,EGFR|ERBB2,NCI describes varlitinib as acting on the named targets.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/varlitinib
+reparixin,CXCR1 / CXCR2,CXCR1|CXCR2,NCI describes reparixin as acting on the named targets.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/reparixin
+xevinapant,XIAP / BIRC2 / BIRC3,XIAP|BIRC2|BIRC3,NCI describes xevinapant as acting on the named targets.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/xevinapant
+ripretinib,KIT / PDGFRA,KIT|PDGFRA,NCI describes ripretinib as acting on the named targets.,https://www.cancer.gov/publications/dictionaries/cancer-drug/def/ripretinib
+linsitinib,IGF1R / INSR,IGF1R|INSR,A clinical study describes linsitinib as a dual IGF-1R and insulin-receptor kinase inhibitor.,https://pubmed.ncbi.nlm.nih.gov/27686971/

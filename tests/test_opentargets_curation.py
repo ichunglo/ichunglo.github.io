@@ -33,6 +33,14 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(self.drugs['pembrolizumab']['first_fda_year'],2014)
         self.assertNotIn('hydrocodone bitartrate',self.drugs)
 
+    def test_recent_curated_evidence(self):
+        self.assertEqual(self.drugs['emavusertib']['target']['gene'], 'IRAK4')
+        self.assertEqual(self.drugs['pemigatinib']['target']['name'], 'FGFR1 / FGFR2 / FGFR3')
+        self.assertEqual(len(self.drugs['pemigatinib']['target_evidence']['member_target_ids']), 3)
+        self.assertEqual(self.drugs['teicoplanin']['target']['class'], 'Non-protein target')
+        self.assertEqual(self.drugs['brivanib']['target']['id'], 'unclear')
+        self.assertEqual(self.drugs['linsitinib']['target']['name'], 'IGF1R / INSR')
+
     def test_rankings_reconcile(self):
         groups = defaultdict(list)
         for drug in self.data['drugs']:
