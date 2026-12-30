@@ -1,0 +1,11 @@
+# CBER 2015–2022 review handoff
+
+Status: **incomplete**. This is an independent review layer, not a replacement for the existing annual input. No annual count has been established, and no existing files have been modified.
+
+The 15 prior candidates were matched to product-specific FDA evidence: 14 original approval letters and, for IMLYGIC, the FDA Purple Book plus the FDA orphan record. Two additional cord blood BLAs are included as scope candidates: Bloodworks (2016) and MD Anderson (2018). Original-label verification is pending for every row; concise indications follow approval letters and are not complete original label transcriptions. Do not promote rows to verified annual events until original labeling and applicable inclusion decisions have been reviewed.
+
+The CARVYKTI search URL previously referenced BLA 125786; the original letter supports 125746/0. ABECMA's original letter and review support March 26, 2021, while the FDA Purple Book advanced search displays March 3; preserve the conflicting evidence. SKYSONA's current page includes a donor restriction absent from the 2022 approval letter; do not backdate it. The former shared media/102616 link is a mutable FDA listing, not a product-specific letter; BREYANZI's former link is a summary review, not a letter.
+
+RETHYMIC and STRATAGRAFT require a consistent decision for tissue/cellular regenerative products. Both cord blood records require a consistent decision on the conventional blood exclusion, including its relationship to modified cord-blood products. FDA's [annual approvals index](https://www.fda.gov/vaccines-blood-biologics/development-approval-process-cber/biological-approvals-year) links historical annual archives; a full historical inventory, including withdrawn or renamed products, remaining 2015–2022 approvals, repeat products, original labels, and all exclusion decisions has not been completed. Missing year rows do not mean zero. Product pages and the Purple Book can change; original letters establish the original event, not current indication or marketing status.
+
+The record set and CSV are reproducible by running the companion script once on the existing partial JSON; it refuses to overwrite output. Script assertions validate shape, date-year consistency, uniqueness and FDA domains only; they do not independently verify source content or establish completeness.
