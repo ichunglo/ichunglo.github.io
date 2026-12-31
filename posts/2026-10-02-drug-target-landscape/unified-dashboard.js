@@ -5,7 +5,7 @@
   const number=value=>Number(value||0).toLocaleString();
   const url=value=>/^https:\/\//i.test(value||'')?esc(value):'';
   const label=t=>t.gene||t.name;
-  const classLabel=value=>value==='Other / unclear'?'Other target classes':value;
+  const classLabel=value=>value==='Other / unclear'?'Other target classes':value==='Protein family / complex'?'Target groups':value;
   fetch(root.dataset.source || '/data/generated/unified-drug-target-landscape-2015-2026.json').then(r=>{
     if(!r.ok)throw new Error(`HTTP ${r.status}`);return r.json();
   }).then(data=>{
@@ -67,7 +67,7 @@
       detail.innerHTML=`<h2>${esc(label(target))}</h2><p>${esc(target.name)} · ${esc(classLabel(target.class))} · ${number(matches.length)} drugs</p><div class="ul-table-wrap"><table><thead><tr><th>Drug</th><th>Qualifying study</th><th>FDA approval</th><th>FDA indication or evidence</th></tr></thead><tbody>${matches.map(d=>{
         const ind=d.fda_verified_indication||d.fda_catalog_indications?.[0];const trialLink=d.trial_evidence[0]?.url;const fdaLink=d.fda_window_evidence[0]?.url;
         const labelLink=ind?.label_url||ind?.url;
-        const indication=ind?`${esc(ind.name)}${ind.date?`<br><small>Indication record: ${esc(ind.date)}</small>`:''}${ind.population?`<br><small>${esc(ind.population)}</small>`:''}${url(labelLink)?`<br><a href="${url(labelLink)}" target="_blank" rel="noopener">FDA label</a>`:''}`:(url(fdaLink)?`<a href="${url(fdaLink)}" target="_blank" rel="noopener">FDA application</a>`:'Not available in this dataset');
+        const indication=ind?`${esc(ind.name)}${ind.date?`<br><small>Indication record: ${esc(ind.date)}</small>`:''}${ind.population?`<br><small>${esc(ind.population)}</small>`:''}${url(labelLink)?`<br><a href="${url(labelLink)}" target="_blank" rel="noopener">FDA label</a>`:''}`:(url(fdaLink)?`<a href="${url(fdaLink)}" target="_blank" rel="noopener">FDA record</a>`:'Not available in this dataset');
         return `<tr><td><strong>${esc(d.name)}</strong><br><small>${esc(d.generic)}</small></td><td>${d.has_trial?(url(trialLink)?`<a href="${url(trialLink)}" target="_blank" rel="noopener">Study record</a>`:'Recorded'):'Not recorded'}</td><td>${d.has_fda_window?`Recorded (${esc(d.first_fda_year)})`:'Not recorded in period'}</td><td>${indication}</td></tr>`;
       }).join('')}</tbody></table></div>`;
     }
