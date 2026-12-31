@@ -1,15 +1,19 @@
 {
   "version": "1",
+  "hash_normalization": "UTF-8 text bytes with CRLF normalized to LF",
   "input_sha256": {
-    "open_targets_cohort": "4b979217cbc6989acfadbd5dc7e6df0000b10b469e3e637749ef1a68f7258fe2",
-    "historical_combined": "09211c16fd0046af428e6164132708a5b84347080999e77cf7c292ea7125e7c3",
+    "open_targets_cohort": "9aa530c99b4315b23c381b3dbbf0f81cb274713257c63e8b9f094ae0031bf038",
+    "historical_combined": "494a67194066c0744462b8be23446cdfaae1b03e2a8e8627e8153aafd399c0e0",
     "historical_indications": "2d8e8f1f9ea57fc541f483fa233922552da7295752236c9428d3cfc7f043c257",
-    "historical_enrichment": "272dfd3fcfc6699962f21754c49365b84ad339dd8771efce1e2c32b6e414efd3",
-    "fda_indications": "75a9dcbf992fbff1c6ad0c194f6d3e8561e7d2fae985a5c53cdac082588b35c7",
-    "fda_review_decisions": "3362930240b604cd9064e05caeac65e31498db706d3925b8214db3b1b7a1db78",
-    "historical_alias_screen": "5923f705b2c8ccf1f60b48dec154e5ffdb989305c7f0fa5c16e4455cc3a004d4",
-    "top_target_group_decisions": "d12c72c316d132eb216d74cc90e09791fb8020d278c4fdfd375d7135a1cea16b",
-    "fda_verified_additions": "321fdba571560ed27895c05fb7d6db25acb29ec8ac317e9ae43cc1c1ab63bb0b"
+    "historical_enrichment": "55e80ff6e508bf4683cdfc4e608edea5c276bb4a983123585cb2d1bae0c7e7be",
+    "fda_indications": "de313e6bac369f19c38a07bf1216ea5ec9a027c0069c8d5f77441c07124d30e3",
+    "fda_review_decisions": "f81b8d9ec827d496efce0ff29619f1a946a253014f13c2a78c4ac5ab4ecf2780",
+    "historical_alias_screen": "3c82238d723984c05f53b9a11988e7190edcd3b7394bc99fca56efa5417efc50",
+    "top_target_group_decisions": "819b281450a4eeecf2ab36ee479de7e57029e892710e3c7b9a583da33149a8f9",
+    "top_target_review_group_decisions": "fa8cc894c1297693a6082ca5986b0b588c915e182d8997503453cbcd2bfba507",
+    "fda_earlier_moiety_decisions": "8ecc1ff0c8f38fbfb056dc0083cfc81b84a2f1418b45992bc74d70138af4bae5",
+    "fda_verified_additions": "d2bb369de93b2023760de282b497046e9994289a6a5cc1f88c1bb6ff723968c9",
+    "fda_2026_approval_indications": "1f4ee187d8430cfc0fe0daeac92db95665a453325ac1decb330e9ddb810f2e32"
   },
   "input_paths": {
     "open_targets_cohort": "data/generated/opentargets-single-agent-2026.json",
@@ -20,7 +24,10 @@
     "fda_review_decisions": "data/curated/fda-review-decisions.csv",
     "historical_alias_screen": "data/unified-landscape/historical-alias-screen.csv",
     "top_target_group_decisions": "data/unified-landscape/top-target-group-decisions.csv",
-    "fda_verified_additions": "data/unified-landscape/fda-verified-additions.csv"
+    "top_target_review_group_decisions": "data/unified-landscape/top-target-review-group-decisions.csv",
+    "fda_earlier_moiety_decisions": "data/unified-landscape/fda-earlier-moiety-decisions.csv",
+    "fda_verified_additions": "data/unified-landscape/fda-verified-additions.csv",
+    "fda_2026_approval_indications": "data/unified-landscape/fda-2026-approval-indications.csv"
   },
   "historical_relationships_preserved_in_source": 40915,
   "historical_drugs_preserved_in_source": 27932,
@@ -31,13 +38,15 @@
     "concordant_target_candidates": 732,
     "conflicting_primary_assertions": 33,
     "fda_catalog_indication_matches": 154,
-    "website_drugs": 1692,
-    "website_trial_drugs": 1624,
+    "website_drugs": 1697,
+    "website_trial_drugs": 1629,
     "website_fda_drugs": 390,
     "regulatory_target_corrections": 3,
     "verified_fda_indication_matches": 126,
+    "fda_2026_approval_indications": 7,
     "fda_verified_product_additions": 12,
-    "audited_target_groups": 5,
+    "fda_earlier_moiety_corrections": 2,
+    "audited_target_groups": 10,
     "regulatory_unknown_corrections": 2,
     "historical_records_added": 41
   },

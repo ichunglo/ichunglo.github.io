@@ -1,0 +1,3 @@
+drug_key,study_id,decision,reason,source_url
+clobetasol propionate,NCT05724446,held: supportive postoperative treatment,Investigated for inflammation after surgery; supportive treatments are excluded.,https://clinicaltrials.gov/api/v2/studies/NCT05724446
+levonorgestrel,NCT07734155,held: study not yet recruiting,The registry reports not yet recruiting and an estimated start date.,https://clinicaltrials.gov/api/v2/studies/NCT07734155

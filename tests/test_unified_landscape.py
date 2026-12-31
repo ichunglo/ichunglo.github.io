@@ -50,12 +50,19 @@ class UnifiedLandscapeTests(unittest.TestCase):
             self.assertTrue(drug['has_fda_window'])
             self.assertEqual(drug['first_fda_year'],year)
             self.assertTrue(drug['fda_window_evidence'][0]['url'].startswith('https://www.fda.gov/'))
-        for key in ('afatinib','amivantamab','cadonilimab','ivonescimab','retatrutide'):
+        for key in ('afatinib','amivantamab','cadonilimab','ivonescimab','retatrutide','lorigerlimab','volrustomig','vudalimab','nm-21-1480','trametinib'):
             drug=self.drugs[key]
             self.assertTrue(drug['website_included'])
             self.assertTrue(drug['target']['id'].startswith('group:'))
             self.assertTrue(drug['target_evidence']['source_url'].startswith('https://'))
         self.assertFalse(self.drugs['pidilizumab']['website_included'])
+        self.assertEqual(self.drugs['trametinib']['first_fda_year'],2013)
+        self.assertTrue(self.drugs['trametinib']['has_fda'])
+        self.assertIn('BRAF V600E',self.drugs['trametinib']['fda_verified_indication']['name'])
+        self.assertFalse(self.drugs['trametinib']['has_fda_window'])
+        self.assertEqual(self.drugs['bupivacaine']['first_fda_year'],1972)
+        self.assertIn('lymphoma',self.drugs['tirabrutinib']['fda_reported_indication']['name'])
+        self.assertEqual(self.data['meta']['counts']['fda_2026_approval_indications'],7)
         self.assertEqual(self.data['meta']['counts']['fda_verified_product_additions'],12)
         self.assertEqual(self.data['meta']['counts']['historical_alias_candidate_records'],373)
         self.assertTrue(self.drugs['abiraterone']['unified_sources']['additional_historical_alias_candidates'])
@@ -74,7 +81,7 @@ class UnifiedLandscapeTests(unittest.TestCase):
     def test_source_hashes_and_audit_coverage(self):
         manifest=json.loads((ROOT/'data/unified-landscape/manifest.json').read_text(encoding='utf8'))
         for key,path in manifest['input_paths'].items():
-            self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),manifest['input_sha256'][key])
+            self.assertEqual(hashlib.sha256((ROOT/path).read_bytes().replace(b'\r\n',b'\n')).hexdigest(),manifest['input_sha256'][key])
         with (ROOT/'data/unified-landscape/merge-audit.csv').open(encoding='utf8',newline='') as f:
             audit=list(csv.DictReader(f))
         self.assertEqual({x['drug_key'] for x in audit},set(self.drugs))

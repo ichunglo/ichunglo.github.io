@@ -1321,7 +1321,7 @@ toripalimab,DRG-toripalimab,unique exact canonical name; candidate,ENSG000001883
 lorazepam,DRG-lorazepam,unique exact canonical name; candidate,group:fda45c582df6f961,group:fda45c582df6f961,2,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 lorlatinib,DRG-lorlatinib,unique exact canonical name; candidate,ENSG00000171094,ENSG00000171094,2,1,1,True,True,retain Open Targets/source-curated assignment; historical assertions preserved
 lorcaserin,DRG-lorcaserin,unique exact canonical name; candidate,ENSG00000147246,ENSG00000147246,1,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
-lorigerlimab,TTD:DR05IX,unique exact canonical name; candidate,unclear,unclear,2,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
+lorigerlimab,TTD:DR05IX,unique exact canonical name; candidate,unclear,group:aacb39e74b11d245,2,0,0,False,True,audited main target group supported by FDA label or primary study
 lorundrostat,,none,ENSG00000179142,ENSG00000179142,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 losmapimod,TTD:D0C8DD,unique exact canonical name; candidate,unclear,unclear,1,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 indapamide,DRG-indapamide,unique exact canonical name; candidate,ENSG00000070915,ENSG00000070915,2,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
@@ -1389,7 +1389,7 @@ medi-8852,,none,source:Hemagglutinin,source:Hemagglutinin,0,0,0,False,True,retai
 oxygen,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 methylprednisolone,DRG-methylprednisolone,unique exact canonical name; candidate,ENSG00000113580,ENSG00000113580,1,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 megestrol,TTD:D04GJN,unique exact canonical name; candidate,ENSG00000082175,ENSG00000082175,1,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
-trametinib,DRG-trametinib,unique exact canonical name; candidate,unclear,unclear,5,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
+trametinib,DRG-trametinib,unique exact canonical name; candidate,unclear,group:ca6de7d3dd563740,5,0,0,False,True,audited main target group supported by FDA label or primary study
 binimetinib,DRG-binimetinib,unique exact canonical name; candidate,group:ca6de7d3dd563740,group:ca6de7d3dd563740,2,0,0,True,True,retain Open Targets/source-curated assignment; historical assertions preserved
 menaquinone 7,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 mifamurtide,DRG-mifamurtide,unique exact canonical name; candidate,ENSG00000167207,ENSG00000167207,1,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
@@ -1524,7 +1524,7 @@ nivobotulinumtoxina,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/
 nizubaglustat,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 njh-395,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 befiradol,,none,ENSG00000178394,ENSG00000178394,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
-nm-21-1480,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
+nm-21-1480,,none,unclear,group:bcc321805b6f14bb,0,0,0,False,True,audited main target group supported by FDA label or primary study
 navacaprant,,none,ENSG00000082556,ENSG00000082556,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 nnz-2591,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 caffeine,DRG-caffeine,unique exact canonical name; candidate,group:26456c2e60ca86fd,group:26456c2e60ca86fd,3,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
@@ -2410,7 +2410,7 @@ volasertib,TTD:D00BYM,unique exact canonical name; candidate,ENSG00000166851,ENS
 volenrelaxin,,none,ENSG00000171509,ENSG00000171509,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 volixibat,,none,ENSG00000125255,ENSG00000125255,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 triamcinolone,DRG-triamcinolone,unique exact canonical name; candidate,ENSG00000113580,ENSG00000113580,1,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
-volrustomig,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
+volrustomig,,none,unclear,group:aacb39e74b11d245,0,0,0,False,True,audited main target group supported by FDA label or primary study
 vonafexor,,none,ENSG00000012504,ENSG00000012504,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 pacritinib,DRG-pacritinib,unique exact canonical name; candidate,unclear,unclear,3,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 vonsetamig,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
@@ -2426,7 +2426,7 @@ velaglucerase alfa,TTD:D0G5ET,unique exact canonical name; candidate,ENSG0000017
 vrc-01,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 vsn-16r,,none,ENSG00000156113,ENSG00000156113,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 tapinarof,,none,ENSG00000106546,ENSG00000106546,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
-vudalimab,TTD:DJX61M,unique exact canonical name; candidate,unclear,unclear,2,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
+vudalimab,TTD:DJX61M,unique exact canonical name; candidate,unclear,group:aacb39e74b11d245,2,0,0,False,True,audited main target group supported by FDA label or primary study
 gadopiclenol,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 diroximel,,none,ENSG00000079999,ENSG00000079999,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 vutiglabridin,,none,ENSG00000105854,ENSG00000105854,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved

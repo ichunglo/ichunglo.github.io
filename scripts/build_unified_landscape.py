@@ -63,7 +63,10 @@ def main():
         'fda_review_decisions': DATA/'curated/fda-review-decisions.csv',
         'historical_alias_screen': DATA/'unified-landscape/historical-alias-screen.csv',
         'top_target_group_decisions': DATA/'unified-landscape/top-target-group-decisions.csv',
+        'top_target_review_group_decisions': DATA/'unified-landscape/top-target-review-group-decisions.csv',
+        'fda_earlier_moiety_decisions': DATA/'unified-landscape/fda-earlier-moiety-decisions.csv',
         'fda_verified_additions': DATA/'unified-landscape/fda-verified-additions.csv',
+        'fda_2026_approval_indications': DATA/'unified-landscape/fda-2026-approval-indications.csv',
     }
     base = load(inputs['open_targets_cohort']); history = load(inputs['historical_combined'])
     additions = load(inputs['historical_enrichment'])['drugs']
@@ -72,10 +75,16 @@ def main():
     decisions = {r['drug_id']: r for r in rows(inputs['fda_review_decisions'])}
     indications = collections.defaultdict(list)
     for row in rows(inputs['fda_indications']): indications[row['drug_id']].append(row)
+    fda_2026_indications={r['drug_key']:r for r in rows(inputs['fda_2026_approval_indications'])}
+    if len(fda_2026_indications)!=len(rows(inputs['fda_2026_approval_indications'])):raise ValueError('Duplicate FDA indication')
     fda_additions={r['drug_key']:r for r in rows(inputs['fda_verified_additions'])}
     if len(fda_additions)!=len(rows(inputs['fda_verified_additions'])):raise ValueError('Duplicate FDA addition')
-    audited_groups={r['drug_key']:r for r in rows(inputs['top_target_group_decisions'])}
-    if len(audited_groups)!=len(rows(inputs['top_target_group_decisions'])):raise ValueError('Duplicate audited drug')
+    group_rows=rows(inputs['top_target_group_decisions'])+rows(inputs['top_target_review_group_decisions'])
+    audited_groups={r['drug_key']:r for r in group_rows}
+    if len(audited_groups)!=len(group_rows):raise ValueError('Duplicate audited drug')
+    moiety_rows=rows(inputs['fda_earlier_moiety_decisions'])
+    moiety_decisions={r['drug_key']:r for r in moiety_rows}
+    if len(moiety_decisions)!=len(moiety_rows):raise ValueError('Duplicate FDA date decision')
     alias_candidates=collections.defaultdict(list)
     for r in rows(inputs['historical_alias_screen']):
         if r['decision']=='unique ChEMBL alias and concordant target; candidate':
@@ -169,7 +178,27 @@ def main():
             d['has_fda']=True;d['has_fda_window']=True;d['first_fda_year']=yr
             if event['fda_product'] not in d['brands']:d['brands'].append(event['fda_product'])
             d['name']=event['fda_product']
+            if key in fda_2026_indications:
+                indication=fda_2026_indications[key]
+                if indication['source_url']!=event['source_url']:raise ValueError('FDA indication source mismatch '+key)
+                d['fda_reported_indication']={'name':indication['indication_at_approval'],'date':date,'source_url':indication['source_url'],'basis':'FDA summary of use at approval'}
+                summary['fda_2026_approval_indications']+=1
             summary['fda_verified_product_additions']+=1
+        if key in moiety_decisions:
+            review=moiety_decisions[key]; date=dt.date.fromisoformat(review['related_application_approval_date']).isoformat(); yr=int(date[:4])
+            if yr!=int(review['proposed_moiety_year']) or not review['evidence_url'].startswith('https://api.fda.gov/'):raise ValueError('Invalid FDA moiety review '+key)
+            if d.get('first_fda_year') is not None and yr>d['first_fda_year']:raise ValueError('Reviewed date is later than existing date '+key)
+            d['fda_date_review']={'previous_first_fda_year':d.get('first_fda_year'),'scope':'active moiety; FDA product dates can differ','review':review}
+            d['fda_evidence'].insert(0,{'id':review['related_application'],'year':yr,'date':date,'url':review['evidence_url'],'name':review['related_ingredient'],'stage':'APPROVAL'})
+            d['has_fda']=True;d['first_fda_year']=yr;d['has_fda_window']=base['meta']['start']<=yr<=base['meta']['end']
+            if not d['has_fda_window']:d['fda_window_evidence']=[]
+            if key=='trametinib' and not d['fda_verified_indication']:
+                d['fda_verified_indication']={'name':'Unresectable or metastatic melanoma with a BRAF V600E or V600K mutation',
+                    'date':'2013-05-29','population':'BRAF inhibitor treatment-naive; mutation detected by an FDA-approved test',
+                    'label_url':'https://www.accessdata.fda.gov/drugsatfda_docs/label/2013/204114s000lbl.pdf',
+                    'approval_source_url':'https://www.accessdata.fda.gov/drugsatfda_docs/nda/2013/204114Orig1s000Approv.pdf',
+                    'application_number':'NDA204114'}
+            summary['fda_earlier_moiety_corrections']+=1
         # Retain the prior catalog's directly FDA-linked indications as source
         # records without changing approval status or implying they were reviewed.
         d['fda_catalog_indications']=[r for r in historical_indications.get(match['id'],[])
@@ -208,7 +237,9 @@ def main():
               'historical_relationships','concordant_gene_assertions','conflicting_primary_assertions',
               'verified_fda_indication','website_included','decision_reason'],audit)
     write_csv(args.output_crosswalk,['historical_drug_id','historical_name','open_targets_key','match_status','source_links'],crosswalk)
-    manifest={'version':'1','input_sha256':{key:hashlib.sha256(path.read_bytes()).hexdigest() for key,path in inputs.items()},
+    # Git checkouts may use CRLF on Windows and LF on other platforms.
+    # Hash the same logical UTF-8 text with normalized line endings everywhere.
+    manifest={'version':'1','hash_normalization':'UTF-8 text bytes with CRLF normalized to LF','input_sha256':{key:hashlib.sha256(path.read_bytes().replace(b'\r\n',b'\n')).hexdigest() for key,path in inputs.items()},
               'input_paths':{key:str(path.relative_to(ROOT)).replace('\\','/') for key,path in inputs.items()},
               'historical_relationships_preserved_in_source':len(history['links']),
               'historical_drugs_preserved_in_source':len(history['drugs']),

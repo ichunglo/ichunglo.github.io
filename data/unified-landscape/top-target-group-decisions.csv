@@ -4,3 +4,4 @@ amivantamab,EGFR / MET,EGFR|MET,https://www.accessdata.fda.gov/drugsatfda_docs/l
 cadonilimab,PDCD1 / CTLA4,PDCD1|CTLA4,https://pmc.ncbi.nlm.nih.gov/articles/PMC10012886/,Primary publication describes a PD-1 and CTLA-4 bispecific antibody.
 ivonescimab,PDCD1 / VEGF,PDCD1|VEGF,https://pmc.ncbi.nlm.nih.gov/articles/PMC11872405/,Primary publication describes binding PD-1 and VEGF; the family name is preserved.
 retatrutide,GIPR / GLP1R / GCGR,GIPR|GLP1R|GCGR,https://www.nejm.org/doi/full/10.1056/NEJMoa2301972,"Clinical publication describes GIP, GLP-1 and glucagon receptor agonism."
+trametinib,MAP2K1 / MAP2K2,MAP2K1|MAP2K2,https://www.accessdata.fda.gov/drugsatfda_docs/label/2013/204114s000lbl.pdf,FDA describes inhibition of MEK1 and MEK2 activation and kinase activity.

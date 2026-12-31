@@ -1,0 +1,5 @@
+drug_key,target_name,member_names,source_url,evidence
+lorigerlimab,PDCD1 / CTLA4,PDCD1|CTLA4,https://pmc.ncbi.nlm.nih.gov/articles/PMC7762776/,MGD019 binds PD-1 and CTLA-4 and blocks their inhibitory pathways; clinical identity as lorigerlimab is documented in NCT03761017.
+volrustomig,PDCD1 / CTLA4,PDCD1|CTLA4,https://aacrjournals.org/cancerdiscovery/article-pdf/11/5/1100/3101772/1100.pdf,MEDI5752 is an engineered PD-1 and CTLA-4 bispecific; volrustomig identity is documented in the first-in-human trial NCT03530397.
+vudalimab,PDCD1 / CTLA4,PDCD1|CTLA4,https://ascopubs.org/doi/10.1200/JCO.2023.41.16_suppl.TPS4184,Investigator trial abstract identifies XmAb20717 as vudalimab and describes its PD-1 and CTLA-4 bispecific design.
+nm-21-1480,CD274 / TNFRSF9,CD274|TNFRSF9,https://pmc.ncbi.nlm.nih.gov/articles/PMC9278964/,NM21-1480 blocks PD-L1 and stimulates 4-1BB in PD-L1-dependent assays; its third binding domain binds serum albumin for half-life extension rather than as a therapeutic target.

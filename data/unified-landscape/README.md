@@ -12,12 +12,15 @@ All public dashboard figures read `data/generated/unified-drug-target-landscape-
 
 ## Preserved evidence and decisions
 
-* `manifest.json` records input paths, SHA-256 hashes, counts and source-priority policy.
+* `manifest.json` records input paths, SHA-256 hashes, counts and source-priority policy. For portable checks across Git checkouts, its text-input hashes normalize CRLF line endings to LF before hashing.
 * `merge-audit.csv` records the selected and original target, historical-match status, potential conflicts, and inclusion decision for each analysis drug.
 * `historical-drug-crosswalk.csv` retains the disposition of every historical drug record. The original `data/generated/audited-landscape-fda2026.json` remains unchanged, including all 40,915 historical drug–target relationships; `data/generated/blog-target-analysis.json` retains the prior indication layer.
 * `historical-enrichment-screen.csv` records screening decisions for historical records with study-date candidates. `historical-enrichment.json` holds the accepted additions and hashes of the original snapshots.
+* `historical-bulk-screen.csv` records a subsequent screen of all historical records against the preselected registry snapshot. Its two staged candidates were held after a separate scope review, recorded in `historical-bulk-final-review.csv`; they were not added to the dashboard.
 * `historical-alias-screen.csv` preserves the bulk ChEMBL alias screen; its 373 target-concordant alias matches are source-link candidates, not new drugs or verified identities.
-* `top-target-audit.md` and `top-target-group-decisions.csv` document the target review and group assignments. Multi-target groups are counted separately from individual genes.
+* `top-target-audit.md`, `top-target-review-report.md` and the corresponding group decision CSVs document the target reviews and group assignments. Multi-target groups are counted separately from individual genes.
+* `fda-date-review-20261230.csv` documents 33 FDA date conflicts; `fda-earlier-moiety-decisions.csv` holds two applied corrections. The three ambiguous substances remain unresolved.
+* `fda-2026-approval-indications.csv` records FDA summaries of the approved use at the original 2026 approval, not a complete or current label.
 * `fda-bulk-events.csv`, `fda-bulk-evidence.csv`, `fda-bulk-report.md` and `fda-verified-additions.csv` retain the FDA matching screen and the 12 product records checked against FDA pages. The records provide product approval evidence, not proof of the main therapeutic target.
 * `legacy-blog-before-unification.qmd.txt` preserves the previous webpage. Earlier input data, FDA indication records, and curation files remain in their existing locations.
 
