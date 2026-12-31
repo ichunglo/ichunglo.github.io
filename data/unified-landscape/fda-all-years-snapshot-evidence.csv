@@ -1,0 +1,179 @@
+drug_key,match_method,fda_ingredient,fda_product,application,product_number,submission_number,approval_date,selected
+alendronic acid,brand_review,alendronate sodium,FOSAMAX,NDA020560,001,1,1995-09-29,true
+alendronic acid,brand_review,alendronate sodium,FOSAMAX,NDA020560,002,1,1995-09-29,false
+alendronic acid,brand_review,alendronate sodium,FOSAMAX,NDA020560,003,1,1995-09-29,false
+alendronic acid,brand_review,alendronate sodium,FOSAMAX,NDA020560,004,1,1995-09-29,false
+alendronic acid,brand_review,alendronate sodium,FOSAMAX,NDA020560,005,1,1995-09-29,false
+alendronic acid,brand_review,alendronate sodium,FOSAMAX,NDA021575,001,1,2003-09-17,false
+alendronic acid,brand_review,alendronate sodium,BINOSTO,NDA202344,001,1,2012-03-12,false
+azilsartan,ingredient_prefix_review,azilsartan kamedoxomil,EDARBI,NDA200796,001,1,2011-02-25,true
+azilsartan,ingredient_prefix_review,azilsartan kamedoxomil,EDARBI,NDA200796,002,1,2011-02-25,false
+baloxavir,ingredient_prefix_review,baloxavir marboxil,XOFLUZA,NDA210854,001,1,2018-10-24,true
+baloxavir,ingredient_prefix_review,baloxavir marboxil,XOFLUZA,NDA210854,002,1,2018-10-24,false
+baloxavir,ingredient_prefix_review,baloxavir marboxil,XOFLUZA,NDA210854,003,1,2018-10-24,false
+baloxavir,ingredient_prefix_review,baloxavir marboxil,XOFLUZA,NDA214410,001,1,2020-11-23,false
+baloxavir,ingredient_prefix_review,baloxavir marboxil,XOFLUZA,NDA214410,002,1,2020-11-23,false
+baloxavir,ingredient_prefix_review,baloxavir marboxil,XOFLUZA,NDA214410,003,1,2020-11-23,false
+baloxavir,ingredient_prefix_review,baloxavir marboxil,XOFLUZA,NDA214410,001,2,2022-08-11,false
+baloxavir,ingredient_prefix_review,baloxavir marboxil,XOFLUZA,NDA214410,002,2,2022-08-11,false
+baloxavir,ingredient_prefix_review,baloxavir marboxil,XOFLUZA,NDA214410,003,2,2022-08-11,false
+bethanechol,ingredient_prefix_review,bethanechol chloride,URECHOLINE,NDA006536,001,1,1948-10-12,true
+bethanechol,ingredient_prefix_review,bethanechol chloride,URECHOLINE,NDA006536,002,1,1948-10-12,false
+bethanechol,ingredient_prefix_review,bethanechol chloride,URECHOLINE,NDA006536,003,1,1948-10-12,false
+bethanechol,ingredient_prefix_review,bethanechol chloride,URECHOLINE,NDA006536,004,1,1948-10-12,false
+bethanechol,ingredient_prefix_review,bethanechol chloride,URECHOLINE,NDA006536,005,1,1948-10-12,false
+cabozantinib,ingredient_prefix_review,cabozantinib s-malate,COMETRIQ,NDA203756,001,1,2012-11-29,true
+cabozantinib,ingredient_prefix_review,cabozantinib s-malate,COMETRIQ,NDA203756,002,1,2012-11-29,false
+cabozantinib,ingredient_prefix_review,cabozantinib s-malate,CABOMETYX,NDA208692,001,1,2016-04-25,false
+cabozantinib,ingredient_prefix_review,cabozantinib s-malate,CABOMETYX,NDA208692,002,1,2016-04-25,false
+cabozantinib,ingredient_prefix_review,cabozantinib s-malate,CABOMETYX,NDA208692,003,1,2016-04-25,false
+cabozantinib,ingredient_prefix_review,cabozantinib laurylsulfate,OMCAZIO,NDA220613,001,1,2026-09-03,false
+cabozantinib,ingredient_prefix_review,cabozantinib laurylsulfate,OMCAZIO,NDA220613,002,1,2026-09-03,false
+cabozantinib,ingredient_prefix_review,cabozantinib laurylsulfate,OMCAZIO,NDA220613,003,1,2026-09-03,false
+calcitonin,ingredient_prefix_review,calcitonin salmon,CALCIMAR,NDA017769,001,1,1978-04-17,true
+calcitonin,ingredient_prefix_review,calcitonin salmon,MIACALCIN,NDA017808,001,1,1986-07-03,false
+calcitonin,ingredient_prefix_review,calcitonin salmon,MIACALCIN,NDA017808,002,1,1986-07-03,false
+calcitonin,ingredient_prefix_review,calcitonin human,CIBACALCIN,NDA018470,001,1,1986-10-31,false
+calcitonin,ingredient_prefix_review,calcitonin salmon,MIACALCIN,NDA020313,002,1,1995-08-17,false
+calcitonin,ingredient_prefix_review,calcitonin salmon recombinant,FORTICAL,NDA021406,001,1,2005-08-12,false
+candesartan,ingredient_prefix_review,candesartan cilexetil,ATACAND,NDA020838,001,1,1998-06-04,true
+candesartan,ingredient_prefix_review,candesartan cilexetil,ATACAND,NDA020838,002,1,1998-06-04,false
+candesartan,ingredient_prefix_review,candesartan cilexetil,ATACAND,NDA020838,003,1,1998-06-04,false
+candesartan,ingredient_prefix_review,candesartan cilexetil,ATACAND,NDA020838,004,1,1998-06-04,false
+ceftobiprole,ingredient_prefix_review,ceftobiprole medocaril sodium,ZEVTERA,NDA218275,001,1,2024-04-03,true
+chlorhexidine,ingredient_prefix_review,chlorhexidine gluconate,HIBICLENS,NDA017768,001,1,1976-09-17,true
+chlorhexidine,ingredient_prefix_review,chlorhexidine gluconate,HIBISTAT,NDA018300,001,1,1980-05-23,false
+chlorhexidine,ingredient_prefix_review,chlorhexidine gluconate,HIBICLENS,NDA018423,001,1,1981-08-27,false
+chlorhexidine,ingredient_prefix_review,chlorhexidine gluconate,DYNA-HEX 4,NDA019125,001,1,1984-12-24,false
+chlorhexidine,ingredient_prefix_review,chlorhexidine gluconate,EXIDINE,NDA019127,001,1,1984-12-24,false
+chlorhexidine,ingredient_prefix_review,chlorhexidine gluconate,EXIDINE,NDA019421,001,1,1985-12-17,false
+chlorhexidine,ingredient_prefix_review,chlorhexidine gluconate,DYNA-HEX 2,NDA019422,001,1,1985-12-17,false
+chlorhexidine,ingredient_prefix_review,chlorhexidine gluconate,CIDA-STAT,NDA019258,001,1,1986-07-22,false
+chlorhexidine,ingredient_prefix_review,chlorhexidine gluconate,CHG SCRUB,NDA019258,002,1,1986-07-22,false
+chlorhexidine,ingredient_prefix_review,chlorhexidine gluconate,PERIDEX,NDA019028,001,1,1986-08-13,false
+chlorhexidine,ingredient_prefix_review,chlorhexidine gluconate,PHARMASEAL SCRUB CARE,NDA019793,001,1,1988-12-02,false
+chlorhexidine,ingredient_prefix_review,chlorhexidine gluconate,BIOSCRUB,NDA019822,001,1,1989-03-31,false
+chlorhexidine,ingredient_prefix_review,chlorhexidine gluconate,CHLORHEXIDINE GLUCONATE,NDA020111,001,1,1997-09-11,false
+chlorhexidine,ingredient_prefix_review,chlorhexidine gluconate,PERIOCHIP,NDA020774,001,1,1998-05-15,false
+chlorhexidine,ingredient_prefix_review,chlorhexidine gluconate,CHLORHEXIDINE GLUCONATE,NDA021669,001,1,2005-04-25,false
+chlorhexidine,ingredient_prefix_review,chlorhexidine gluconate,READYPREP CHG,NDA207964,001,1,2018-11-20,false
+chloroquine,ingredient_prefix_review,chloroquine phosphate,ARALEN,NDA006002,001,1,1949-10-31,true
+chloroquine,ingredient_prefix_review,chloroquine hydrochloride,ARALEN HYDROCHLORIDE,NDA006002,002,1,1949-10-31,false
+choline,ingredient_prefix_review,choline fenofibrate,TRILIPIX,NDA022224,001,1,2008-12-15,true
+choline,ingredient_prefix_review,choline fenofibrate,TRILIPIX,NDA022224,002,1,2008-12-15,false
+choline,ingredient_prefix_review,choline c-11,CHOLINE C-11,NDA203155,001,1,2012-09-12,false
+clopidogrel,ingredient_prefix_review,clopidogrel bisulfate,PLAVIX,NDA020839,001,1,1997-11-17,true
+clopidogrel,ingredient_prefix_review,clopidogrel bisulfate,PLAVIX,NDA020839,002,1,1997-11-17,false
+dabigatran,ingredient_prefix_review,dabigatran etexilate mesylate,PRADAXA,NDA022512,001,1,2010-10-19,true
+dabigatran,ingredient_prefix_review,dabigatran etexilate mesylate,PRADAXA,NDA022512,002,1,2010-10-19,false
+dabigatran,ingredient_prefix_review,dabigatran etexilate mesylate,PRADAXA,NDA022512,003,1,2010-10-19,false
+dabigatran,ingredient_prefix_review,dabigatran etexilate mesylate,PRADAXA,NDA214358,001,1,2021-06-21,false
+dabigatran,ingredient_prefix_review,dabigatran etexilate mesylate,PRADAXA,NDA214358,002,1,2021-06-21,false
+dabigatran,ingredient_prefix_review,dabigatran etexilate mesylate,PRADAXA,NDA214358,003,1,2021-06-21,false
+dabigatran,ingredient_prefix_review,dabigatran etexilate mesylate,PRADAXA,NDA214358,004,1,2021-06-21,false
+dabigatran,ingredient_prefix_review,dabigatran etexilate mesylate,PRADAXA,NDA214358,005,1,2021-06-21,false
+dabigatran,ingredient_prefix_review,dabigatran etexilate mesylate,PRADAXA,NDA214358,006,1,2021-06-21,false
+dextromethorphan,ingredient_prefix_review,dextromethorphan polistirex,DELSYM,NDA018658,001,1,1982-10-08,true
+eltrombopag,ingredient_prefix_review,eltrombopag olamine,PROMACTA,NDA022291,001,1,2008-11-20,true
+eltrombopag,ingredient_prefix_review,eltrombopag olamine,PROMACTA,NDA022291,002,1,2008-11-20,false
+eltrombopag,ingredient_prefix_review,eltrombopag olamine,PROMACTA,NDA022291,003,1,2008-11-20,false
+eltrombopag,ingredient_prefix_review,eltrombopag olamine,PROMACTA,NDA022291,004,1,2008-11-20,false
+eltrombopag,ingredient_prefix_review,eltrombopag olamine,PROMACTA,NDA022291,005,1,2008-11-20,false
+eltrombopag,ingredient_prefix_review,eltrombopag olamine,PROMACTA KIT,NDA207027,001,1,2015-08-24,false
+eltrombopag,ingredient_prefix_review,eltrombopag olamine,PROMACTA KIT,NDA207027,002,1,2015-08-24,false
+eltrombopag,ingredient_prefix_review,eltrombopag choline,ALVAIZ,NDA216774,001,1,2023-11-29,false
+eltrombopag,ingredient_prefix_review,eltrombopag choline,ALVAIZ,NDA216774,002,1,2023-11-29,false
+eltrombopag,ingredient_prefix_review,eltrombopag choline,ALVAIZ,NDA216774,003,1,2023-11-29,false
+eltrombopag,ingredient_prefix_review,eltrombopag choline,ALVAIZ,NDA216774,004,1,2023-11-29,false
+enlicitide,ingredient_prefix_review,enlicitide decanoate,LIPFENDRA,NDA220848,001,1,2026-07-15,true
+escitalopram,ingredient_prefix_review,escitalopram oxalate,LEXAPRO,NDA021323,001,1,2002-08-14,true
+escitalopram,ingredient_prefix_review,escitalopram oxalate,LEXAPRO,NDA021323,002,1,2002-08-14,false
+escitalopram,ingredient_prefix_review,escitalopram oxalate,LEXAPRO,NDA021323,003,1,2002-08-14,false
+escitalopram,ingredient_prefix_review,escitalopram oxalate,LEXAPRO,NDA021440,001,1,2002-08-29,false
+escitalopram,ingredient_prefix_review,escitalopram oxalate,LEXAPRO,NDA021440,002,1,2002-08-29,false
+escitalopram,ingredient_prefix_review,escitalopram oxalate,LEXAPRO,NDA021440,003,1,2002-08-29,false
+escitalopram,ingredient_prefix_review,escitalopram oxalate,LEXAPRO,NDA021365,001,1,2002-11-27,false
+escitalopram,ingredient_prefix_review,escitalopram oxalate,ESCITALOPRAM,NDA219130,001,1,2025-08-29,false
+etrasimod,ingredient_prefix_review,etrasimod arginine,VELSIPITY,NDA216956,001,1,2023-10-12,true
+fish oil,ingredient_prefix_review,fish oil triglycerides,OMEGAVEN,NDA210589,001,1,2018-07-27,true
+fish oil,ingredient_prefix_review,fish oil triglycerides,OMEGAVEN,NDA210589,002,1,2018-07-27,false
+fitusiran,ingredient_prefix_review,fitusiran sodium,QFITLIA,NDA219019,001,1,2025-03-28,true
+fitusiran,ingredient_prefix_review,fitusiran sodium,QFITLIA,NDA219019,002,1,2025-03-28,false
+hydrogen,ingredient_prefix_review,hydrogen peroxide,ESKATA,NDA209305,001,1,2017-12-14,true
+icosapent,ingredient_prefix_review,icosapent ethyl,VASCEPA,NDA202057,001,1,2012-07-26,true
+icosapent,ingredient_prefix_review,icosapent ethyl,VASCEPA,NDA202057,002,1,2012-07-26,false
+isavuconazole,brand_review,isavuconazonium sulfate,CRESEMBA,NDA207500,001,1,2015-03-06,true
+isavuconazole,brand_review,isavuconazonium sulfate,CRESEMBA,NDA207500,002,1,2015-03-06,false
+isavuconazole,brand_review,isavuconazonium sulfate,CRESEMBA,NDA207501,001,1,2015-03-06,false
+maralixibat,ingredient_prefix_review,maralixibat chloride,LIVMARLI,NDA214662,001,1,2021-09-29,true
+maralixibat,ingredient_prefix_review,maralixibat chloride,LIVMARLI,NDA214662,002,1,2021-09-29,false
+maralixibat,ingredient_prefix_review,maralixibat chloride,LIVMARLI,NDA219485,001,1,2025-04-10,false
+maralixibat,ingredient_prefix_review,maralixibat chloride,LIVMARLI,NDA219485,002,1,2025-04-10,false
+maralixibat,ingredient_prefix_review,maralixibat chloride,LIVMARLI,NDA219485,003,1,2025-04-10,false
+maralixibat,ingredient_prefix_review,maralixibat chloride,LIVMARLI,NDA219485,004,1,2025-04-10,false
+naloxegol,ingredient_prefix_review,naloxegol oxalate,MOVANTIK,NDA204760,001,1,2014-09-16,true
+naloxegol,ingredient_prefix_review,naloxegol oxalate,MOVANTIK,NDA204760,002,1,2014-09-16,false
+nintedanib,ingredient_prefix_review,nintedanib esylate,OFEV,NDA205832,001,1,2014-10-15,true
+nintedanib,ingredient_prefix_review,nintedanib esylate,OFEV,NDA205832,002,1,2014-10-15,false
+pasireotide,ingredient_prefix_review,pasireotide diaspartate,SIGNIFOR,NDA200677,001,1,2012-12-14,true
+pasireotide,ingredient_prefix_review,pasireotide diaspartate,SIGNIFOR,NDA200677,002,1,2012-12-14,false
+pasireotide,ingredient_prefix_review,pasireotide diaspartate,SIGNIFOR,NDA200677,003,1,2012-12-14,false
+pasireotide,ingredient_prefix_review,pasireotide pamoate,SIGNIFOR LAR KIT,NDA203255,001,1,2014-12-15,false
+pasireotide,ingredient_prefix_review,pasireotide pamoate,SIGNIFOR LAR KIT,NDA203255,002,1,2014-12-15,false
+pasireotide,ingredient_prefix_review,pasireotide pamoate,SIGNIFOR LAR KIT,NDA203255,003,1,2014-12-15,false
+pasireotide,ingredient_prefix_review,pasireotide pamoate,SIGNIFOR LAR KIT,NDA203255,004,1,2014-12-15,false
+pasireotide,ingredient_prefix_review,pasireotide pamoate,SIGNIFOR LAR KIT,NDA203255,005,1,2014-12-15,false
+patiromer,ingredient_prefix_review,patiromer sorbitex calcium,VELTASSA,NDA205739,001,1,2015-10-21,true
+patiromer,ingredient_prefix_review,patiromer sorbitex calcium,VELTASSA,NDA205739,002,1,2015-10-21,false
+patiromer,ingredient_prefix_review,patiromer sorbitex calcium,VELTASSA,NDA205739,003,1,2015-10-21,false
+patiromer,ingredient_prefix_review,patiromer sorbitex calcium,VELTASSA,NDA205739,004,1,2015-10-21,false
+pyridostigmine,ingredient_prefix_review,pyridostigmine bromide,MESTINON,NDA009829,002,1,1955-04-06,true
+pyridostigmine,ingredient_prefix_review,pyridostigmine bromide,MESTINON,NDA009830,001,1,1955-10-02,false
+pyridostigmine,ingredient_prefix_review,pyridostigmine bromide,MESTINON,NDA011665,001,1,1959-01-12,false
+pyridostigmine,ingredient_prefix_review,pyridostigmine bromide,MESTINON,NDA015193,001,1,1965-01-25,false
+pyridostigmine,ingredient_prefix_review,pyridostigmine bromide,REGONOL,NDA017398,001,1,1973-08-14,false
+pyridostigmine,ingredient_prefix_review,pyridostigmine bromide,PYRIDOSTIGMINE BROMIDE,NDA020414,001,1,2003-02-05,false
+pyridostigmine,ingredient_prefix_review,pyridostigmine bromide,PYRIDOSTIGMINE BROMIDE,NDA217604,001,1,2024-10-04,false
+riboflavin,ingredient_prefix_review,riboflavin 5'-phosphate sodium,PHOTREXA VISCOUS IN DEXTRAN 20%/PHOTREXA,NDA203324,001,1,2016-04-15,true
+riboflavin,ingredient_prefix_review,riboflavin 5'-phosphate,PHOTREXA VISCOUS IN DEXTRAN 20%,NDA203324,002,1,2016-04-15,false
+riboflavin,ingredient_prefix_review,riboflavin 5'-phosphate sodium,PHOTREXA VISCOUS IN DEXTRAN 20%/PHOTREXA,NDA203324,001,2,2016-07-15,false
+riboflavin,ingredient_prefix_review,riboflavin 5'-phosphate,PHOTREXA VISCOUS IN DEXTRAN 20%,NDA203324,002,2,2016-07-15,false
+riboflavin,ingredient_prefix_review,riboflavin 5'-phosphate sodium,EPIOXA HD/EPIOXA KIT,NDA219910,001,1,2025-10-17,false
+rocuronium,ingredient_prefix_review,rocuronium bromide,ZEMURON,NDA020214,001,1,1994-03-17,true
+rocuronium,ingredient_prefix_review,rocuronium bromide,ZEMURON,NDA020214,002,1,1994-03-17,false
+rocuronium,ingredient_prefix_review,rocuronium bromide,ZEMURON,NDA020214,003,1,1994-03-17,false
+rocuronium,ingredient_prefix_review,rocuronium bromide,ROCURONIUM BROMIDE,NDA217472,001,1,2025-06-09,false
+rocuronium,ingredient_prefix_review,rocuronium bromide,ROCURONIUM BROMIDE,NDA217472,002,1,2025-06-09,false
+rocuronium,ingredient_prefix_review,rocuronium bromide,ROCURONIUM BROMIDE,NDA219108,001,1,2025-10-24,false
+rucaparib,ingredient_prefix_review,rucaparib camsylate,RUBRACA,NDA209115,001,1,2016-12-19,true
+rucaparib,ingredient_prefix_review,rucaparib camsylate,RUBRACA,NDA209115,002,1,2016-12-19,false
+rucaparib,ingredient_prefix_review,rucaparib camsylate,RUBRACA,NDA209115,003,1,2016-12-19,false
+seladelpar,ingredient_prefix_review,seladelpar lysine,LIVDELZI,NDA217899,001,1,2024-08-14,true
+sodium fluoride,ingredient_prefix_review,sodium fluoride f-18,FLUORINE F-18,NDA017042,001,1,1972-02-24,true
+sodium fluoride,ingredient_prefix_review,sodium fluoride f-18,SODIUM FLUORIDE F 18,NDA022494,001,1,2011-01-26,false
+sunitinib,ingredient_prefix_review,sunitinib malate,SUTENT,NDA021938,001,1,2006-01-26,true
+sunitinib,ingredient_prefix_review,sunitinib malate,SUTENT,NDA021938,002,1,2006-01-26,false
+sunitinib,ingredient_prefix_review,sunitinib malate,SUTENT,NDA021938,003,1,2006-01-26,false
+sunitinib,ingredient_prefix_review,sunitinib malate,SUTENT,NDA021938,004,1,2006-01-26,false
+sunitinib,ingredient_prefix_review,sunitinib malate,SUTENT,NDA021968,001,1,2006-01-26,false
+sunitinib,ingredient_prefix_review,sunitinib malate,SUTENT,NDA021968,002,1,2006-01-26,false
+sunitinib,ingredient_prefix_review,sunitinib malate,SUTENT,NDA021968,003,1,2006-01-26,false
+taletrectinib,ingredient_prefix_review,taletrectinib adipate,IBTROZI,NDA219713,001,1,2025-06-11,true
+telotristat ethyl,brand_review,telotristat etiprate,XERMELO,NDA208794,001,1,2017-02-28,true
+trastuzumab deruxtecan,brand_review,fam-trastuzumab deruxtecan-nxki,ENHERTU,BLA761139,001,1,2019-12-20,true
+umeclidinium,ingredient_prefix_review,umeclidinium bromide,INCRUSE ELLIPTA,NDA205382,001,1,2014-04-30,true
+xenon,ingredient_prefix_review,xenon xe-133,XENON XE 133,NDA017284,001,1,1974-10-10,true
+xenon,ingredient_prefix_review,xenon xe-133,XENON XE 133,NDA017284,002,1,1974-10-10,false
+xenon,ingredient_prefix_review,xenon xe-133,XENON XE 133,NDA017283,001,1,1974-10-11,false
+xenon,ingredient_prefix_review,xenon xe-133,XENON XE 133,NDA017550,001,1,1976-03-24,false
+xenon,ingredient_prefix_review,xenon xe-133,XENON XE 133,NDA017550,003,1,1976-03-24,false
+xenon,ingredient_prefix_review,xenon xe-133,XENON XE 133,NDA017256,001,1,1976-11-09,false
+xenon,ingredient_prefix_review,xenon xe-133,XENON XE 133,NDA017256,002,1,1976-11-09,false
+xenon,ingredient_prefix_review,xenon xe-133,XENON XE 133-V.S.S.,NDA017687,001,1,1976-11-16,false
+xenon,ingredient_prefix_review,xenon xe-133,XENON XE 133,NDA017687,002,1,1976-11-16,false
+xenon,ingredient_prefix_review,xenon xe-133,XENON XE 133,NDA017687,003,1,1976-11-16,false
+xenon,ingredient_prefix_review,xenon xe-133,XENON XE 133,NDA018327,001,1,1982-03-09,false
+xenon,ingredient_prefix_review,xenon xe-133,XENON XE 133,NDA018327,002,1,1982-03-09,false
+xenon,ingredient_prefix_review,xenon xe-127,XENON XE 127,NDA018536,001,1,1982-10-01,false
+xenon,ingredient_prefix_review,xenon xe-127,XENON XE 127,NDA018536,002,1,1982-10-01,false
+xenon,ingredient_prefix_review,xenon xe-129 hyperpolarized,XENOVIEW,NDA214375,001,1,2022-12-23,false

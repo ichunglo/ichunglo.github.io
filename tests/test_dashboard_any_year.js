@@ -15,5 +15,11 @@ setTimeout(()=>{try {
  const drug=data.drugs.find(d=>d.key==='trametinib');
  handlers['root:click']({target:{closest:()=>({dataset:{target:drug.target.id}})}});
  assert(nodes['ul-detail'].innerHTML.includes('FDA approved (2013)'));
- console.log('Dashboard: older approval counted; annual chart excludes 2013; drug detail shows 2013.');
+ nodes['ul-search'].value='maralixibat';handlers['ul-search:input']();
+ assert(nodes['ul-summary'].innerHTML.includes('>1</strong><span>drugs</span>'));
+ assert(nodes['ul-fda-chart'].innerHTML.includes('SLC10A2'));
+ const merged=data.drugs.find(d=>d.key==='maralixibat');
+ handlers['root:click']({target:{closest:()=>({dataset:{target:merged.target.id}})}});
+ assert(nodes['ul-detail'].innerHTML.includes('FDA approved (2021)'));
+ console.log('Dashboard: older approval counts; 2013 stays outside annual chart; reviewed salt is counted once.');
 }catch(e){console.error(e);process.exitCode=1}},0);

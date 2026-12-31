@@ -87,6 +87,44 @@ class UnifiedLandscapeTests(unittest.TestCase):
         self.assertFalse(drug['has_fda_window'])
         self.assertGreaterEqual(target['fda_count'],1)
 
+    def test_all_years_fda_matches_have_auditable_product_evidence(self):
+        with (ROOT/'data/unified-landscape/fda-all-years-confirmed.csv').open(encoding='utf8',newline='') as f:
+            matches=list(csv.DictReader(f))
+        self.assertEqual(len({row['drug_key'] for row in matches}),len(matches))
+        for row in matches:
+            drug=self.drugs[row['drug_key']]
+            self.assertEqual(set(row['source_ids'].split('|')),set(drug['source_ids']))
+            self.assertTrue(drug['has_fda'])
+            self.assertEqual(drug['first_fda_year'],int(row['approval_date'][:4]))
+            self.assertEqual(drug['fda_evidence'][0]['url'],row['source_url'])
+        self.assertEqual(self.drugs['eltrombopag']['first_fda_year'],2008)
+        self.assertFalse(self.drugs['eltrombopag']['has_fda_window'])
+        self.assertEqual(self.drugs['tisagenlecleucel']['first_fda_year'],2017)
+        self.assertEqual(self.drugs['onasemnogene abeparvovec']['first_fda_year'],2019)
+        self.assertFalse(self.drugs['remestemcel-l']['has_fda'])
+
+    def test_reviewed_salts_are_one_visible_drug(self):
+        with (ROOT/'data/unified-landscape/fda-salt-identity-merges.csv').open(encoding='utf8',newline='') as f:
+            merges=list(csv.DictReader(f))
+        self.assertEqual(len(merges),7)
+        for row in merges:
+            parent=self.drugs[row['canonical_key']];salt=self.drugs[row['duplicate_key']]
+            self.assertEqual(salt['merged_into'],parent['key'])
+            self.assertFalse(salt['website_included'])
+            self.assertTrue(parent['has_fda'])
+            self.assertEqual(parent['first_fda_year'],int(row['approval_date'][:4]))
+            self.assertIn(salt['key'],[r['drug_key'] for r in parent['merged_source_records']])
+            self.assertEqual(parent['target']['id'],salt['target']['id'])
+
+    def test_gene_delivery_is_not_mislabeled_as_binding_target(self):
+        roctavian=self.drugs['valoctocogene roxaparvovec']
+        self.assertFalse(roctavian['website_included'])
+        self.assertEqual(roctavian['target']['id'],'non_target')
+        self.assertEqual(roctavian['target_evidence']['supplied_gene'],'F8')
+        adstiladrin=self.drugs['nadofaragene firadenovec']
+        self.assertFalse(adstiladrin['website_included'])
+        self.assertEqual(adstiladrin['target']['id'],'unclear')
+
     def test_source_hashes_and_audit_coverage(self):
         manifest=json.loads((ROOT/'data/unified-landscape/manifest.json').read_text(encoding='utf8'))
         for key,path in manifest['input_paths'].items():

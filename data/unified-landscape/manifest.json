@@ -13,7 +13,9 @@
     "top_target_review_group_decisions": "fa8cc894c1297693a6082ca5986b0b588c915e182d8997503453cbcd2bfba507",
     "fda_earlier_moiety_decisions": "8ecc1ff0c8f38fbfb056dc0083cfc81b84a2f1418b45992bc74d70138af4bae5",
     "fda_verified_additions": "d2bb369de93b2023760de282b497046e9994289a6a5cc1f88c1bb6ff723968c9",
-    "fda_2026_approval_indications": "1f4ee187d8430cfc0fe0daeac92db95665a453325ac1decb330e9ddb810f2e32"
+    "fda_2026_approval_indications": "1f4ee187d8430cfc0fe0daeac92db95665a453325ac1decb330e9ddb810f2e32",
+    "fda_all_years_confirmed": "2d31ff1716389d8e0e16a0767e9cee9b3f4ff207618da12956b821ecc681fee9",
+    "fda_salt_identity_merges": "0fde89d5b0b286e599952f96d81c63c4e80b087ffa0acfc2b8d45302dca929f6"
   },
   "input_paths": {
     "open_targets_cohort": "data/generated/opentargets-single-agent-2026.json",
@@ -27,7 +29,9 @@
     "top_target_review_group_decisions": "data/unified-landscape/top-target-review-group-decisions.csv",
     "fda_earlier_moiety_decisions": "data/unified-landscape/fda-earlier-moiety-decisions.csv",
     "fda_verified_additions": "data/unified-landscape/fda-verified-additions.csv",
-    "fda_2026_approval_indications": "data/unified-landscape/fda-2026-approval-indications.csv"
+    "fda_2026_approval_indications": "data/unified-landscape/fda-2026-approval-indications.csv",
+    "fda_all_years_confirmed": "data/unified-landscape/fda-all-years-confirmed.csv",
+    "fda_salt_identity_merges": "data/unified-landscape/fda-salt-identity-merges.csv"
   },
   "historical_relationships_preserved_in_source": 40915,
   "historical_drugs_preserved_in_source": 27932,
@@ -38,17 +42,20 @@
     "concordant_target_candidates": 732,
     "conflicting_primary_assertions": 33,
     "fda_catalog_indication_matches": 154,
-    "website_drugs": 1697,
-    "website_trial_drugs": 1629,
-    "website_fda_drugs": 810,
-    "website_fda_window_drugs": 390,
+    "website_drugs": 1691,
+    "website_trial_drugs": 1627,
+    "website_fda_drugs": 820,
+    "website_fda_window_drugs": 396,
     "regulatory_target_corrections": 3,
     "verified_fda_indication_matches": 126,
     "fda_2026_approval_indications": 7,
     "fda_verified_product_additions": 12,
     "fda_earlier_moiety_corrections": 2,
+    "fda_all_years_confirmed": 19,
     "audited_target_groups": 10,
-    "regulatory_unknown_corrections": 2,
+    "regulatory_unknown_corrections": 3,
+    "regulatory_replacement_corrections": 1,
+    "fda_salt_pairs_merged": 7,
     "historical_records_added": 41
   },
   "policy": "Regulatory mechanism evidence > existing source-reviewed assignment > Open Targets source assignment; historical exact-name matches are provenance candidates, not independently verified identities."

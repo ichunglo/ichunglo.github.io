@@ -7,6 +7,7 @@ import datetime as dt
 import hashlib
 import json
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
@@ -24,6 +25,8 @@ CORRECTIONS = {
                   'Regulator product information describes reteplase converting plasminogen to plasmin.'),
 }
 UNCLEAR = {
+    'nadofaragene firadenovec': ('https://www.fda.gov/media/164029/download',
+                    'FDA describes delivery of an interferon-alfa-2b gene; the supplied protein is not itself an established drug-binding target.'),
     'pidilizumab': ('https://www.epo.org/boards-of-appeal/decisions/pdf/t241433eu1.pdf',
                     'Conflicting source claims concerning PD-1 and DLL1 make the primary target disputed.'),
     'cannabidiol': ('https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210365s024s029s030lbl.pdf',
@@ -67,6 +70,8 @@ def main():
         'fda_earlier_moiety_decisions': DATA/'unified-landscape/fda-earlier-moiety-decisions.csv',
         'fda_verified_additions': DATA/'unified-landscape/fda-verified-additions.csv',
         'fda_2026_approval_indications': DATA/'unified-landscape/fda-2026-approval-indications.csv',
+        'fda_all_years_confirmed': DATA/'unified-landscape/fda-all-years-confirmed.csv',
+        'fda_salt_identity_merges': DATA/'unified-landscape/fda-salt-identity-merges.csv',
     }
     base = load(inputs['open_targets_cohort']); history = load(inputs['historical_combined'])
     additions = load(inputs['historical_enrichment'])['drugs']
@@ -79,6 +84,11 @@ def main():
     if len(fda_2026_indications)!=len(rows(inputs['fda_2026_approval_indications'])):raise ValueError('Duplicate FDA indication')
     fda_additions={r['drug_key']:r for r in rows(inputs['fda_verified_additions'])}
     if len(fda_additions)!=len(rows(inputs['fda_verified_additions'])):raise ValueError('Duplicate FDA addition')
+    all_years_rows=rows(inputs['fda_all_years_confirmed'])
+    all_years_confirmed={r['drug_key']:r for r in all_years_rows}
+    if len(all_years_confirmed)!=len(all_years_rows):raise ValueError('Duplicate all-years FDA match')
+    salt_merges=rows(inputs['fda_salt_identity_merges'])
+    if len({r['canonical_key'] for r in salt_merges})!=len(salt_merges) or len({r['duplicate_key'] for r in salt_merges})!=len(salt_merges):raise ValueError('Duplicate salt identity decision')
     group_rows=rows(inputs['top_target_group_decisions'])+rows(inputs['top_target_review_group_decisions'])
     audited_groups={r['drug_key']:r for r in group_rows}
     if len(audited_groups)!=len(group_rows):raise ValueError('Duplicate audited drug')
@@ -155,6 +165,14 @@ def main():
             d['target_evidence']={'source_url':url,'evidence':note}
             reason='primary target unclear or disputed in evidence; held from target charts'
             summary['regulatory_unknown_corrections']+=1
+        elif key=='valoctocogene roxaparvovec':
+            d['target']={'id':'non_target','gene':'','name':'Gene replacement therapy','class':'Other / unclear'}
+            d['target_assignment']='gene replacement, not a drug-binding target'
+            d['target_evidence']={'source_url':'https://www.fda.gov/media/169937/download',
+                'evidence':'FDA describes delivery of a factor VIII gene. The supplied protein is F8, not the previously assigned F9; this is gene replacement, not evidence that F8 is a drug-binding target.',
+                'supplied_gene':'F8'}
+            reason='FDA identifies gene replacement rather than the previously assigned target'
+            summary['regulatory_replacement_corrections']+=1
         verified=[]
         if match and decisions.get(match['id'],{}).get('review_status')=='verified_primary_indication':
             verified=[r for r in indications.get(match['id'],[]) if r['approval_date'] and r['approval_source_url'].startswith('https://www.accessdata.fda.gov/')]
@@ -199,6 +217,31 @@ def main():
                     'approval_source_url':'https://www.accessdata.fda.gov/drugsatfda_docs/nda/2013/204114Orig1s000Approv.pdf',
                     'application_number':'NDA204114'}
             summary['fda_earlier_moiety_corrections']+=1
+        if key in all_years_confirmed:
+            review=all_years_confirmed[key]
+            if d['has_fda']:raise ValueError('All-years FDA match already has FDA evidence: '+key)
+            if review['generic'].strip().casefold()!=d['generic'].strip().casefold() or set(review['source_ids'].split('|'))!=set(d['source_ids']):
+                raise ValueError('All-years FDA identity mismatch: '+key)
+            parsed=urlsplit(review['source_url'])
+            if parsed.scheme!='https' or not (parsed.hostname=='fda.gov' or (parsed.hostname or '').endswith('.fda.gov')):
+                raise ValueError('All-years FDA evidence must link to FDA: '+key)
+            additional=review.get('additional_source_url','')
+            if additional:
+                alt=urlsplit(additional)
+                if alt.scheme!='https' or not (alt.hostname=='fda.gov' or (alt.hostname or '').endswith('.fda.gov')):
+                    raise ValueError('Additional evidence must link to FDA: '+key)
+            date=dt.date.fromisoformat(review['approval_date']).isoformat();yr=int(date[:4])
+            if date>'2026-12-29':raise ValueError('FDA evidence after dataset cutoff: '+key)
+            evidence={'id':review['application'],'year':yr,'date':date,'url':review['source_url'],
+                      'name':review.get('fda_name') or review['generic'],'stage':'APPROVAL',
+                      'identity_note':review['identity_note'],'additional_source_url':additional}
+            d['fda_evidence'].insert(0,evidence)
+            d['first_fda_year']=yr;d['has_fda']=True;d['has_fda_window']=base['meta']['start']<=yr<=base['meta']['end']
+            if d['has_fda_window']:d['fda_window_evidence'].insert(0,evidence)
+            if review['product']:
+                if review['product'] not in d['brands']:d['brands'].append(review['product'])
+                d['name']=review['product']
+            summary['fda_all_years_confirmed']+=1
         # Retain the prior catalog's directly FDA-linked indications as source
         # records without changing approval status or implying they were reviewed.
         d['fda_catalog_indications']=[r for r in historical_indications.get(match['id'],[])
@@ -216,6 +259,42 @@ def main():
                       'conflicting_primary_assertions':len(conflicts),'verified_fda_indication':bool(verified),
                       'website_included':d['website_included'],'decision_reason':reason})
         result.append(d)
+    # Consolidate explicitly reviewed salt/active-moiety pairs, retaining the
+    # original duplicate rows and source identifiers for a traceable audit.
+    by_key={d['key']:d for d in result}; audit_by_key={r['drug_key']:r for r in audit}
+    for merge in salt_merges:
+        primary=by_key[merge['canonical_key']];duplicate=by_key[merge['duplicate_key']]
+        if primary['has_fda'] or not duplicate['has_fda'] or duplicate['has_trial']:
+            raise ValueError('Salt merge requires a trial-side parent and an FDA-only salt: '+merge['canonical_key'])
+        if primary['target']['id']!=duplicate['target']['id']:
+            raise ValueError('Salt merge target conflict: '+merge['canonical_key'])
+        date=dt.date.fromisoformat(merge['approval_date']).isoformat();yr=int(date[:4])
+        if duplicate['first_fda_year']!=yr:raise ValueError('Salt merge approval-year conflict: '+merge['canonical_key'])
+        for field in ('identity_url','approval_url'):
+            parsed=urlsplit(merge[field])
+            if parsed.scheme!='https' or not (parsed.hostname=='fda.gov' or (parsed.hostname or '').endswith('.fda.gov')):
+                raise ValueError('Salt merge evidence must be FDA: '+merge['canonical_key'])
+        evidence={'id':merge['fda_application'],'year':yr,'date':date,'url':merge['approval_url'],
+                  'name':merge['fda_ingredient'],'stage':'APPROVAL','identity_note':merge['note'],
+                  'additional_source_url':merge['additional_source_url'] or merge['identity_url']}
+        primary['fda_evidence']=[evidence]+copy.deepcopy(duplicate['fda_evidence'])
+        primary['first_fda_year']=yr;primary['has_fda']=True;primary['has_fda_window']=base['meta']['start']<=yr<=base['meta']['end']
+        primary['fda_window_evidence']=[evidence]+copy.deepcopy(duplicate['fda_window_evidence']) if primary['has_fda_window'] else []
+        if not primary.get('fda_verified_indication') and duplicate.get('fda_verified_indication'):
+            primary['fda_verified_indication']=copy.deepcopy(duplicate['fda_verified_indication'])
+        primary['fda_catalog_indications']+=copy.deepcopy(duplicate['fda_catalog_indications'])
+        primary['brands']=list(dict.fromkeys([merge['product']]+primary['brands']+duplicate['brands']))
+        primary['name']=merge['product']
+        primary['merged_source_records']=[{'drug_key':duplicate['key'],'source_ids':duplicate['source_ids'],'identity_url':merge['identity_url']}]
+        duplicate['website_included']=False;duplicate['merged_into']=primary['key']
+        audit_by_key[duplicate['key']]['website_included']=False
+        audit_by_key[duplicate['key']]['decision_reason']='salt identity merged into '+primary['key']+'; original source record retained'
+        audit_by_key[primary['key']]['decision_reason']+='; consolidated FDA salt '+duplicate['key']
+        summary['fda_salt_pairs_merged']+=1
+    summary['website_drugs']=sum(d['website_included'] for d in result)
+    summary['website_trial_drugs']=sum(d['website_included'] and d['has_trial'] for d in result)
+    summary['website_fda_drugs']=sum(d['website_included'] and d['has_fda'] and d['first_fda_year']<=base['meta']['end'] for d in result)
+    summary['website_fda_window_drugs']=sum(d['website_included'] and d['has_fda_window'] for d in result)
     grouped=collections.defaultdict(lambda:{'trial':set(),'fda':set(),'fda_window':set(),'drugs':set(),'target':None})
     for d in result:
         if not d['website_included']: continue
