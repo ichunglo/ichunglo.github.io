@@ -3,6 +3,7 @@ import argparse
 import collections
 import copy
 import csv
+import datetime as dt
 import hashlib
 import json
 from pathlib import Path
@@ -23,6 +24,8 @@ CORRECTIONS = {
                   'Regulator product information describes reteplase converting plasminogen to plasmin.'),
 }
 UNCLEAR = {
+    'pidilizumab': ('https://www.epo.org/boards-of-appeal/decisions/pdf/t241433eu1.pdf',
+                    'Conflicting source claims concerning PD-1 and DLL1 make the primary target disputed.'),
     'cannabidiol': ('https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210365s024s029s030lbl.pdf',
                     'FDA states the precise mechanisms of its antiseizure effect are unknown.'),
 }
@@ -58,6 +61,9 @@ def main():
         'historical_enrichment': DATA/'unified-landscape/historical-enrichment.json',
         'fda_indications': DATA/'curated/fda-approved-indications.csv',
         'fda_review_decisions': DATA/'curated/fda-review-decisions.csv',
+        'historical_alias_screen': DATA/'unified-landscape/historical-alias-screen.csv',
+        'top_target_group_decisions': DATA/'unified-landscape/top-target-group-decisions.csv',
+        'fda_verified_additions': DATA/'unified-landscape/fda-verified-additions.csv',
     }
     base = load(inputs['open_targets_cohort']); history = load(inputs['historical_combined'])
     additions = load(inputs['historical_enrichment'])['drugs']
@@ -66,6 +72,15 @@ def main():
     decisions = {r['drug_id']: r for r in rows(inputs['fda_review_decisions'])}
     indications = collections.defaultdict(list)
     for row in rows(inputs['fda_indications']): indications[row['drug_id']].append(row)
+    fda_additions={r['drug_key']:r for r in rows(inputs['fda_verified_additions'])}
+    if len(fda_additions)!=len(rows(inputs['fda_verified_additions'])):raise ValueError('Duplicate FDA addition')
+    audited_groups={r['drug_key']:r for r in rows(inputs['top_target_group_decisions'])}
+    if len(audited_groups)!=len(rows(inputs['top_target_group_decisions'])):raise ValueError('Duplicate audited drug')
+    alias_candidates=collections.defaultdict(list)
+    for r in rows(inputs['historical_alias_screen']):
+        if r['decision']=='unique ChEMBL alias and concordant target; candidate':
+            alias_candidates[r['drug_key']].append({'historical_id':r['historical_id'], 'name':r['historical_name'],
+                'chembl_id':r['chembl_ids'], 'concordant_genes':r['concordant_historical_genes']})
     hnames = collections.defaultdict(list); onames = collections.defaultdict(list)
     for drug in history['drugs']: hnames[drug['name'].strip().casefold()].append(drug)
     for drug in base['drugs']: onames[drug['key']].append(drug)
@@ -101,12 +116,23 @@ def main():
                               'historical_relationship_count':len(historical),
                               'concordant_gene_relationship_count':len(concordant),
                               'conflicting_primary_assertion_count':len(conflicts),
-                              'original_target':original}
+                              'original_target':original,
+                              'additional_historical_alias_candidates':alias_candidates.get(key,[])}
+        summary['historical_alias_candidate_records']+=len(alias_candidates.get(key,[]))
+        summary['drugs_with_additional_alias_candidates']+=bool(alias_candidates.get(key,[]))
         summary['historical_matched_drugs']+=bool(match)
         summary['concordant_target_candidates']+=bool(concordant)
         summary['conflicting_primary_assertions']+=bool(conflicts)
         reason='retain Open Targets/source-curated assignment; historical assertions preserved'
-        if key in CORRECTIONS:
+        if key in audited_groups:
+            evidence=audited_groups[key]; name=evidence['target_name']
+            stable=hashlib.sha256(('FDA group|'+name).casefold().encode('utf8')).hexdigest()[:16]
+            d['target']={'id':'group:'+stable,'gene':'','name':name,'class':'Protein family / complex'}
+            d['target_assignment']='reviewed source-supported target group'
+            d['target_evidence']=evidence
+            reason='audited main target group supported by FDA label or primary study'
+            summary['audited_target_groups']+=1
+        elif key in CORRECTIONS:
             gene,url,note=CORRECTIONS[key]
             d['target']={'id':'ENSG00000122194','gene':gene,'name':'plasminogen','class':'Other enzymes'}
             d['target_assignment']='regulator-supported target'
@@ -116,9 +142,9 @@ def main():
         elif key in UNCLEAR:
             url,note=UNCLEAR[key]
             d['target']={'id':'unclear','gene':'','name':'Unknown target','class':'Other / unclear'}
-            d['target_assignment']='therapeutic target unclear in FDA label'
+            d['target_assignment']='therapeutic primary target unclear or disputed'
             d['target_evidence']={'source_url':url,'evidence':note}
-            reason='FDA describes therapeutic mechanism as unknown; held from target charts'
+            reason='primary target unclear or disputed in evidence; held from target charts'
             summary['regulatory_unknown_corrections']+=1
         verified=[]
         if match and decisions.get(match['id'],{}).get('review_status')=='verified_primary_indication':
@@ -132,6 +158,18 @@ def main():
             d['has_fda']=True; d['has_fda_window']=base['meta']['start']<=yr<=base['meta']['end']
             summary['verified_fda_indication_matches']+=1
         else: d['fda_verified_indication']=None
+        if key in fda_additions:
+            event=fda_additions[key]
+            if event['drug_generic'].casefold().strip()!=d['generic'].casefold().strip() or event['fda_ingredient'].casefold().strip()!=d['generic'].casefold().strip():raise ValueError('FDA ingredient identity mismatch '+key)
+            date=dt.date.fromisoformat(event['approval_date']).isoformat();yr=int(date[:4])
+            if not event['source_url'].startswith('https://www.fda.gov/') or not (base['meta']['start']<=yr<=base['meta']['end']):raise ValueError('Invalid FDA addition '+key)
+            if d.get('first_fda_year') is not None and d['first_fda_year']<yr:raise ValueError('Earlier FDA record needs review '+key)
+            evidence={'id':event['event_id'],'year':yr,'date':date,'url':event['source_url'],'name':event['fda_ingredient'],'stage':'APPROVAL','source_center':event['center']}
+            d['fda_evidence']=[evidence]+d['fda_evidence'];d['fda_window_evidence']=[evidence]+d['fda_window_evidence']
+            d['has_fda']=True;d['has_fda_window']=True;d['first_fda_year']=yr
+            if event['fda_product'] not in d['brands']:d['brands'].append(event['fda_product'])
+            d['name']=event['fda_product']
+            summary['fda_verified_product_additions']+=1
         # Retain the prior catalog's directly FDA-linked indications as source
         # records without changing approval status or implying they were reviewed.
         d['fda_catalog_indications']=[r for r in historical_indications.get(match['id'],[])

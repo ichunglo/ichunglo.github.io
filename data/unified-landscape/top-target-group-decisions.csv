@@ -1,0 +1,6 @@
+drug_key,target_name,member_names,source_url,evidence
+afatinib,EGFR / ERBB2 / ERBB4,EGFR|ERBB2|ERBB4,https://www.accessdata.fda.gov/drugsatfda_docs/label/2022/201292s017lbl.pdf,"FDA label describes covalent binding to EGFR, ERBB2 and ERBB4."
+amivantamab,EGFR / MET,EGFR|MET,https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/761210s009lbl.pdf,FDA label describes a bispecific EGFR- and MET-directed antibody.
+cadonilimab,PDCD1 / CTLA4,PDCD1|CTLA4,https://pmc.ncbi.nlm.nih.gov/articles/PMC10012886/,Primary publication describes a PD-1 and CTLA-4 bispecific antibody.
+ivonescimab,PDCD1 / VEGF,PDCD1|VEGF,https://pmc.ncbi.nlm.nih.gov/articles/PMC11872405/,Primary publication describes binding PD-1 and VEGF; the family name is preserved.
+retatrutide,GIPR / GLP1R / GCGR,GIPR|GLP1R|GCGR,https://www.nejm.org/doi/full/10.1056/NEJMoa2301972,"Clinical publication describes GIP, GLP-1 and glucagon receptor agonism."

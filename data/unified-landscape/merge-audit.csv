@@ -439,7 +439,7 @@ cabiralizumab,TTD:D0YO4B,unique exact canonical name; candidate,ENSG00000182578,
 caplacizumab,DRG-caplacizumab,unique exact canonical name; candidate,ENSG00000110799,ENSG00000110799,1,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 cabozantinib,DRG-cabozantinib,unique exact canonical name; candidate,unclear,unclear,6,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 cadazolid,,none,source:Bacterial 70S ribosome,source:Bacterial 70S ribosome,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
-cadonilimab,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
+cadonilimab,,none,unclear,group:aacb39e74b11d245,0,0,0,False,True,audited main target group supported by FDA label or primary study
 cagrilintide,,none,group:42f3a4cb3fb3ddd1,group:42f3a4cb3fb3ddd1,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 calcium chloride,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 calcifediol,DRG-calcifediol,unique exact canonical name; candidate,ENSG00000111424,ENSG00000111424,1,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
@@ -575,7 +575,7 @@ crisugabalin,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-
 crocin,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 burosumab,DRG-burosumab,unique exact canonical name; candidate,ENSG00000118972,ENSG00000118972,1,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 hemopexin (human),,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
-pidilizumab,TTD:D09MRL,unique exact canonical name; candidate,ENSG00000188389,ENSG00000188389,1,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
+pidilizumab,TTD:D09MRL,unique exact canonical name; candidate,ENSG00000188389,unclear,1,0,0,False,False,primary target unclear or disputed in evidence; held from target charts
 nomlabofusp,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 daptomycin,TTD:D05HPI,unique exact canonical name; candidate,unclear,unclear,1,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 cudc-305,,none,group:4337ba0217e0bc64,group:4337ba0217e0bc64,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
@@ -808,7 +808,7 @@ albiglutide,DRG-albiglutide,unique exact canonical name; candidate,ENSG000001121
 epetraborole,,none,source:Leucine--tRNA ligase,source:Leucine--tRNA ligase,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 epi-589,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 tucidinostat,DRG-tucidinostat,unique exact canonical name; candidate,named:64320b2f4fcbef6c,named:64320b2f4fcbef6c,4,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
-cannabidiol,DRG-cannabidiol,unique exact canonical name; candidate,ENSG00000118432,unclear,2,0,1,True,False,FDA describes therapeutic mechanism as unknown; held from target charts
+cannabidiol,DRG-cannabidiol,unique exact canonical name; candidate,ENSG00000118432,unclear,2,0,1,True,False,primary target unclear or disputed in evidence; held from target charts
 lamivudine,DRG-lamivudine,unique exact canonical name; candidate,unclear,unclear,4,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 epcoritamab,DRG-epcoritamab,unique exact canonical name; candidate,unclear,unclear,5,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 epoetin alfa,DRG-epoetin-alfa,unique exact canonical name; candidate,ENSG00000187266,ENSG00000187266,1,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
@@ -978,7 +978,7 @@ angiotensin ii,DRG-angiotensin-ii,unique exact canonical name; candidate,ENSG000
 fingolimod,DRG-fingolimod,unique exact canonical name; candidate,group:b1483fe7ee578b41,group:b1483fe7ee578b41,4,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 gimatecan,TTD:D00BZS,unique exact canonical name; candidate,ENSG00000198900,ENSG00000198900,1,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 ucb-6114,,none,ENSG00000166923,ENSG00000166923,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
-afatinib,DRG-afatinib,unique exact canonical name; candidate,unclear,unclear,3,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
+afatinib,DRG-afatinib,unique exact canonical name; candidate,unclear,group:58955327599e236b,3,0,0,False,True,audited main target group supported by FDA label or primary study
 givosiran,DRG-givosiran,unique exact canonical name; candidate,ENSG00000023330,ENSG00000023330,1,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 setanaxib,,none,group:3e4103d4653e349e,group:3e4103d4653e349e,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 glembatumumab vedotin,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
@@ -1170,7 +1170,7 @@ itacitinib,,none,ENSG00000162434,ENSG00000162434,0,0,0,False,True,retain Open Ta
 itolizumab,TTD:D06QSN,unique exact canonical name; candidate,ENSG00000013725,ENSG00000013725,1,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 inavolisib,DRG-inavolisib,unique exact canonical name; candidate,ENSG00000121879,ENSG00000121879,2,1,0,True,True,retain Open Targets/source-curated assignment; historical assertions preserved
 ivarmacitinib,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
-ivonescimab,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
+ivonescimab,,none,unclear,group:7750ff0c1789dd68,0,0,0,False,True,audited main target group supported by FDA label or primary study
 melphalan,TTD:D00FGO,unique exact canonical name; candidate,non_target,non_target,1,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 izalontamab brengitecan,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 travoprost,DRG-travoprost,unique exact canonical name; candidate,ENSG00000122420,ENSG00000122420,1,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
@@ -1871,7 +1871,7 @@ agalsidase alfa,,none,ENSG00000102393,ENSG00000102393,0,0,0,False,True,retain Op
 prucalopride,DRG-prucalopride,unique exact canonical name; candidate,ENSG00000164270,ENSG00000164270,1,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 resomelagon,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 resveratrol,TTD:D0U3EP,unique exact canonical name; candidate,unclear,unclear,2,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
-retatrutide,TTD:DG7N3W,unique exact canonical name; candidate,unclear,unclear,3,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
+retatrutide,TTD:DG7N3W,unique exact canonical name; candidate,unclear,group:37fe29409ceddcab,3,0,0,False,True,audited main target group supported by FDA label or primary study
 selpercatinib,DRG-selpercatinib,unique exact canonical name; candidate,ENSG00000165731,ENSG00000165731,1,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 elapegademase,TTD:D01VEJ,unique exact canonical name; candidate,unclear,unclear,1,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 teduglutide,DRG-teduglutide,unique exact canonical name; candidate,ENSG00000065325,ENSG00000065325,1,1,0,True,True,retain Open Targets/source-curated assignment; historical assertions preserved
@@ -1940,7 +1940,7 @@ runcaciguat,TTD:D2RG4D,unique exact canonical name; candidate,group:34e8a9503ed6
 amifampridine,DRG-amifampridine,unique exact canonical name; candidate,group:d8abb6a223ddd3ae,group:d8abb6a223ddd3ae,3,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 sel-120,,none,group:c79c3b9faaba2f18,group:c79c3b9faaba2f18,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 brexpiprazole,DRG-brexpiprazole,unique exact canonical name; candidate,unclear,unclear,3,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
-amivantamab,DRG-amivantamab,unique exact canonical name; candidate,unclear,unclear,2,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
+amivantamab,DRG-amivantamab,unique exact canonical name; candidate,unclear,group:74467c0243c2ec13,2,0,0,False,True,audited main target group supported by FDA label or primary study
 midostaurin,DRG-midostaurin,unique exact canonical name; candidate,unclear,unclear,2,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 rozanolixizumab,DRG-rozanolixizumab,unique exact canonical name; candidate,ENSG00000104870,ENSG00000104870,2,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 imetelstat,DRG-imetelstat,unique exact canonical name; candidate,ENSG00000164362,ENSG00000164362,1,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved

@@ -44,6 +44,22 @@ class UnifiedLandscapeTests(unittest.TestCase):
             self.assertTrue(self.drugs[key]['target_evidence']['source_url'].startswith('https://'))
         self.assertEqual(self.drugs['margetuximab']['target']['gene'],'ERBB2')
 
+    def test_bulk_fda_and_target_audit(self):
+        for key, year in [('lorundrostat',2026),('tirabrutinib',2026),('obecabtagene autoleucel',2024),('exagamglogene autotemcel',2023)]:
+            drug=self.drugs[key]
+            self.assertTrue(drug['has_fda_window'])
+            self.assertEqual(drug['first_fda_year'],year)
+            self.assertTrue(drug['fda_window_evidence'][0]['url'].startswith('https://www.fda.gov/'))
+        for key in ('afatinib','amivantamab','cadonilimab','ivonescimab','retatrutide'):
+            drug=self.drugs[key]
+            self.assertTrue(drug['website_included'])
+            self.assertTrue(drug['target']['id'].startswith('group:'))
+            self.assertTrue(drug['target_evidence']['source_url'].startswith('https://'))
+        self.assertFalse(self.drugs['pidilizumab']['website_included'])
+        self.assertEqual(self.data['meta']['counts']['fda_verified_product_additions'],12)
+        self.assertEqual(self.data['meta']['counts']['historical_alias_candidate_records'],373)
+        self.assertTrue(self.drugs['abiraterone']['unified_sources']['additional_historical_alias_candidates'])
+
     def test_all_graph_counts_reconcile(self):
         groups=defaultdict(list)
         for d in self.visible:groups[d['target']['id']].append(d)

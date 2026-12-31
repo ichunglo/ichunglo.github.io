@@ -1,0 +1,13 @@
+drug_key,drug_generic,fda_ingredient,fda_product,approval_date,source_url,event_id,center
+lorundrostat,LORUNDROSTAT,lorundrostat,Lohypto,2026-12-18,https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026,CDER-2026-061,CDER
+tirabrutinib,TIRABRUTINIB,tirabrutinib,Velexbru,2026-12-03,https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026,CDER-2026-058,CDER
+cemdisiran,CEMDISIRAN,cemdisiran,Livsayis,2026-11-18,https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026,CDER-2026-055,CDER
+venglustat,VENGLUSTAT,venglustat,Infilbray,2026-11-18,https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026,CDER-2026-054,CDER
+adrabetadex,ADRABETADEX,adrabetadex,Lembaz,2026-11-17,https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026,CDER-2026-053,CDER
+giredestrant,GIREDESTRANT,giredestrant,Wilserdly,2026-11-16,https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026,CDER-2026-051,CDER
+icotrokinra,ICOTROKINRA,icotrokinra,Icotyde,2026-03-17,https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026,CDER-2026-007,CDER
+marnetegragene autotemcel,MARNETEGRAGENE AUTOTEMCEL,marnetegragene autotemcel,KRESLADI,2026-03-26,https://www.fda.gov/vaccines-blood-biologics/kresladi,CBER-125806-2026,CBER
+anitocabtagene autoleucel,ANITOCABTAGENE AUTOLEUCEL,anitocabtagene autoleucel,ZENDDMYA,2026-12-21,https://www.fda.gov/vaccines-blood-biologics/zenddmya,CBER-125864-2026,CBER
+obecabtagene autoleucel,OBECABTAGENE AUTOLEUCEL,obecabtagene autoleucel,AUCATZYL,2024-11-08,https://www.fda.gov/vaccines-blood-biologics/aucatzyl,CBER-125813-2024,CBER
+lifileucel,LIFILEUCEL,lifileucel,AMTAGVI,2024-02-16,https://www.fda.gov/vaccines-blood-biologics/approved-blood-products/amtagvi,CBER-125773-2024,CBER
+exagamglogene autotemcel,EXAGAMGLOGENE AUTOTEMCEL,exagamglogene autotemcel,CASGEVY,2023-12-08,https://www.fda.gov/vaccines-blood-biologics/casgevy,CBER-125787-2023,CBER
