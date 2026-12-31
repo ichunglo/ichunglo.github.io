@@ -1,0 +1,35 @@
+{
+  "version": "1",
+  "input_sha256": {
+    "open_targets_cohort": "4b979217cbc6989acfadbd5dc7e6df0000b10b469e3e637749ef1a68f7258fe2",
+    "historical_combined": "09211c16fd0046af428e6164132708a5b84347080999e77cf7c292ea7125e7c3",
+    "historical_indications": "2d8e8f1f9ea57fc541f483fa233922552da7295752236c9428d3cfc7f043c257",
+    "historical_enrichment": "272dfd3fcfc6699962f21754c49365b84ad339dd8771efce1e2c32b6e414efd3",
+    "fda_indications": "75a9dcbf992fbff1c6ad0c194f6d3e8561e7d2fae985a5c53cdac082588b35c7",
+    "fda_review_decisions": "3362930240b604cd9064e05caeac65e31498db706d3925b8214db3b1b7a1db78"
+  },
+  "input_paths": {
+    "open_targets_cohort": "data/generated/opentargets-single-agent-2026.json",
+    "historical_combined": "data/generated/audited-landscape-fda2026.json",
+    "historical_indications": "data/generated/blog-target-analysis.json",
+    "historical_enrichment": "data/unified-landscape/historical-enrichment.json",
+    "fda_indications": "data/curated/fda-approved-indications.csv",
+    "fda_review_decisions": "data/curated/fda-review-decisions.csv"
+  },
+  "historical_relationships_preserved_in_source": 40915,
+  "historical_drugs_preserved_in_source": 27932,
+  "counts": {
+    "historical_matched_drugs": 1486,
+    "concordant_target_candidates": 732,
+    "conflicting_primary_assertions": 33,
+    "fda_catalog_indication_matches": 154,
+    "website_drugs": 1688,
+    "website_trial_drugs": 1620,
+    "website_fda_drugs": 379,
+    "regulatory_target_corrections": 3,
+    "verified_fda_indication_matches": 126,
+    "regulatory_unknown_corrections": 1,
+    "historical_records_added": 41
+  },
+  "policy": "Regulatory mechanism evidence > existing source-reviewed assignment > Open Targets source assignment; historical exact-name matches are provenance candidates, not independently verified identities."
+}

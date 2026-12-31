@@ -1,0 +1,78 @@
+import csv
+import hashlib
+import json
+import unittest
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]
+
+class UnifiedLandscapeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.data=json.loads((ROOT/'data/generated/unified-drug-target-landscape-2015-2026.json').read_text(encoding='utf8'))
+        cls.drugs={d['key']:d for d in cls.data['drugs']}
+        cls.visible=[d for d in cls.data['drugs'] if d['website_included']]
+
+    def test_all_records_preserved_and_keys_unique(self):
+        original=json.loads((ROOT/'data/generated/opentargets-single-agent-2026.json').read_text(encoding='utf8'))
+        self.assertTrue({x['key'] for x in original['drugs']}.issubset(self.drugs))
+        self.assertEqual(len(self.drugs),len(self.data['drugs']))
+        source_ids=[sid for d in self.data['drugs'] for sid in d['source_ids']]
+        self.assertEqual(len(source_ids),len(set(source_ids)))
+        self.assertEqual((self.data['meta']['start'],self.data['meta']['end']),(2015,2026))
+
+    def test_historical_additions_are_identified_and_supported(self):
+        additions=[d for d in self.data['drugs'] if d.get('_historical_id')]
+        self.assertEqual(len(additions),self.data['meta']['counts']['historical_records_added'])
+        self.assertTrue(all(d['has_trial'] and d['trial_evidence'][0]['arm_type']=='EXPERIMENTAL' for d in additions))
+        self.assertIn('opnurasib',set(self.drugs))
+        self.assertNotIn('prademagene zamikeracel',self.drugs)
+        self.assertNotIn('mosnodenvir',self.drugs)
+
+    def test_website_excludes_unclear_and_non_target(self):
+        self.assertTrue(all(x['target']['id'] not in ('unclear','non_target') for x in self.visible))
+        self.assertFalse(self.drugs['cannabidiol']['website_included'])
+        self.assertNotIn('sodium chloride',self.drugs)
+        self.assertNotIn('albumin human',self.drugs)
+        self.assertEqual(len(self.visible),self.data['meta']['counts']['website_drugs'])
+
+    def test_regulatory_conflicts_resolved_and_original_preserved(self):
+        for key in ('alteplase','reteplase','tenecteplase'):
+            self.assertEqual(self.drugs[key]['target']['gene'],'PLG')
+            self.assertEqual(self.drugs[key]['unified_sources']['original_target']['gene'],'PLAT')
+            self.assertTrue(self.drugs[key]['target_evidence']['source_url'].startswith('https://'))
+        self.assertEqual(self.drugs['margetuximab']['target']['gene'],'ERBB2')
+
+    def test_all_graph_counts_reconcile(self):
+        groups=defaultdict(list)
+        for d in self.visible:groups[d['target']['id']].append(d)
+        self.assertEqual(set(groups),{x['id'] for x in self.data['targets']})
+        for t in self.data['targets']:
+            ds=groups[t['id']]
+            self.assertEqual(t['drug_count'],len(ds))
+            self.assertEqual(t['trial_count'],sum(bool(x['has_trial']) for x in ds))
+            self.assertEqual(t['fda_count'],sum(bool(x['has_fda_window']) for x in ds))
+        self.assertEqual(sum(d['has_fda_window'] for d in self.visible),self.data['meta']['counts']['website_fda_drugs'])
+
+    def test_source_hashes_and_audit_coverage(self):
+        manifest=json.loads((ROOT/'data/unified-landscape/manifest.json').read_text(encoding='utf8'))
+        for key,path in manifest['input_paths'].items():
+            self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),manifest['input_sha256'][key])
+        with (ROOT/'data/unified-landscape/merge-audit.csv').open(encoding='utf8',newline='') as f:
+            audit=list(csv.DictReader(f))
+        self.assertEqual({x['drug_key'] for x in audit},set(self.drugs))
+        with (ROOT/'data/unified-landscape/historical-drug-crosswalk.csv').open(encoding='utf8',newline='') as f:
+            self.assertEqual(sum(1 for _ in csv.DictReader(f)),manifest['historical_drugs_preserved_in_source'])
+
+    def test_webpage_uses_one_dataset_without_legacy_panels(self):
+        page=(ROOT/'posts/2026-10-02-drug-target-landscape/index.qmd').read_text(encoding='utf8')
+        script=(ROOT/'posts/2026-10-02-drug-target-landscape/unified-dashboard.js').read_text(encoding='utf8')
+        self.assertIn('unified-dashboard.js',page)
+        self.assertNotIn('Earlier combined-source target analysis',page)
+        self.assertNotIn('Show drugs with unknown targets',script)
+        self.assertNotIn('Show non-targeted therapies',script)
+        self.assertEqual(script.count('fetch('),1)
+        self.assertIn('unified-drug-target-landscape-2015-2026.json',script)
+
+if __name__=='__main__': unittest.main()

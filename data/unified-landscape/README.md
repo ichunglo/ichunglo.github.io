@@ -1,0 +1,37 @@
+# Unified drug-target landscape, 2015–2026
+
+All public dashboard figures read `data/generated/unified-drug-target-landscape-2015-2026.json`. The 2015–2026 Open Targets cohort is the backbone; FDA-reviewed indications and historical source assertions are reconciled into that analysis snapshot. Records with an unknown target or classified as non-targeted therapy remain in the data and audit but are hidden from the website. The study and FDA measures overlap and are not an approval rate.
+
+## Source selection and scope
+
+* Use direct, indication-relevant regulator mechanism evidence when available, then existing source-reviewed target assignments, then the Open Targets source assignment. A single source-recorded target is not necessarily a validated primary mechanism for every indication.
+* FDA approval counts use the earliest available mapped original-application record. A previously reviewed FDA primary indication is preferred when it can be matched. FDA coverage and identity matching remain incomplete, and application dates do not always represent first ingredient approvals.
+* Historical paper and TTD records are cross-referenced by unique exact canonical name. This is a candidate identity match, not proof of chemical identity. Conflicting primary assertions are recorded, rather than used to infer another target automatically.
+* Additional historical records are included only when a unique ChEMBL identity, one historical target, a matching Open Targets mechanism and a qualifying ClinicalTrials.gov experimental arm agree. These checks reduce but do not eliminate alias errors; the databases may share upstream sources. The 2024 TTD snapshot does not provide complete 2015–2026 coverage.
+* The clinical cohort includes selected phase 1–3 experimental arms in studies starting in 2015–2026. Identified comparators, supportive uses, ambiguous matches and many combination arms are excluded. This is a conservative subset, and registry descriptions may omit background therapy. The Open Targets source uses the November 3, 2026 AACT snapshot; registry arm details are dated December 29, 2026.
+
+## Preserved evidence and decisions
+
+* `manifest.json` records input paths, SHA-256 hashes, counts and source-priority policy.
+* `merge-audit.csv` records the selected and original target, historical-match status, potential conflicts, and inclusion decision for each analysis drug.
+* `historical-drug-crosswalk.csv` retains the disposition of every historical drug record. The original `data/generated/audited-landscape-fda2026.json` remains unchanged, including all 40,915 historical drug–target relationships; `data/generated/blog-target-analysis.json` retains the prior indication layer.
+* `historical-enrichment-screen.csv` records screening decisions for historical records with study-date candidates. `historical-enrichment.json` holds the accepted additions and hashes of the original snapshots.
+* `legacy-blog-before-unification.qmd.txt` preserves the previous webpage. Earlier input data, FDA indication records, and curation files remain in their existing locations.
+
+These files are research records, not a complete clinical or regulatory inventory. A conflict flag is a source assertion, not automatically a verified error. Confirm consequential interpretations using the cited primary sources.
+
+## Rebuild
+
+First obtain the inputs documented in `data/opentargets-26.12/README.md`, including the versioned Open Targets source files and the arm snapshot. Then run, choosing new output paths:
+
+```powershell
+python scripts/build_historical_enrichment.py --ot-input-dir <opentargets-dir> --arm-dir <arm-snapshot-dir> --output-json <new-enrichment.json> --output-log <new-screen.csv>
+```
+
+After reviewing and placing the enrichment output at `data/unified-landscape/historical-enrichment.json`, run:
+
+```powershell
+python scripts/build_unified_landscape.py --output-json <new-dashboard.json> --output-audit <new-audit.csv> --output-crosswalk <new-crosswalk.csv> --output-manifest <new-manifest.json>
+```
+
+The registry changes over time. Re-running against a new snapshot can produce different results; the manifests identify the inputs used for this release.
