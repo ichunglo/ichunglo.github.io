@@ -30,7 +30,7 @@
       const ids=new Set(data.targets.filter(t=>!category.value||t.class===category.value).map(t=>t.id));
       if(!query)return drugs.filter(d=>ids.has(d.target.id));
       const matchingTargets=new Set(data.targets.filter(t=>[t.gene,t.name].some(v=>String(v||'').toLocaleLowerCase().includes(targetQuery))).map(t=>t.id));
-      return drugs.filter(d=>ids.has(d.target.id)&&(matchingTargets.has(d.target.id)||[d.name,d.generic,...d.brands].some(v=>String(v||'').toLocaleLowerCase().includes(query))));
+      return drugs.filter(d=>ids.has(d.target.id)&&(matchingTargets.has(d.target.id)||[d.name,d.generic,...d.brands,...(d.unified_sources?.additional_historical_alias_candidates||[]).map(x=>x.name)].some(v=>String(v||'').toLocaleLowerCase().includes(query))));
     }
     function aggregate(records){
       const groups=new Map();
@@ -64,12 +64,23 @@
       const matches=records.filter(d=>d.target.id===id).sort((a,b)=>a.name.localeCompare(b.name));
       if(!matches.length){selected='';detail.innerHTML='<h2>Explore a target</h2><p>Select a target from either ranking to see its drugs.</p>';return}
       selected=id;
+      // Explicitly documented group members only; do not infer membership from a
+      // substring or count a group drug a second time in an individual ranking.
+      const related=target.gene?drugs.filter(d=>{
+        if(d.target.id===id || !d.target.id.startsWith('group:'))return false;
+        const e=d.target_evidence||{};
+        const genes=String(e.member_genes||e.member_names||'').split('|').map(x=>x.trim().toUpperCase());
+        return genes.includes(target.gene.toUpperCase()) || (e.member_target_ids||[]).includes(id);
+      }).sort((a,b)=>a.target.name.localeCompare(b.target.name)||a.name.localeCompare(b.name)):[];
+      const relatedHtml=related.length?`<section class="ul-related"><h3>Drugs in target groups that include ${esc(target.gene)}</h3><p>These drugs have more than one source-supported target. They are shown separately and are not included in this individual-target count. This list covers the full dataset regardless of the current filters.</p><ul>${related.map(d=>{const link=url(d.target_evidence?.source_url);return `<li><strong>${esc(d.name)}</strong> — ${esc(d.target.name)}${link?` · <a href="${link}" target="_blank" rel="noopener">Target evidence</a>`:''}</li>`}).join('')}</ul></section>`:'';
       detail.innerHTML=`<h2>${esc(label(target))}</h2><p>${esc(target.name)} · ${esc(classLabel(target.class))} · ${number(matches.length)} drugs</p><div class="ul-table-wrap"><table><thead><tr><th>Drug</th><th>Qualifying study</th><th>FDA approval</th><th>FDA indication or evidence</th></tr></thead><tbody>${matches.map(d=>{
-        const ind=d.fda_verified_indication||d.fda_catalog_indications?.[0];const trialLink=d.trial_evidence[0]?.url;const fdaLink=d.fda_window_evidence[0]?.url;
+        const ind=d.fda_verified_indication||d.fda_reported_indication||d.fda_catalog_indications?.[0];const trialLink=d.trial_evidence[0]?.url;const fdaLink=d.fda_window_evidence[0]?.url||(d.has_fda?d.fda_evidence[0]?.url:'');
         const labelLink=ind?.label_url||ind?.url;
-        const indication=ind?`${esc(ind.name)}${ind.date?`<br><small>Indication record: ${esc(ind.date)}</small>`:''}${ind.population?`<br><small>${esc(ind.population)}</small>`:''}${url(labelLink)?`<br><a href="${url(labelLink)}" target="_blank" rel="noopener">FDA label</a>`:''}`:(url(fdaLink)?`<a href="${url(fdaLink)}" target="_blank" rel="noopener">FDA record</a>`:'Not available in this dataset');
-        return `<tr><td><strong>${esc(d.name)}</strong><br><small>${esc(d.generic)}</small></td><td>${d.has_trial?(url(trialLink)?`<a href="${url(trialLink)}" target="_blank" rel="noopener">Study record</a>`:'Recorded'):'Not recorded'}</td><td>${d.has_fda_window?`Recorded (${esc(d.first_fda_year)})`:'Not recorded in period'}</td><td>${indication}</td></tr>`;
-      }).join('')}</tbody></table></div>`;
+        const indication=ind?`${esc(ind.name)}${ind.date?`<br><small>Indication record: ${esc(ind.date)}</small>`:''}${ind.population?`<br><small>${esc(ind.population)}</small>`:''}${url(labelLink)?`<br><a href="${url(labelLink)}" target="_blank" rel="noopener">FDA label</a>`:url(ind.source_url)?`<br><a href="${url(ind.source_url)}" target="_blank" rel="noopener">FDA approval source</a>`:''}`:(url(fdaLink)?`<a href="${url(fdaLink)}" target="_blank" rel="noopener">FDA record</a>`:'Not available in this dataset');
+        const aliasNames=(d.unified_sources?.additional_historical_alias_candidates||[]).map(x=>x.name);
+        const aliasNote=aliasNames.length?`<br><small>Possible historical source name: ${esc([...new Set(aliasNames)].join(', '))}</small>`:'';
+        return `<tr><td><strong>${esc(d.name)}</strong><br><small>${esc(d.generic)}</small>${aliasNote}</td><td>${d.has_trial?(url(trialLink)?`<a href="${url(trialLink)}" target="_blank" rel="noopener">Study record</a>`:'Recorded'):'Not recorded'}</td><td>${d.has_fda_window?`Recorded (${esc(d.first_fda_year)})`:d.has_fda&&d.first_fda_year<2015?`Recorded (${esc(d.first_fda_year)}; before this period)`:'Not recorded in period'}</td><td>${indication}</td></tr>`;
+      }).join('')}</tbody></table></div>${relatedHtml}`;
     }
     search.addEventListener('input',render);category.addEventListener('change',render);limit.addEventListener('change',render);
     root.addEventListener('click',event=>{const button=event.target.closest('[data-target]');if(button){show(button.dataset.target,matchingDrugs());detail.scrollIntoView({behavior:'smooth',block:'start'})}});
