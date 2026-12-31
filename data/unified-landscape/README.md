@@ -1,6 +1,6 @@
 # Unified drug-target landscape, 2015–2026
 
-All public dashboard figures read `data/generated/unified-drug-target-landscape-2015-2026.json`. The 2015–2026 Open Targets cohort is the backbone; FDA-reviewed indications and historical source assertions are reconciled into that analysis snapshot. Records with an unknown target or classified as non-targeted therapy remain in the data and audit but are hidden from the website. The study and FDA measures overlap and are not an approval rate.
+All public dashboard figures read `data/generated/unified-drug-target-landscape-2015-2026.json`. The 2015–2026 Open Targets cohort is the backbone; FDA-reviewed indications and historical source assertions are reconciled into that analysis snapshot. Target-level FDA counts include any recorded FDA approval through 2026, including approvals before 2015. The annual approval chart counts only approvals in 2015–2026. Records with an unknown target or classified as non-targeted therapy remain in the data and audit but are hidden from the website. The study and FDA measures overlap and are not an approval rate. A drug's approval does not by itself verify that every source-assigned target is relevant to the approved indication.
 
 ## Source selection and scope
 

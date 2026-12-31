@@ -75,8 +75,17 @@ class UnifiedLandscapeTests(unittest.TestCase):
             ds=groups[t['id']]
             self.assertEqual(t['drug_count'],len(ds))
             self.assertEqual(t['trial_count'],sum(bool(x['has_trial']) for x in ds))
-            self.assertEqual(t['fda_count'],sum(bool(x['has_fda_window']) for x in ds))
-        self.assertEqual(sum(d['has_fda_window'] for d in self.visible),self.data['meta']['counts']['website_fda_drugs'])
+            self.assertEqual(t['fda_count'],sum(bool(x['has_fda'] and x['first_fda_year']<=2026) for x in ds))
+            self.assertEqual(t['fda_window_count'],sum(bool(x['has_fda_window']) for x in ds))
+        self.assertEqual(sum(d['has_fda'] and d['first_fda_year']<=2026 for d in self.visible),self.data['meta']['counts']['website_fda_drugs'])
+        self.assertEqual(sum(d['has_fda_window'] for d in self.visible),self.data['meta']['counts']['website_fda_window_drugs'])
+
+    def test_older_approval_is_counted_but_not_in_annual_window(self):
+        drug=self.drugs['trametinib']
+        target=next(t for t in self.data['targets'] if t['id']==drug['target']['id'])
+        self.assertTrue(drug['has_fda'])
+        self.assertFalse(drug['has_fda_window'])
+        self.assertGreaterEqual(target['fda_count'],1)
 
     def test_source_hashes_and_audit_coverage(self):
         manifest=json.loads((ROOT/'data/unified-landscape/manifest.json').read_text(encoding='utf8'))

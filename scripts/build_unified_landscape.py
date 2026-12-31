@@ -207,7 +207,8 @@ def main():
         d['website_included']=d['target']['id'] not in ('unclear','non_target')
         summary['website_drugs']+=d['website_included']
         summary['website_trial_drugs']+=d['website_included'] and d['has_trial']
-        summary['website_fda_drugs']+=d['website_included'] and d['has_fda_window']
+        summary['website_fda_drugs']+=d['website_included'] and d['has_fda'] and d['first_fda_year']<=base['meta']['end']
+        summary['website_fda_window_drugs']+=d['website_included'] and d['has_fda_window']
         audit.append({'drug_key':key,'historical_drug_id':match['id'] if match else '',
                       'match_status':match_status,
                       'original_target_id':original['id'],'selected_target_id':d['target']['id'],
@@ -215,13 +216,14 @@ def main():
                       'conflicting_primary_assertions':len(conflicts),'verified_fda_indication':bool(verified),
                       'website_included':d['website_included'],'decision_reason':reason})
         result.append(d)
-    grouped=collections.defaultdict(lambda:{'trial':set(),'fda':set(),'drugs':set(),'target':None})
+    grouped=collections.defaultdict(lambda:{'trial':set(),'fda':set(),'fda_window':set(),'drugs':set(),'target':None})
     for d in result:
         if not d['website_included']: continue
         g=grouped[d['target']['id']];g['target']=d['target'];g['drugs'].add(d['key'])
         if d['has_trial']:g['trial'].add(d['key'])
-        if d['has_fda_window']:g['fda'].add(d['key'])
-    targets=[dict(g['target'],drug_count=len(g['drugs']),trial_count=len(g['trial']),fda_count=len(g['fda'])) for g in grouped.values()]
+        if d['has_fda'] and d['first_fda_year']<=base['meta']['end']:g['fda'].add(d['key'])
+        if d['has_fda_window']:g['fda_window'].add(d['key'])
+    targets=[dict(g['target'],drug_count=len(g['drugs']),trial_count=len(g['trial']),fda_count=len(g['fda']),fda_window_count=len(g['fda_window'])) for g in grouped.values()]
     targets.sort(key=lambda t:(-t['trial_count'],-t['fda_count'],t['name']))
     summary['historical_records_added']=len(additions)
     meta={'start':base['meta']['start'],'end':base['meta']['end'],

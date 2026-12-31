@@ -17,8 +17,8 @@
       <div class="ul-controls"><label>Search targets or drugs<input id="ul-search" type="search" placeholder="For example, PD-1 or osimertinib"></label>
       <label>Target class<select id="ul-class"><option value="">All target classes</option>${categories.map(c=>`<option value="${esc(c)}">${esc(classLabel(c))}</option>`).join('')}</select></label>
       <label>Show targets<select id="ul-limit"><option value="10">Top 10</option><option value="20" selected>Top 20</option><option value="50">Top 50</option><option value="99999">All targets</option></select></label></div>
-      <section class="ul-card"><h2>Most investigated targets</h2><p>Distinct drugs in qualifying clinical studies, 2015–2026. The FDA approval figure is a separate count and may overlap with the study count.</p><div id="ul-trial-chart"></div></section>
-      <section class="ul-card"><h2>Targets with the most FDA-approved drugs</h2><p>Distinct drugs with a recorded FDA approval in 2015–2026. Select a target to explore its drugs.</p><div id="ul-fda-chart"></div></section>
+      <section class="ul-card"><h2>Most investigated targets</h2><p>Distinct drugs in qualifying clinical studies, 2015–2026. FDA-approved drugs can have been approved in any year through 2026; the two counts overlap and may include different drugs.</p><div id="ul-trial-chart"></div></section>
+      <section class="ul-card"><h2>Targets with the most FDA-approved drugs</h2><p>Distinct drugs in this dataset with a recorded FDA approval in any year through 2026. Select a target to explore its drugs.</p><div id="ul-fda-chart"></div></section>
       <section class="ul-card"><h2>FDA approvals by year</h2><p>Drugs in this dataset with a recorded FDA approval by year. These are drug counts, not a count of every FDA-approved product. Data for 2026 are through December 29.</p><div id="ul-year-chart"></div></section>
       <section class="ul-card" id="ul-detail" aria-live="polite"><h2>Explore a target</h2><p>Select a target from either ranking to see its drugs.</p></section>`;
     const search=root.querySelector('#ul-search'), category=root.querySelector('#ul-class'), limit=root.querySelector('#ul-limit');
@@ -36,7 +36,7 @@
       const groups=new Map();
       for(const d of records){
         if(!groups.has(d.target.id))groups.set(d.target.id,{target:targetMap.get(d.target.id),drugs:[],trial:0,fda:0});
-        const g=groups.get(d.target.id);g.drugs.push(d);g.trial+=Number(Boolean(d.has_trial));g.fda+=Number(Boolean(d.has_fda_window));
+        const g=groups.get(d.target.id);g.drugs.push(d);g.trial+=Number(Boolean(d.has_trial));g.fda+=Number(Boolean(d.has_fda && d.first_fda_year<=data.meta.end));
       }
       return [...groups.values()].filter(g=>g.target);
     }
@@ -45,7 +45,7 @@
       const sorted=groups.filter(g=>count(g)>0).sort((a,b)=>count(b)-count(a)||label(a.target).localeCompare(label(b.target))).slice(0,Number(limit.value));
       const max=Math.max(1,...sorted.map(count));
       if(!sorted.length)return '<p class="ul-empty">No matching records.</p>';
-      return `<div class="ul-bar-list">${sorted.map(g=>{const value=count(g),ratio=value/max,shade=Math.round(82-ratio*48);return `<button type="button" class="ul-bar" data-target="${esc(g.target.id)}" aria-label="${esc(label(g.target))}: ${value} ${kind==='trial'?'drugs in studies':'drugs with FDA approval'}"><span class="ul-target">${esc(label(g.target))}</span><span class="ul-track"><span class="ul-fill" style="width:${(100*ratio).toFixed(1)}%;background:hsl(199 65% ${shade}%)"></span></span><strong>${number(value)}</strong>${kind==='trial'?`<small>FDA approval: ${number(g.fda)}</small>`:''}</button>`}).join('')}</div>`;
+      return `<div class="ul-bar-list">${sorted.map(g=>{const value=count(g),ratio=value/max,shade=Math.round(82-ratio*48);return `<button type="button" class="ul-bar" data-target="${esc(g.target.id)}" aria-label="${esc(label(g.target))}: ${value} ${kind==='trial'?'drugs in studies':'drugs with FDA approval'}"><span class="ul-target">${esc(label(g.target))}</span><span class="ul-track"><span class="ul-fill" style="width:${(100*ratio).toFixed(1)}%;background:hsl(199 65% ${shade}%)"></span></span><strong>${number(value)}</strong>${kind==='trial'?`<small>FDA approved, any year: ${number(g.fda)}</small>`:''}</button>`}).join('')}</div>`;
     }
     function renderYears(records){
       const counts=Array.from({length:12},(_,i)=>({year:2015+i,count:0}));
@@ -55,7 +55,7 @@
     }
     function render(){
       const records=matchingDrugs(),groups=aggregate(records);
-      summary.innerHTML=`<div><strong>${number(records.length)}</strong><span>drugs</span></div><div><strong>${number(groups.length)}</strong><span>targets or target groups</span></div><div><strong>${number(records.filter(d=>d.has_trial).length)}</strong><span>drugs in studies</span></div><div><strong>${number(records.filter(d=>d.has_fda_window).length)}</strong><span>drugs with FDA approval</span></div>`;
+      summary.innerHTML=`<div><strong>${number(records.length)}</strong><span>drugs</span></div><div><strong>${number(groups.length)}</strong><span>targets or target groups</span></div><div><strong>${number(records.filter(d=>d.has_trial).length)}</strong><span>drugs in studies</span></div><div><strong>${number(records.filter(d=>d.has_fda && d.first_fda_year<=data.meta.end).length)}</strong><span>FDA-approved drugs (any year)</span></div>`;
       trial.innerHTML=bars(groups,'trial'); fda.innerHTML=bars(groups,'fda');year.innerHTML=renderYears(records);
       if(selected)show(selected,records);
     }
@@ -79,7 +79,7 @@
         const indication=ind?`${esc(ind.name)}${ind.date?`<br><small>Indication record: ${esc(ind.date)}</small>`:''}${ind.population?`<br><small>${esc(ind.population)}</small>`:''}${url(labelLink)?`<br><a href="${url(labelLink)}" target="_blank" rel="noopener">FDA label</a>`:url(ind.source_url)?`<br><a href="${url(ind.source_url)}" target="_blank" rel="noopener">FDA approval source</a>`:''}`:(url(fdaLink)?`<a href="${url(fdaLink)}" target="_blank" rel="noopener">FDA record</a>`:'Not available in this dataset');
         const aliasNames=(d.unified_sources?.additional_historical_alias_candidates||[]).map(x=>x.name);
         const aliasNote=aliasNames.length?`<br><small>Possible historical source name: ${esc([...new Set(aliasNames)].join(', '))}</small>`:'';
-        return `<tr><td><strong>${esc(d.name)}</strong><br><small>${esc(d.generic)}</small>${aliasNote}</td><td>${d.has_trial?(url(trialLink)?`<a href="${url(trialLink)}" target="_blank" rel="noopener">Study record</a>`:'Recorded'):'Not recorded'}</td><td>${d.has_fda_window?`Recorded (${esc(d.first_fda_year)})`:d.has_fda&&d.first_fda_year<2015?`Recorded (${esc(d.first_fda_year)}; before this period)`:'Not recorded in period'}</td><td>${indication}</td></tr>`;
+        return `<tr><td><strong>${esc(d.name)}</strong><br><small>${esc(d.generic)}</small>${aliasNote}</td><td>${d.has_trial?(url(trialLink)?`<a href="${url(trialLink)}" target="_blank" rel="noopener">Study record</a>`:'Recorded'):'Not recorded'}</td><td>${d.has_fda&&d.first_fda_year<=data.meta.end?`FDA approved (${esc(d.first_fda_year)})`:'No FDA approval recorded'}</td><td>${indication}</td></tr>`;
       }).join('')}</tbody></table></div>${relatedHtml}`;
     }
     search.addEventListener('input',render);category.addEventListener('change',render);limit.addEventListener('change',render);
