@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-31",
+  "counts": {
+    "FDA approval recorded": 827,
+    "no candidate in screened Drugs@FDA snapshot": 844,
+    "product identity or scope lead held": 13
+  },
+  "input_dataset_sha256_lf": "9952b9068fc363bc40b7f0f7cb9d227f5698f4fbafad6b2920c25763234269a0",
+  "limitations": "Screened Drugs@FDA snapshot is incomplete and name-based; a missing match is not evidence of nonapproval. Some biologics, aliases, historic records and combination products require separate review."
+}

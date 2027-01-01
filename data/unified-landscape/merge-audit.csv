@@ -115,7 +115,7 @@ alrizomadlin,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-
 sumatriptan,DRG-sumatriptan,unique exact canonical name; candidate,unclear,unclear,2,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 pemvidutide,TTD:D53BVX,unique exact canonical name; candidate,ENSG00000215644,ENSG00000215644,2,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 retapamulin,TTD:D03UQM,unique exact canonical name; candidate,source:70S ribosome,source:70S ribosome,1,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
-efanesoctocog alfa,DRG-efanesoctocog-alfa,unique exact canonical name; candidate,ENSG00000185010,ENSG00000185010,2,1,1,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
+efanesoctocog alfa,DRG-efanesoctocog-alfa,unique exact canonical name; candidate,ENSG00000185010,non_target,2,1,1,False,False,FDA identifies replacement therapy rather than the previously assigned target
 brigatinib,DRG-brigatinib,unique exact canonical name; candidate,ENSG00000171094,ENSG00000171094,1,1,0,True,True,retain Open Targets/source-curated assignment; historical assertions preserved
 chlorpheniramine,TTD:D0B7NG,unique exact canonical name; candidate,ENSG00000196639,ENSG00000196639,1,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 eltrombopag choline,,none,ENSG00000117400,ENSG00000117400,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
@@ -498,7 +498,7 @@ cfi-400945,TTD:D0X2XZ,unique exact canonical name; candidate,ENSG00000142731,ENS
 iscalimab,TTD:D4B9KS,unique exact canonical name; candidate,ENSG00000101017,ENSG00000101017,1,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 chamomile,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 varenicline,DRG-varenicline,unique exact canonical name; candidate,group:22779145e7b804ec,group:22779145e7b804ec,3,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
-chlorhexidine,TTD:D0V4GY,unique exact canonical name; candidate,unclear,unclear,1,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
+chlorhexidine,TTD:D0V4GY,unique exact canonical name; candidate,unclear,unclear,1,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved; consolidated FDA salt chlorhexidine gluconate
 chlorogenic acid,TTD:D02HCQ,unique exact canonical name; candidate,unclear,unclear,1,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 cho-h01,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 choline,TTD:D08DAE,unique exact canonical name; candidate,unclear,unclear,1,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
@@ -584,7 +584,7 @@ trientine tetrahydrochloride,,none,unclear,unclear,0,0,0,False,False,retain Open
 curcumin,TTD:D07SDQ,unique exact canonical name; candidate,unclear,unclear,19,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 poractant alfa,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 darigabat,,none,group:fda45c582df6f961,group:fda45c582df6f961,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
-chlorhexidine gluconate,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
+chlorhexidine gluconate,,none,unclear,unclear,0,0,0,False,False,salt identity merged into chlorhexidine; original source record retained
 cxa-10,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 zagociguat,,none,group:f232537a961e9667,group:f232537a961e9667,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 cyc-065,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
@@ -783,8 +783,8 @@ endoxifen,TTD:D0W4EB,unique exact canonical name; candidate,unclear,unclear,1,0,
 trastuzumab deruxtecan,DRG-trastuzumab-deruxtecan,unique exact canonical name; candidate,ENSG00000141736,ENSG00000141736,2,1,1,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 enisamium iodide,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 sutimlimab,DRG-sutimlimab,unique exact canonical name; candidate,ENSG00000182326,ENSG00000182326,1,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
-enlicitide,,none,ENSG00000169174,ENSG00000169174,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
-enlicitide decanoate,,none,ENSG00000169174,ENSG00000169174,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
+enlicitide,,none,ENSG00000169174,ENSG00000169174,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved; consolidated FDA salt enlicitide decanoate
+enlicitide decanoate,,none,ENSG00000169174,ENSG00000169174,0,0,0,False,False,salt identity merged into enlicitide; original source record retained
 enmd-2076,TTD:D0S7HM,unique exact canonical name; candidate,unclear,unclear,2,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 enoblituzumab,TTD:D0S1WV,unique exact canonical name; candidate,ENSG00000103855,ENSG00000103855,1,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 enpatoran,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
@@ -1068,7 +1068,7 @@ icotinib,,none,ENSG00000146648,ENSG00000146648,0,0,0,False,True,retain Open Targ
 icotrokinra,,none,ENSG00000162594,ENSG00000162594,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 idasanutlin,,none,ENSG00000135679,ENSG00000135679,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 imlifidase,DRG-imlifidase,unique exact canonical name; candidate,group:6409b827f9ca80de,group:6409b827f9ca80de,4,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
-albutrepenonacog alfa,,none,ENSG00000101981,ENSG00000101981,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
+albutrepenonacog alfa,,none,ENSG00000101981,non_target,0,0,0,False,False,FDA identifies replacement therapy rather than the previously assigned target
 idh305,TTD:D0RZ9V,unique exact canonical name; candidate,ENSG00000138413,ENSG00000138413,1,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 enasidenib,DRG-enasidenib,unique exact canonical name; candidate,ENSG00000182054,ENSG00000182054,1,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 idrx-42,,none,ENSG00000157404,ENSG00000157404,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
@@ -1537,7 +1537,7 @@ norucholic acid,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/sour
 istradefylline,DRG-istradefylline,unique exact canonical name; candidate,ENSG00000128271,ENSG00000128271,1,1,0,True,True,retain Open Targets/source-curated assignment; historical assertions preserved
 novaferon,TTD:D04PIH,unique exact canonical name; candidate,unclear,unclear,1,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 goserelin,DRG-goserelin,unique exact canonical name; candidate,ENSG00000109163,ENSG00000109163,2,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
-turoctocog alfa,TTD:D0ML8G,unique exact canonical name; candidate,ENSG00000185010,ENSG00000185010,1,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
+turoctocog alfa,TTD:D0ML8G,unique exact canonical name; candidate,ENSG00000185010,non_target,1,1,0,False,False,FDA identifies replacement therapy rather than the previously assigned target
 posaconazole,DRG-posaconazole,unique exact canonical name; candidate,source:Lanosterol 14-alpha demethylase,source:Lanosterol 14-alpha demethylase,2,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 np-g2-044,TTD:D0C2NT,unique exact canonical name; candidate,ENSG00000075618,ENSG00000075618,1,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 romiplostim,DRG-romiplostim,unique exact canonical name; candidate,ENSG00000117400,ENSG00000117400,9,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
@@ -1602,7 +1602,7 @@ onapristone,TTD:D07MON,unique exact canonical name; candidate,ENSG00000082175,EN
 onc-206,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 pegaspargase,,none,non_target,non_target,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 ranpirnase,TTD:D0I8QJ,unique exact canonical name; candidate,unclear,unclear,1,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
-andexanet alfa,,none,ENSG00000003436,ENSG00000003436,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
+andexanet alfa,,none,ENSG00000003436,unclear,0,0,0,False,False,primary target unclear or disputed in evidence; held from target charts
 clobazam,DRG-clobazam,unique exact canonical name; candidate,group:fda45c582df6f961,group:fda45c582df6f961,1,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 ongericimab,,none,ENSG00000169174,ENSG00000169174,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 ono-2910,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
@@ -1847,7 +1847,7 @@ thrombomodulin alfa,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/
 levoketoconazole,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 redasemtide,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 refametinib,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
-nonacog beta pegol,,none,ENSG00000101981,ENSG00000101981,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
+nonacog beta pegol,,none,ENSG00000101981,non_target,0,0,0,False,False,FDA identifies replacement therapy rather than the previously assigned target
 davutamig,,none,ENSG00000105976,ENSG00000105976,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 nezastomig,,none,unclear,unclear,0,0,0,False,False,retain Open Targets/source-curated assignment; historical assertions preserved
 follitropin delta,,none,ENSG00000170820,ENSG00000170820,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
@@ -1914,7 +1914,7 @@ rocatinlimab,TTD:D03AKW,unique exact canonical name; candidate,ENSG00000186827,E
 rocbrutinib,,none,ENSG00000010671,ENSG00000010671,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 ceftriaxone,DRG-ceftriaxone,unique exact canonical name; candidate,source:Bacterial penicillin-binding protein,source:Bacterial penicillin-binding protein,5,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 rociletinib,,none,ENSG00000146648,ENSG00000146648,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
-valoctocogene roxaparvovec,TTD:D7HLI1,unique exact canonical name; candidate,ENSG00000101981,non_target,1,0,0,False,False,FDA identifies gene replacement rather than the previously assigned target
+valoctocogene roxaparvovec,TTD:D7HLI1,unique exact canonical name; candidate,ENSG00000101981,non_target,1,0,0,False,False,FDA identifies replacement therapy rather than the previously assigned target
 rocuronium,DRG-rocuronium,unique exact canonical name; candidate,group:230879cb1e56742b,group:230879cb1e56742b,4,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 rogaratinib,,none,group:f23dc99c81850fe7,group:f23dc99c81850fe7,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 roginolisib,,none,ENSG00000171608,ENSG00000171608,0,0,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
@@ -2583,7 +2583,7 @@ pacmilimab,TTD:D0Z2BO,unique ChEMBL identifier and registry arm,ENSG00000120217,
 opnurasib,TTD:D37IQM,unique ChEMBL identifier and registry arm,ENSG00000133703,ENSG00000133703,1,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 ulviprubart,TTD:D3WA2V,unique ChEMBL identifier and registry arm,ENSG00000139187,ENSG00000139187,1,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 simoladagene autotemcel,TTD:D47RIS,unique ChEMBL identifier and registry arm,ENSG00000196839,ENSG00000196839,1,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
-apadamtase alfa,TTD:D6PMR7,unique ChEMBL identifier and registry arm,ENSG00000160323,ENSG00000160323,1,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
+apadamtase alfa,TTD:D6PMR7,unique ChEMBL identifier and registry arm,ENSG00000160323,unclear,1,1,0,False,False,primary target unclear or disputed in evidence; held from target charts
 zimistobart,TTD:D6XS7L,unique ChEMBL identifier and registry arm,ENSG00000134545,ENSG00000134545,1,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 luvixasertib,TTD:D81YNE,unique ChEMBL identifier and registry arm,ENSG00000112742,ENSG00000112742,1,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved
 aclimostat,TTD:DA3GL5,unique ChEMBL identifier and registry arm,ENSG00000111142,ENSG00000111142,1,1,0,False,True,retain Open Targets/source-curated assignment; historical assertions preserved

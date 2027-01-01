@@ -21,5 +21,11 @@ setTimeout(()=>{try {
  const merged=data.drugs.find(d=>d.key==='maralixibat');
  handlers['root:click']({target:{closest:()=>({dataset:{target:merged.target.id}})}});
  assert(nodes['ul-detail'].innerHTML.includes('FDA approved (2021)'));
- console.log('Dashboard: older approval counts; 2013 stays outside annual chart; reviewed salt is counted once.');
+ nodes['ul-search'].value='lutropin';handlers['ul-search:input']();
+ const withdrawn=data.drugs.find(d=>d.key==='lutropin alfa');
+ handlers['root:click']({target:{closest:()=>({dataset:{target:withdrawn.target.id}})}});
+ assert(nodes['ul-detail'].innerHTML.includes('Approval withdrawn 2016-04-12'));
+ nodes['ul-search'].value='enlicitide';handlers['ul-search:input']();
+ assert(nodes['ul-summary'].innerHTML.includes('>1</strong><span>drugs</span>'));
+ console.log('Dashboard: older approvals count, reviewed salts count once, and withdrawn approval is labeled.');
 }catch(e){console.error(e);process.exitCode=1}},0);

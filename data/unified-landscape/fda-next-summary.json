@@ -1,0 +1,30 @@
+{
+  "dataset_sha256": "c45808acf8b1d4bdef01a8e2f41ba2bc181e57e396f83114b31769a7aa80b8c6",
+  "fda_snapshot_sha256": "f4c108a85a68a14708bd6c4a2a65b88bdf102aa70f7a1cd073c7a4b7d9d15de0",
+  "historical_alias_sha256": "5923f705b2c8ccf1f60b48dec154e5ffdb989305c7f0fa5c16e4455cc3a004d4",
+  "dataset_drugs": 2608,
+  "visible_without_fda": 871,
+  "decisions": {
+    "no_lead": 865,
+    "verified_label_alias": 2,
+    "hold": 4
+  },
+  "evidence_rows": 25,
+  "api_applications": 2,
+  "verified_examples": [
+    {
+      "drug_key": "alendronic acid",
+      "fda_ingredient": "ALENDRONATE SODIUM",
+      "application": "NDA020560",
+      "approval_date": "1995-09-29",
+      "duplicate_identity_keys": ""
+    },
+    {
+      "drug_key": "fitusiran",
+      "fda_ingredient": "FITUSIRAN SODIUM",
+      "application": "NDA219019",
+      "approval_date": "2025-03-28",
+      "duplicate_identity_keys": ""
+    }
+  ]
+}

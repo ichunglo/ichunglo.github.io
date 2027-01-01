@@ -25,12 +25,28 @@ CORRECTIONS = {
                   'Regulator product information describes reteplase converting plasminogen to plasmin.'),
 }
 UNCLEAR = {
+    'andexanet alfa': ('https://www.fda.gov/media/113279/download',
+                    'FDA describes its main reversal effect as binding anticoagulant drugs; TFPI binding is another observed effect, not an established primary protein target.'),
+    'apadamtase alfa': ('https://www.fda.gov/media/174318/download',
+                    'FDA describes supplying recombinant ADAMTS13, not evidence that ADAMTS13 is its binding target; the approved product contains two variants.'),
     'nadofaragene firadenovec': ('https://www.fda.gov/media/164029/download',
                     'FDA describes delivery of an interferon-alfa-2b gene; the supplied protein is not itself an established drug-binding target.'),
     'pidilizumab': ('https://www.epo.org/boards-of-appeal/decisions/pdf/t241433eu1.pdf',
                     'Conflicting source claims concerning PD-1 and DLL1 make the primary target disputed.'),
     'cannabidiol': ('https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210365s024s029s030lbl.pdf',
                     'FDA states the precise mechanisms of its antiseizure effect are unknown.'),
+}
+REPLACEMENT_THERAPIES = {
+    'valoctocogene roxaparvovec': ('Gene replacement therapy','F8','https://www.fda.gov/media/169937/download',
+        'FDA describes factor VIII gene replacement; the previously assigned F9 is not the supplied gene.'),
+    'efanesoctocog alfa': ('Protein replacement therapy','F8','https://www.fda.gov/vaccines-blood-biologics/altuviiio',
+        'FDA describes a recombinant factor VIII replacement protein.'),
+    'turoctocog alfa': ('Protein replacement therapy','F8','https://www.fda.gov/media/103276/download',
+        'FDA describes a recombinant factor VIII replacement protein.'),
+    'albutrepenonacog alfa': ('Protein replacement therapy','F9','https://www.fda.gov/media/113210/download',
+        'FDA describes a recombinant factor IX replacement protein.'),
+    'nonacog beta pegol': ('Protein replacement therapy','F9','https://www.fda.gov/media/105612/download',
+        'FDA describes a recombinant factor IX replacement protein.'),
 }
 
 def load(path):
@@ -120,6 +136,10 @@ def main():
     result=[]; audit=[]; summary=collections.Counter()
     for source in base['drugs']:
         d=copy.deepcopy(source); original=copy.deepcopy(d['target']); key=d['key']
+        if key=='botulinum toxin type a':
+            d['source_reported_name']=d['name']
+            d['name']='Botulinum toxin type A (product unspecified)'
+            d['identity_note']='The source reported a brand, but the saved trial descriptions use a broad toxin name and do not establish that every study used that specific product.'
         matches=hnames.get(key,[])
         match=historical_by_id.get(d.get('_historical_id')) if d.get('_historical_id') else (matches[0] if len(matches)==1 and len(onames[key])==1 else None)
         match_status='unique ChEMBL identifier and registry arm' if d.get('_historical_id') else 'unique exact canonical name; candidate' if match else 'none'
@@ -165,13 +185,13 @@ def main():
             d['target_evidence']={'source_url':url,'evidence':note}
             reason='primary target unclear or disputed in evidence; held from target charts'
             summary['regulatory_unknown_corrections']+=1
-        elif key=='valoctocogene roxaparvovec':
-            d['target']={'id':'non_target','gene':'','name':'Gene replacement therapy','class':'Other / unclear'}
-            d['target_assignment']='gene replacement, not a drug-binding target'
-            d['target_evidence']={'source_url':'https://www.fda.gov/media/169937/download',
-                'evidence':'FDA describes delivery of a factor VIII gene. The supplied protein is F8, not the previously assigned F9; this is gene replacement, not evidence that F8 is a drug-binding target.',
-                'supplied_gene':'F8'}
-            reason='FDA identifies gene replacement rather than the previously assigned target'
+        elif key in REPLACEMENT_THERAPIES:
+            name,gene,source_url,note=REPLACEMENT_THERAPIES[key]
+            d['target']={'id':'non_target','gene':'','name':name,'class':'Other / unclear'}
+            d['target_assignment']='replacement therapy, not a drug-binding target'
+            d['target_evidence']={'source_url':source_url,'evidence':note+' The supplied protein is not itself an established drug-binding target.',
+                'supplied_gene':gene}
+            reason='FDA identifies replacement therapy rather than the previously assigned target'
             summary['regulatory_replacement_corrections']+=1
         verified=[]
         if match and decisions.get(match['id'],{}).get('review_status')=='verified_primary_indication':
@@ -237,6 +257,9 @@ def main():
                       'identity_note':review['identity_note'],'additional_source_url':additional}
             d['fda_evidence'].insert(0,evidence)
             d['first_fda_year']=yr;d['has_fda']=True;d['has_fda_window']=base['meta']['start']<=yr<=base['meta']['end']
+            if review.get('approval_status'):
+                d['fda_approval_status']=review['approval_status']
+                d['fda_status_date']=review.get('status_date','')
             if d['has_fda_window']:d['fda_window_evidence'].insert(0,evidence)
             if review['product']:
                 if review['product'] not in d['brands']:d['brands'].append(review['product'])
@@ -264,12 +287,21 @@ def main():
     by_key={d['key']:d for d in result}; audit_by_key={r['drug_key']:r for r in audit}
     for merge in salt_merges:
         primary=by_key[merge['canonical_key']];duplicate=by_key[merge['duplicate_key']]
-        if primary['has_fda'] or not duplicate['has_fda'] or duplicate['has_trial']:
-            raise ValueError('Salt merge requires a trial-side parent and an FDA-only salt: '+merge['canonical_key'])
+        if primary['has_fda'] or not duplicate['has_fda']:
+            raise ValueError('Salt merge requires an unmatched parent and an FDA-backed salt: '+merge['canonical_key'])
         if primary['target']['id']!=duplicate['target']['id']:
             raise ValueError('Salt merge target conflict: '+merge['canonical_key'])
         date=dt.date.fromisoformat(merge['approval_date']).isoformat();yr=int(date[:4])
         if duplicate['first_fda_year']!=yr:raise ValueError('Salt merge approval-year conflict: '+merge['canonical_key'])
+        if duplicate['has_trial']:
+            # Only combine study counts when both stored lists are complete;
+            # otherwise distinct studies cannot be established from the snapshot.
+            if primary['trial_count']!=len(primary['trial_evidence']) or duplicate['trial_count']!=len(duplicate['trial_evidence']):
+                raise ValueError('Incomplete trial evidence for salt merge: '+merge['canonical_key'])
+            studies={x['id']:copy.deepcopy(x) for x in primary['trial_evidence']+duplicate['trial_evidence']}
+            primary['trial_evidence']=sorted(studies.values(),key=lambda x:(x.get('year') or 9999,x['id']))
+            primary['trial_count']=len(studies);primary['has_trial']=bool(studies)
+            primary['first_trial_year']=min((x['year'] for x in studies.values() if x.get('year')),default=None)
         for field in ('identity_url','approval_url'):
             parsed=urlsplit(merge[field])
             if parsed.scheme!='https' or not (parsed.hostname=='fda.gov' or (parsed.hostname or '').endswith('.fda.gov')):

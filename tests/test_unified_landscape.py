@@ -106,7 +106,7 @@ class UnifiedLandscapeTests(unittest.TestCase):
     def test_reviewed_salts_are_one_visible_drug(self):
         with (ROOT/'data/unified-landscape/fda-salt-identity-merges.csv').open(encoding='utf8',newline='') as f:
             merges=list(csv.DictReader(f))
-        self.assertEqual(len(merges),7)
+        self.assertEqual(len(merges),9)
         for row in merges:
             parent=self.drugs[row['canonical_key']];salt=self.drugs[row['duplicate_key']]
             self.assertEqual(salt['merged_into'],parent['key'])
@@ -115,6 +115,11 @@ class UnifiedLandscapeTests(unittest.TestCase):
             self.assertEqual(parent['first_fda_year'],int(row['approval_date'][:4]))
             self.assertIn(salt['key'],[r['drug_key'] for r in parent['merged_source_records']])
             self.assertEqual(parent['target']['id'],salt['target']['id'])
+        enlicitide=self.drugs['enlicitide']
+        studies=[x['id'] for x in enlicitide['trial_evidence']]
+        self.assertEqual(len(studies),len(set(studies)))
+        self.assertEqual(enlicitide['trial_count'],len(studies))
+        self.assertEqual(enlicitide['trial_count'],5)
 
     def test_gene_delivery_is_not_mislabeled_as_binding_target(self):
         roctavian=self.drugs['valoctocogene roxaparvovec']
@@ -124,6 +129,40 @@ class UnifiedLandscapeTests(unittest.TestCase):
         adstiladrin=self.drugs['nadofaragene firadenovec']
         self.assertFalse(adstiladrin['website_included'])
         self.assertEqual(adstiladrin['target']['id'],'unclear')
+        altuviiio=self.drugs['efanesoctocog alfa']
+        self.assertTrue(altuviiio['has_fda'])
+        self.assertFalse(altuviiio['website_included'])
+        self.assertEqual(altuviiio['target']['id'],'non_target')
+        self.assertFalse(self.drugs['apadamtase alfa']['website_included'])
+        self.assertFalse(self.drugs['apadamtase alfa']['has_fda'])
+        for key in ('albutrepenonacog alfa','turoctocog alfa','nonacog beta pegol'):
+            self.assertTrue(self.drugs[key]['has_fda'])
+            self.assertFalse(self.drugs[key]['website_included'])
+            self.assertEqual(self.drugs[key]['target']['id'],'non_target')
+
+    def test_old_fda_approval_and_combination_hold(self):
+        drug=self.drugs['clopidogrel']
+        self.assertTrue(drug['website_included'])
+        self.assertTrue(drug['has_fda'])
+        self.assertEqual(drug['first_fda_year'],1997)
+        self.assertFalse(drug['has_fda_window'])
+        self.assertFalse(self.drugs['estetrol']['has_fda'])
+        self.assertEqual(self.drugs['lutropin alfa']['fda_approval_status'],'withdrawn')
+        self.assertEqual(self.drugs['lutropin alfa']['fda_status_date'],'2016-04-12')
+        toxin=self.drugs['botulinum toxin type a']
+        self.assertEqual(toxin['source_reported_name'],'Nuceiva')
+        self.assertIn('product unspecified',toxin['name'])
+        self.assertFalse(toxin['has_fda'])
+
+    def test_fda_coverage_checkpoint_matches_visible_cohort(self):
+        with (ROOT/'data/unified-landscape/fda-visible-coverage-20261231.csv').open(encoding='utf8',newline='') as f:
+            rows=list(csv.DictReader(f))
+        summary=json.loads((ROOT/'data/unified-landscape/fda-visible-coverage-20261231.json').read_text(encoding='utf8'))
+        self.assertEqual({r['drug_key'] for r in rows},{d['key'] for d in self.visible})
+        self.assertEqual(Counter(r['fda_coverage'] for r in rows),Counter(summary['counts']))
+        raw=(ROOT/'data/generated/unified-drug-target-landscape-2015-2026.json').read_bytes().replace(b'\r\n',b'\n')
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),summary['input_dataset_sha256_lf'])
+        self.assertEqual(sum(r['fda_coverage']=='FDA approval recorded' for r in rows),self.data['meta']['counts']['website_fda_drugs'])
 
     def test_source_hashes_and_audit_coverage(self):
         manifest=json.loads((ROOT/'data/unified-landscape/manifest.json').read_text(encoding='utf8'))

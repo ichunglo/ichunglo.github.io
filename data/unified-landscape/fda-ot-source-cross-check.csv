@@ -1,0 +1,5 @@
+drug_key,drug_generic,decision,approval_date,product,evidence_url,notes
+clopidogrel,CLOPIDOGREL,accepted,1997-11-17,Plavix,https://www.accessdata.fda.gov/drugsatfda_docs/nda/pre96/020839_s000.pdf,FDA original approval identifies clopidogrel bisulfate; active-moiety match.
+efanesoctocog alfa,EFANESOCTOCOG ALFA,accepted,2023-02-22,ALTUVIIIO,https://www.fda.gov/vaccines-blood-biologics/altuviiio,"FDA names efanesoctocog alfa; factor VIII replacement, excluded from binding-target rankings."
+apadamtase alfa,APADAMTASE ALFA,held: mixture identity,,ADZYNMA,https://www.fda.gov/media/174318/download,"FDA describes a mixture of two ADAMTS13 variants, apadamtase alfa and cinaxadamtase alfa; do not assign approval for the isolated component."
+estetrol,ESTETROL,held: combination product,,Nextstellis,https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/214154Orig1s000ltr.pdf,FDA approved a drospirenone and estetrol combination; not evidence of approval of an estetrol-only product.
